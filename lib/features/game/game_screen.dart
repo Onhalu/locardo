@@ -218,7 +218,7 @@ class _CardRow extends ConsumerWidget {
       children.add(
         Flexible(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 220),
+            constraints: const BoxConstraints(maxWidth: 200),
             child: FlipCard(
               key: ValueKey('${challenge.key}#$i'),
               card: card,
@@ -422,7 +422,30 @@ class _GameOverView extends ConsumerWidget {
       final text = state.newRecord
           ? l10n.shareRecordText(state.score, gameUrl)
           : l10n.shareText(state.score, gameUrl);
-      await Clipboard.setData(ClipboardData(text: text));
+      try {
+        await Clipboard.setData(ClipboardData(text: text));
+      } on Object {
+        // Clipboard access can be denied by the browser; let the player copy
+        // the text manually instead.
+        if (context.mounted) {
+          await showDialog<void>(
+            context: context,
+            builder: (context) => AlertDialog(
+              title: Text(l10n.share),
+              content: SelectableText(text),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(
+                    MaterialLocalizations.of(context).closeButtonLabel,
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+        return;
+      }
       if (context.mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(l10n.shareCopied)));

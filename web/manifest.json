@@ -1,12 +1,12 @@
 {
-    "name": "locardo",
-    "short_name": "locardo",
+    "name": "Locardo",
+    "short_name": "Locardo",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
+    "background_color": "#3F6B4A",
+    "theme_color": "#3F6B4A",
     "description": "Locardo – karetní hra",
-    "orientation": "portrait-primary",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

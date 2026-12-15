@@ -4,10 +4,12 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:locardo/app.dart';
+import 'package:locardo/core/game_config.dart';
 import 'package:locardo/core/providers.dart';
 import 'package:locardo/data/card_parser.dart';
 import 'package:locardo/data/game_data.dart';
 import 'package:locardo/data/map_parser.dart';
+import 'package:locardo/features/game/flip_card.dart';
 import 'package:locardo/features/map/cz_map.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -15,8 +17,12 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 
 final _hiddenCode = RegExp(r'\b[ZV][1-4]\b');
 
-Future<void> _pumpApp(WidgetTester tester) async {
-  tester.view.physicalSize = const Size(1280, 1100);
+Future<void> _pumpApp(
+  WidgetTester tester, {
+  Size size = const Size(1280, 1100),
+  GameConfig config = const GameConfig(),
+}) async {
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 
@@ -40,6 +46,7 @@ Future<void> _pumpApp(WidgetTester tester) async {
       overrides: [
         gameDataProvider.overrideWithValue(data),
         preferencesProvider.overrideWithValue(preferences),
+        gameConfigProvider.overrideWithValue(config),
       ],
       child: const LocardoApp(),
     ),
@@ -107,5 +114,24 @@ void main() {
     await tester.tap(find.text('Deutsch'));
     await tester.pumpAndSettle();
     expect(find.text('Spielen'), findsOneWidget);
+  });
+
+  testWidgets('three cards fit a narrow phone screen before and after reveal', (
+    tester,
+  ) async {
+    await _pumpApp(
+      tester,
+      size: const Size(360, 740),
+      config: const GameConfig(threeCardsFromScore: 0, threeCardShare: 1),
+    );
+
+    await tester.tap(find.text('Hrát'));
+    await tester.pumpAndSettle();
+    expect(find.byType(FlipCard), findsNWidgets(3));
+
+    await tester.tap(find.text('Špatně'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CzMap), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
