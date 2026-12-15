@@ -15,7 +15,7 @@ Players are presented with 2 or 3 illustrated location cards arranged horizontal
 
 The relevant geographic and elevation codes remain hidden until the player submits an answer.
 
-After submitting an answer, the cards are animated and reveal their hidden attributes. The game then explains why the sequence is correct or incorrect.
+After submitting an answer, the cards are animated and reveal their hidden attributes (the back side of each card). The game then explains why the sequence is correct or incorrect and shows a map of the Czech Republic with all evaluated places of the round.
 
 Players earn one point for each correct answer. The first incorrect answer ends the current game session.
 
@@ -134,7 +134,7 @@ The initial version should include:
 11. Personal best score.
 12. All-time leaderboard.
 13. Weekly leaderboard.
-14. Interactive map of Czech regions.
+14. Interactive map of Czech regions shown after every round with all evaluated places (see section 15.2).
 15. Result sharing.
 16. User authentication.
 17. Supabase database integration.
@@ -168,27 +168,32 @@ They are authoritative and must never be changed without explicit approval.
 
 ## 4.1 Card attributes
 
-
-
 Each card represents one real geographical location.
 
-Every card contains:
+The card data uses Czech field names (see section 7.1). Every card contains:
 
-- `id`: Unique identifier.
-- `name`: Location name.
-- `type`: Location category.
-- `z`: Geographic zone (1–4).
-- `v`: Elevation category (1–3).
-- `image`: Image asset path.
+| JSON field | Dart model (`GameCard`) | Meaning |
+|---|---|---|
+| `id` | `id` | Unique integer identifier (1–100). |
+| `nazev` | `name` | Location name. |
+| `typ` | `type` | Location category. |
+| `zona` | `zone` | Geographic zone (1–4), the `Z` code. |
+| `vyska` | `elevation` | Elevation category (1–3), the `V` code. |
+| `kraj` | `region` | Administrative region. |
+| `obrazek_url` | `imageUrl` | Card illustration URL (may be missing). |
 
-Supported types:
+Optional fields used for display: `popisek`, `nadmorska_vyska_m`, `zajimavost`, `wiki_url`, `qr_url`. Derived fields (`typ_nazev`, `typ_ikona`, `zona_kod`, `zona_nazev`, `vyska_kod`) are not used by the game logic.
 
-- `nature`
-- `historical`
-- `technical`
-- `city`
+Supported types (`typ` → model):
+
+- `prirodni` → `nature`
+- `historicka` → `historical`
+- `technicka` → `technical`
+- `mesto` → `city`
 
 The location type is visual only and does not influence game validation.
+
+In the rules below, `z` and `v` stand for `zona` / `zone` and `vyska` / `elevation`.
 
 ## 4.2 Geographic zones
 
@@ -346,13 +351,15 @@ Recommended structure:
 
 `assets/cards/`
 
-Each card should have a unique image filename corresponding to its JSON ID.
+Each card should have a unique image filename corresponding to its JSON ID (zero-padded to three digits).
 
 Example:
 
 - `c001.webp`
 - `c002.webp`
 - `c003.webp`
+
+The original illustrations are published at the URL in `obrazek_url`. `dart run tool/fetch_card_images.dart` downloads them into `assets/cards/`. Until their licenses are verified (section 12.3), the downloaded files are git-ignored and must not be committed to the public repository. When a local file is missing, the app loads the image from `obrazek_url`; when both are missing (currently cards 16 and 98), it shows a placeholder with the type icon.
 
 Prefer WebP for raster images when visual quality is preserved.
 
@@ -377,32 +384,33 @@ The project should verify:
 
 All card metadata must be stored in a versioned JSON file.
 
-Recommended location:
+Location (provided by the project owner, bundled as a Flutter asset):
 
-`assets/data/cards.json`
+`karetni_vyslap_karty.json` (repository root)
 
-The file contains all 100 cards.
+The file contains all 100 cards under the `karty` key, plus metadata (`verze_dat`, `pocet_karet`, `pravidlo_spojeni`, `zony`, `vysky`, `typy`, `nastaveni`). Do not change its structure without approval.
 
-Example:
+Example record (shortened):
 
 ```json
 {
-  "version": 1,
-  "updatedAt": "2026-12-15",
-  "cards": [
-    {
-      "id": "c001",
-      "name": "Hrad Loket",
-      "type": "historical",
-      "z": 1,
-      "v": 1,
-      "image": "assets/cards/c001.webp"
-    }
-  ]
+  "id": 1,
+  "nazev": "Adršpašské skalní město",
+  "typ": "prirodni",
+  "popisek": "rozlehlé pískovcové skalní město",
+  "zona": 3,
+  "vyska": 2,
+  "nadmorska_vyska_m": 500,
+  "kraj": "Královéhradecký",
+  "wiki_url": "https://cs.wikipedia.org/wiki/...",
+  "obrazek_url": "https://limitlessdreams.cz/cesko_spolu/img/1.webp"
 }
 ```
 
-The example is illustrative. The actual dataset must contain all 100 cards.
+Map data is stored separately so the owner's card file stays unchanged:
+
+- `assets/data/card_coordinates.json` – WGS84 coordinates of every place, keyed by card `id`. Source: coordinates of the linked Wikipedia article; manually chosen points are marked `"source": "manual"` with a note (e.g. Baťův kanál, a linear feature).
+- `assets/data/cz_regions.json` – simplified boundaries of the 14 regions with their zone. Source: Natural Earth 1:10m Admin 1 (public domain).
 
 ## 7.2 Data handling
 
@@ -424,7 +432,12 @@ The application or build validation script must fail when:
 - Card types are invalid.
 - Geographic zones are outside 1–4.
 - Elevation categories are outside 1–3.
-- Referenced image assets do not exist.
+- Referenced image assets do not exist (applies once the illustrations are licensed and bundled; until then missing local images are only reported).
+- A card has no coordinates for the map.
+
+A card without `obrazek_url` is reported as a warning, not an error, until the owner supplies the illustration.
+
+`dart run tool/validate_cards.dart` validates the data and prints the exact number of correct and incorrect ordered pairs and triples. `flutter test` fails on invalid data.
 
 Do not silently correct invalid card records.
 
@@ -843,11 +856,11 @@ The game must remain playable without horizontal scrolling.
 3. The application generates a challenge.
 4. Two or three cards appear.
 5. Player selects Correct or Incorrect.
-6. Cards animate and reveal their hidden attributes.
+6. Cards animate and reveal their hidden attributes (the back side of each card).
 7. The application evaluates the answer.
-8. The player sees visual feedback and an explanation.
-9. Correct answer: add one point and continue.
-10. Incorrect answer: end the streak and show Game Over.
+8. The player sees visual feedback, an explanation and a map with all evaluated places of the round (section 15.2).
+9. Correct answer: add one point and continue with the "Next" button.
+10. Incorrect answer: end the streak. The reveal, explanation and map stay visible until the player opens Game Over.
 
 ## 14.2 Hidden information
 
@@ -857,13 +870,15 @@ Before the decision:
 - Show card names.
 - Show category icons.
 - Hide geographic and elevation codes.
+- Hide the region (`kraj`) and the map, because they reveal the zone.
 - Do not expose the expected answer.
 
 After the decision:
 
-- Reveal Z and V codes.
+- Reveal Z and V codes, elevation in metres and region on the card backs.
 - Highlight invalid transitions.
 - Explain the result.
+- Show the map of all evaluated places.
 
 ## 14.3 Animations
 
@@ -897,22 +912,25 @@ Do not hardcode explanations for individual cards.
 
 ## 15.2 Interactive map
 
-Display a map of the Czech Republic with its administrative regions.
+After every round, whether the answer was right or wrong, show the correct result on the card backs **and** a map of the Czech Republic with all places evaluated in that round.
 
-The map should:
+The map must:
 
-- Highlight relevant regions represented by challenge cards.
+- Show all 14 administrative regions, tinted by their zone (Z1–Z4) with a zone legend.
+- Highlight the regions of the evaluated places.
+- Mark every evaluated place at its real location with a numbered point matching the card position (1, 2, 3).
+- Join the points in card order with arrows; mark each leg as valid or invalid by line style and symbol (solid ✓ / dashed ✗), not by colour alone.
+- List the places with their regions below the map.
+- Let the player tap a region to see its name and zone.
 - Use accurate regional boundaries.
-- Distinguish highlighted and non-highlighted regions.
-- Update according to the current challenge or result.
-- Work on desktop and mobile.
+- Work offline, on desktop and on mobile.
 - Fit the game's visual identity.
 
 The map is an educational element.
 
-Do not reveal hidden information before the player submits an answer.
+Never show the map, or anything derived from place locations, before the player submits an answer.
 
-Evaluate an appropriate Flutter-compatible mapping or SVG approach before implementation.
+Implementation: a Flutter `CustomPainter` (`lib/features/map/cz_map.dart`) drawing `assets/data/cz_regions.json` and `assets/data/card_coordinates.json` (section 7.1), with no map tiles or extra dependencies. Natural Earth boundaries are simplified; a few places near region borders (e.g. Pernštejn, Pustevny) may appear just outside their region. Replace the data with more detailed boundaries (e.g. ČÚZK / ArcČR, check the license) if more precision is needed.
 
 ---
 
@@ -1116,6 +1134,8 @@ When a requirement is ambiguous, ask for clarification instead of making assumpt
 
 Implement the project in the following order.
 
+Status (2026-12-15): Phases 1–4 are implemented as a local MVP without a backend. Sharing copies the text to the clipboard (dialog fallback). The illustrated instructions and the About texts are placeholders, and card illustrations are downloaded locally (section 6.3). Phases 5–8 are not started. See `README.md` for how to run the game locally.
+
 ## Phase 1 – Project foundation
 
 - Initialize Flutter Web project.
@@ -1146,12 +1166,12 @@ Implement the project in the following order.
 - Implement answer controls.
 - Implement card flip animations.
 - Implement result explanations.
+- Implement the post-round map of evaluated places (section 15.2).
 - Implement Game Over.
 
 ## Phase 4 – Additional gameplay features
 
 - Implement personal records.
-- Implement interactive regional map.
 - Implement result sharing.
 - Implement instructions page.
 - Implement About page structure.
