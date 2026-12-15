@@ -1,0 +1,62 @@
+import 'dart:ui' show Locale;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/game_data.dart';
+import 'game_config.dart';
+
+/// Overridden in `main()` once assets are loaded.
+final gameDataProvider = Provider<GameData>(
+  (ref) => throw UnimplementedError('gameDataProvider must be overridden'),
+);
+
+/// Overridden in `main()`.
+final preferencesProvider = Provider<SharedPreferencesWithCache>(
+  (ref) => throw UnimplementedError('preferencesProvider must be overridden'),
+);
+
+final gameConfigProvider = Provider<GameConfig>((ref) => const GameConfig());
+
+const bestStreakKey = 'best_streak';
+const localeKey = 'locale';
+const preferenceKeys = {bestStreakKey, localeKey};
+
+const supportedLanguageCodes = ['cs', 'de', 'en'];
+
+/// Public link used in shared results.
+const gameUrl = 'https://locardo.limitlessdreams.cz';
+
+class LocaleController extends Notifier<Locale> {
+  @override
+  Locale build() {
+    final saved = ref.watch(preferencesProvider).getString(localeKey);
+    return Locale(supportedLanguageCodes.contains(saved) ? saved! : 'cs');
+  }
+
+  Future<void> select(String languageCode) async {
+    state = Locale(languageCode);
+    await ref.read(preferencesProvider).setString(localeKey, languageCode);
+  }
+}
+
+final localeProvider = NotifierProvider<LocaleController, Locale>(
+  LocaleController.new,
+);
+
+class BestStreakController extends Notifier<int> {
+  @override
+  int build() => ref.watch(preferencesProvider).getInt(bestStreakKey) ?? 0;
+
+  /// Returns true when [score] is a new personal best.
+  Future<bool> submit(int score) async {
+    if (score <= state) return false;
+    state = score;
+    await ref.read(preferencesProvider).setInt(bestStreakKey, score);
+    return true;
+  }
+}
+
+final bestStreakProvider = NotifierProvider<BestStreakController, int>(
+  BestStreakController.new,
+);

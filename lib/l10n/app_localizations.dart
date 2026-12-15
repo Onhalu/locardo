@@ -1,0 +1,602 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_cs.dart';
+import 'app_localizations_de.dart';
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('cs'),
+    Locale('de'),
+    Locale('en'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Locardo'**
+  String get appTitle;
+
+  /// No description provided for @appTagline.
+  ///
+  /// In cs, this message translates to:
+  /// **'Poznáš, jestli je výšlap naplánovaný správně?'**
+  String get appTagline;
+
+  /// No description provided for @menuPlay.
+  ///
+  /// In cs, this message translates to:
+  /// **'Hrát'**
+  String get menuPlay;
+
+  /// No description provided for @menuHowToPlay.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jak hrát'**
+  String get menuHowToPlay;
+
+  /// No description provided for @menuAbout.
+  ///
+  /// In cs, this message translates to:
+  /// **'O hře'**
+  String get menuAbout;
+
+  /// No description provided for @menuLanguage.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jazyk'**
+  String get menuLanguage;
+
+  /// No description provided for @bestScore.
+  ///
+  /// In cs, this message translates to:
+  /// **'Osobní rekord: {score}'**
+  String bestScore(int score);
+
+  /// No description provided for @streakLabel.
+  ///
+  /// In cs, this message translates to:
+  /// **'Série: {score}'**
+  String streakLabel(int score);
+
+  /// No description provided for @questionPrompt.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jsou místa seřazená správně zleva doprava?'**
+  String get questionPrompt;
+
+  /// No description provided for @answerCorrect.
+  ///
+  /// In cs, this message translates to:
+  /// **'Správně'**
+  String get answerCorrect;
+
+  /// No description provided for @answerIncorrect.
+  ///
+  /// In cs, this message translates to:
+  /// **'Špatně'**
+  String get answerIncorrect;
+
+  /// No description provided for @resultRight.
+  ///
+  /// In cs, this message translates to:
+  /// **'Trefa! +1 bod'**
+  String get resultRight;
+
+  /// No description provided for @resultWrong.
+  ///
+  /// In cs, this message translates to:
+  /// **'Chyba – série končí'**
+  String get resultWrong;
+
+  /// No description provided for @rowWasValid.
+  ///
+  /// In cs, this message translates to:
+  /// **'Řada byla seřazená správně.'**
+  String get rowWasValid;
+
+  /// No description provided for @rowWasInvalid.
+  ///
+  /// In cs, this message translates to:
+  /// **'Řada byla seřazená špatně.'**
+  String get rowWasInvalid;
+
+  /// No description provided for @transitionCards.
+  ///
+  /// In cs, this message translates to:
+  /// **'{from}. → {to}. karta'**
+  String transitionCards(int from, int to);
+
+  /// No description provided for @transitionValid.
+  ///
+  /// In cs, this message translates to:
+  /// **'Z{fromZone} → Z{toZone}, V{fromElevation} → V{toElevation}: obě pravidla platí.'**
+  String transitionValid(
+    int fromZone,
+    int toZone,
+    int fromElevation,
+    int toElevation,
+  );
+
+  /// No description provided for @zoneBackwards.
+  ///
+  /// In cs, this message translates to:
+  /// **'Z{fromZone} → Z{toZone}: zpátky na západ se jít nesmí.'**
+  String zoneBackwards(int fromZone, int toZone);
+
+  /// No description provided for @elevationJump.
+  ///
+  /// In cs, this message translates to:
+  /// **'V{fromElevation} → V{toElevation}: skok o dvě výšková pásma není povolen.'**
+  String elevationJump(int fromElevation, int toElevation);
+
+  /// No description provided for @transitionOkShort.
+  ///
+  /// In cs, this message translates to:
+  /// **'v pořádku'**
+  String get transitionOkShort;
+
+  /// No description provided for @transitionBadShort.
+  ///
+  /// In cs, this message translates to:
+  /// **'porušení pravidla'**
+  String get transitionBadShort;
+
+  /// No description provided for @nextChallenge.
+  ///
+  /// In cs, this message translates to:
+  /// **'Další'**
+  String get nextChallenge;
+
+  /// No description provided for @showGameOver.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zobrazit výsledek'**
+  String get showGameOver;
+
+  /// No description provided for @mapTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Mapa posuzovaných míst'**
+  String get mapTitle;
+
+  /// No description provided for @mapHint.
+  ///
+  /// In cs, this message translates to:
+  /// **'Klepnutím na kraj zobrazíš jeho název a zónu.'**
+  String get mapHint;
+
+  /// No description provided for @mapRegionInfo.
+  ///
+  /// In cs, this message translates to:
+  /// **'{region} – Z{zone} {zoneName}'**
+  String mapRegionInfo(String region, int zone, String zoneName);
+
+  /// No description provided for @mapSemantics.
+  ///
+  /// In cs, this message translates to:
+  /// **'Mapa Česka s vyznačenými místy z této výzvy'**
+  String get mapSemantics;
+
+  /// No description provided for @cardRegion.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kraj: {region}'**
+  String cardRegion(String region);
+
+  /// No description provided for @elevationMeters.
+  ///
+  /// In cs, this message translates to:
+  /// **'{meters} m n. m.'**
+  String elevationMeters(int meters);
+
+  /// No description provided for @cardSemantics.
+  ///
+  /// In cs, this message translates to:
+  /// **'Karta {position}: {name}'**
+  String cardSemantics(int position, String name);
+
+  /// No description provided for @zone1.
+  ///
+  /// In cs, this message translates to:
+  /// **'Západní brána'**
+  String get zone1;
+
+  /// No description provided for @zone2.
+  ///
+  /// In cs, this message translates to:
+  /// **'Srdce Čech'**
+  String get zone2;
+
+  /// No description provided for @zone3.
+  ///
+  /// In cs, this message translates to:
+  /// **'Rozvodí a Vysočina'**
+  String get zone3;
+
+  /// No description provided for @zone4.
+  ///
+  /// In cs, this message translates to:
+  /// **'Moravská brána'**
+  String get zone4;
+
+  /// No description provided for @elevation1.
+  ///
+  /// In cs, this message translates to:
+  /// **'do ~500 m'**
+  String get elevation1;
+
+  /// No description provided for @elevation2.
+  ///
+  /// In cs, this message translates to:
+  /// **'~500–1 000 m'**
+  String get elevation2;
+
+  /// No description provided for @elevation3.
+  ///
+  /// In cs, this message translates to:
+  /// **'nad ~1 000 m'**
+  String get elevation3;
+
+  /// No description provided for @typeNature.
+  ///
+  /// In cs, this message translates to:
+  /// **'Přírodní'**
+  String get typeNature;
+
+  /// No description provided for @typeHistorical.
+  ///
+  /// In cs, this message translates to:
+  /// **'Historická'**
+  String get typeHistorical;
+
+  /// No description provided for @typeTechnical.
+  ///
+  /// In cs, this message translates to:
+  /// **'Technická'**
+  String get typeTechnical;
+
+  /// No description provided for @typeCity.
+  ///
+  /// In cs, this message translates to:
+  /// **'Město'**
+  String get typeCity;
+
+  /// No description provided for @zonesLegend.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zóny'**
+  String get zonesLegend;
+
+  /// No description provided for @gameOverTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Konec hry'**
+  String get gameOverTitle;
+
+  /// No description provided for @gameOverScore.
+  ///
+  /// In cs, this message translates to:
+  /// **'{score, plural, =1{Série: 1 bod} few{Série: {score} body} other{Série: {score} bodů}}'**
+  String gameOverScore(int score);
+
+  /// No description provided for @newRecord.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nový osobní rekord!'**
+  String get newRecord;
+
+  /// No description provided for @playAgain.
+  ///
+  /// In cs, this message translates to:
+  /// **'Hrát znovu'**
+  String get playAgain;
+
+  /// No description provided for @backToMenu.
+  ///
+  /// In cs, this message translates to:
+  /// **'Menu'**
+  String get backToMenu;
+
+  /// No description provided for @share.
+  ///
+  /// In cs, this message translates to:
+  /// **'Sdílet výsledek'**
+  String get share;
+
+  /// No description provided for @shareText.
+  ///
+  /// In cs, this message translates to:
+  /// **'Moje série v Locardu: {score}. Zkus ji překonat! {url}'**
+  String shareText(int score, String url);
+
+  /// No description provided for @shareRecordText.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nový osobní rekord v Locardu: {score}! Zkus ho překonat! {url}'**
+  String shareRecordText(int score, String url);
+
+  /// No description provided for @shareCopied.
+  ///
+  /// In cs, this message translates to:
+  /// **'Výsledek je zkopírovaný ve schránce.'**
+  String get shareCopied;
+
+  /// No description provided for @leaderboardSoon.
+  ///
+  /// In cs, this message translates to:
+  /// **'Žebříček s přihlášením připravujeme.'**
+  String get leaderboardSoon;
+
+  /// No description provided for @howToPlayTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jak hrát'**
+  String get howToPlayTitle;
+
+  /// No description provided for @howToIntro.
+  ///
+  /// In cs, this message translates to:
+  /// **'Uvidíš 2 nebo 3 místa vedle sebe. Rozhodni, jestli by výšlap zleva doprava dodržel obě pravidla. Zóny a výšky se ukážou až po tvé odpovědi.'**
+  String get howToIntro;
+
+  /// No description provided for @howToZoneTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Pravidlo I – Geografie'**
+  String get howToZoneTitle;
+
+  /// No description provided for @howToZone.
+  ///
+  /// In cs, this message translates to:
+  /// **'Česko je rozdělené do 4 zón od západu na východ (Z1–Z4). Další místo musí být ve stejné nebo východnější zóně. Zóny přeskakovat smíš, vracet se na západ ne.'**
+  String get howToZone;
+
+  /// No description provided for @howToElevationTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Pravidlo II – Výška'**
+  String get howToElevationTitle;
+
+  /// No description provided for @howToElevation.
+  ///
+  /// In cs, this message translates to:
+  /// **'Každé místo patří do výškového pásma V1 (do ~500 m), V2 (~500–1 000 m) nebo V3 (nad ~1 000 m). Sousední místa se smí lišit nejvýš o jedno pásmo, skok V1 ↔ V3 je chyba.'**
+  String get howToElevation;
+
+  /// No description provided for @howToScoringTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Body'**
+  String get howToScoringTitle;
+
+  /// No description provided for @howToScoring.
+  ///
+  /// In cs, this message translates to:
+  /// **'Za každé správné rozhodnutí získáš bod. První chyba sérii ukončí. Od 10 bodů se začnou objevovat i trojice karet.'**
+  String get howToScoring;
+
+  /// No description provided for @howToMapTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Mapa'**
+  String get howToMapTitle;
+
+  /// No description provided for @howToMap.
+  ///
+  /// In cs, this message translates to:
+  /// **'Po každém kole se karty otočí a mapa ukáže, kde všechna posuzovaná místa leží.'**
+  String get howToMap;
+
+  /// No description provided for @howToExampleTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Příklady'**
+  String get howToExampleTitle;
+
+  /// No description provided for @howToExampleValid.
+  ///
+  /// In cs, this message translates to:
+  /// **'Z1 V2 → Z3 V3: správně (posun na východ, výška o jedno pásmo).'**
+  String get howToExampleValid;
+
+  /// No description provided for @howToExampleInvalid.
+  ///
+  /// In cs, this message translates to:
+  /// **'Z3 V1 → Z2 V1: špatně (návrat na západ).'**
+  String get howToExampleInvalid;
+
+  /// No description provided for @howToExampleInvalid2.
+  ///
+  /// In cs, this message translates to:
+  /// **'Z2 V1 → Z2 V3: špatně (skok o dvě výšková pásma).'**
+  String get howToExampleInvalid2;
+
+  /// No description provided for @howToPlaceholder.
+  ///
+  /// In cs, this message translates to:
+  /// **'Grafickou podobu návodu dodá autor později.'**
+  String get howToPlaceholder;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'O hře'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutPlaceholder.
+  ///
+  /// In cs, this message translates to:
+  /// **'[DOPLNÍ AUTOR] Proč hra vznikla, jak vznikl nápad a vztah k deskové hře Karetní výšlap.'**
+  String get aboutPlaceholder;
+
+  /// No description provided for @aboutAuthorship.
+  ///
+  /// In cs, this message translates to:
+  /// **'Herní mechanika, pravidla a koncept jsou autorským dílem vlastníka projektu.'**
+  String get aboutAuthorship;
+
+  /// No description provided for @licensesTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zdroje a licence'**
+  String get licensesTitle;
+
+  /// No description provided for @licenseMap.
+  ///
+  /// In cs, this message translates to:
+  /// **'Hranice krajů: Natural Earth (public domain), naturalearthdata.com.'**
+  String get licenseMap;
+
+  /// No description provided for @licenseCoordinates.
+  ///
+  /// In cs, this message translates to:
+  /// **'Souřadnice míst: Wikipedie (cs.wikipedia.org).'**
+  String get licenseCoordinates;
+
+  /// No description provided for @licenseCards.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ilustrace karet: licence se ověřují, obrázky proto nejsou součástí repozitáře.'**
+  String get licenseCards;
+
+  /// No description provided for @licenseSoftware.
+  ///
+  /// In cs, this message translates to:
+  /// **'Licence použitého softwaru'**
+  String get licenseSoftware;
+
+  /// No description provided for @dataErrorTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Data karet nejsou platná'**
+  String get dataErrorTitle;
+
+  /// No description provided for @imageMissing.
+  ///
+  /// In cs, this message translates to:
+  /// **'Obrázek není k dispozici'**
+  String get imageMissing;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['cs', 'de', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'cs':
+      return AppLocalizationsCs();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
