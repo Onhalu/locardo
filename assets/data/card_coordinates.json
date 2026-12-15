@@ -1,0 +1,507 @@
+{
+ "version": "2026-12-15",
+ "description": "Souřadnice míst z karetni_vyslap_karty.json (klíč = id karty), WGS84. Zdroj: cs.wikipedia.org (vlastnost coordinates), není-li uvedeno jinak.",
+ "coordinates": {
+  "1": {
+   "lat": 50.61139,
+   "lon": 16.115,
+   "source": "wikipedia"
+  },
+  "2": {
+   "lat": 49.143,
+   "lon": 17.497,
+   "source": "manual",
+   "note": "Baťův kanál je liniový objekt; bod u Spytihněvi (Zlínský kraj)."
+  },
+  "3": {
+   "lat": 50.79114,
+   "lon": 15.14257,
+   "source": "wikipedia"
+  },
+  "4": {
+   "lat": 50.53904,
+   "lon": 14.7197,
+   "source": "wikipedia"
+  },
+  "5": {
+   "lat": 49.64222,
+   "lon": 14.87278,
+   "source": "wikipedia"
+  },
+  "6": {
+   "lat": 50.39987,
+   "lon": 12.78178,
+   "source": "wikipedia"
+  },
+  "7": {
+   "lat": 48.9771,
+   "lon": 13.8121,
+   "source": "wikipedia"
+  },
+  "8": {
+   "lat": 50.40984,
+   "lon": 12.92455,
+   "source": "wikipedia"
+  },
+  "9": {
+   "lat": 49.17917,
+   "lon": 13.1825,
+   "source": "wikipedia"
+  },
+  "10": {
+   "lat": 49.4894,
+   "lon": 18.3017,
+   "source": "wikipedia"
+  },
+  "11": {
+   "lat": 48.81099,
+   "lon": 14.31521,
+   "source": "wikipedia"
+  },
+  "12": {
+   "lat": 50.19518,
+   "lon": 16.98057,
+   "source": "wikipedia"
+  },
+  "13": {
+   "lat": 50.30468,
+   "lon": 16.35073,
+   "source": "wikipedia"
+  },
+  "14": {
+   "lat": 49.67056,
+   "lon": 16.03222,
+   "source": "wikipedia"
+  },
+  "15": {
+   "lat": 48.76745,
+   "lon": 14.03257,
+   "source": "wikipedia"
+  },
+  "16": {
+   "lat": 49.05771,
+   "lon": 13.55799,
+   "source": "wikipedia"
+  },
+  "17": {
+   "lat": 50.08609,
+   "lon": 12.83986,
+   "source": "wikipedia"
+  },
+  "18": {
+   "lat": 49.1075,
+   "lon": 17.31083,
+   "source": "wikipedia"
+  },
+  "19": {
+   "lat": 50.44514,
+   "lon": 13.25731,
+   "source": "wikipedia"
+  },
+  "20": {
+   "lat": 49.51812,
+   "lon": 17.62857,
+   "source": "wikipedia"
+  },
+  "21": {
+   "lat": 49.93955,
+   "lon": 14.18793,
+   "source": "wikipedia"
+  },
+  "22": {
+   "lat": 49.16611,
+   "lon": 13.56389,
+   "source": "wikipedia"
+  },
+  "23": {
+   "lat": 50.18697,
+   "lon": 12.75444,
+   "source": "wikipedia"
+  },
+  "24": {
+   "lat": 49.45083,
+   "lon": 16.31889,
+   "source": "wikipedia"
+  },
+  "25": {
+   "lat": 50.0781,
+   "lon": 16.3086,
+   "source": "wikipedia"
+  },
+  "26": {
+   "lat": 48.656,
+   "lon": 14.36511,
+   "source": "wikipedia"
+  },
+  "27": {
+   "lat": 50.20917,
+   "lon": 15.83194,
+   "source": "wikipedia"
+  },
+  "28": {
+   "lat": 50.35857,
+   "lon": 12.93474,
+   "source": "wikipedia"
+  },
+  "29": {
+   "lat": 50.22938,
+   "lon": 17.20471,
+   "source": "wikipedia"
+  },
+  "30": {
+   "lat": 50.37609,
+   "lon": 13.2714,
+   "source": "wikipedia"
+  },
+  "31": {
+   "lat": 50.0731,
+   "lon": 17.30692,
+   "source": "wikipedia"
+  },
+  "32": {
+   "lat": 50.23056,
+   "lon": 12.8725,
+   "source": "wikipedia"
+  },
+  "33": {
+   "lat": 49.07444,
+   "lon": 16.48472,
+   "source": "wikipedia"
+  },
+  "34": {
+   "lat": 50.39611,
+   "lon": 12.96778,
+   "source": "wikipedia"
+  },
+  "35": {
+   "lat": 50.22386,
+   "lon": 13.69576,
+   "source": "wikipedia"
+  },
+  "36": {
+   "lat": 50.2075,
+   "lon": 16.84694,
+   "source": "wikipedia"
+  },
+  "37": {
+   "lat": 49.94844,
+   "lon": 15.26823,
+   "source": "wikipedia"
+  },
+  "38": {
+   "lat": 49.01935,
+   "lon": 13.57959,
+   "source": "wikipedia"
+  },
+  "39": {
+   "lat": 49.09982,
+   "lon": 17.75748,
+   "source": "wikipedia"
+  },
+  "40": {
+   "lat": 49.54583,
+   "lon": 18.4475,
+   "source": "wikipedia"
+  },
+  "41": {
+   "lat": 50.32598,
+   "lon": 16.38611,
+   "source": "wikipedia"
+  },
+  "42": {
+   "lat": 48.80559,
+   "lon": 16.63779,
+   "source": "wikipedia"
+  },
+  "43": {
+   "lat": 50.5549,
+   "lon": 13.93109,
+   "source": "wikipedia"
+  },
+  "44": {
+   "lat": 49.56148,
+   "lon": 16.07422,
+   "source": "wikipedia"
+  },
+  "45": {
+   "lat": 49.59389,
+   "lon": 17.25083,
+   "source": "wikipedia"
+  },
+  "46": {
+   "lat": 50.76948,
+   "lon": 14.4849,
+   "source": "wikipedia"
+  },
+  "47": {
+   "lat": 50.69349,
+   "lon": 15.73325,
+   "source": "wikipedia"
+  },
+  "48": {
+   "lat": 48.77111,
+   "lon": 13.85722,
+   "source": "wikipedia"
+  },
+  "49": {
+   "lat": 50.35611,
+   "lon": 12.83972,
+   "source": "wikipedia"
+  },
+  "50": {
+   "lat": 49.3768,
+   "lon": 17.7002,
+   "source": "wikipedia"
+  },
+  "51": {
+   "lat": 49.10544,
+   "lon": 17.39427,
+   "source": "wikipedia"
+  },
+  "52": {
+   "lat": 49.37324,
+   "lon": 16.72982,
+   "source": "wikipedia"
+  },
+  "53": {
+   "lat": 50.085,
+   "lon": 17.17889,
+   "source": "wikipedia"
+  },
+  "54": {
+   "lat": 49.68,
+   "lon": 12.66694,
+   "source": "wikipedia"
+  },
+  "55": {
+   "lat": 49.49032,
+   "lon": 18.26583,
+   "source": "wikipedia"
+  },
+  "56": {
+   "lat": 49.49184,
+   "lon": 18.22279,
+   "source": "wikipedia"
+  },
+  "57": {
+   "lat": 48.9911,
+   "lon": 13.8183,
+   "source": "wikipedia"
+  },
+  "58": {
+   "lat": 50.75632,
+   "lon": 15.20592,
+   "source": "wikipedia"
+  },
+  "59": {
+   "lat": 49.36007,
+   "lon": 16.02618,
+   "source": "wikipedia"
+  },
+  "60": {
+   "lat": 49.12314,
+   "lon": 14.11665,
+   "source": "wikipedia"
+  },
+  "61": {
+   "lat": 49.5572,
+   "lon": 16.2864,
+   "source": "wikipedia"
+  },
+  "62": {
+   "lat": 50.1015,
+   "lon": 12.7864,
+   "source": "wikipedia"
+  },
+  "63": {
+   "lat": 50.22445,
+   "lon": 16.12973,
+   "source": "wikipedia"
+  },
+  "64": {
+   "lat": 50.34659,
+   "lon": 12.74099,
+   "source": "wikipedia"
+  },
+  "65": {
+   "lat": 50.25417,
+   "lon": 13.43778,
+   "source": "wikipedia"
+  },
+  "66": {
+   "lat": 49.1728,
+   "lon": 13.2086,
+   "source": "wikipedia"
+  },
+  "67": {
+   "lat": 49.5272,
+   "lon": 18.1607,
+   "source": "wikipedia"
+  },
+  "68": {
+   "lat": 48.91667,
+   "lon": 17.7825,
+   "source": "wikipedia"
+  },
+  "69": {
+   "lat": 49.45852,
+   "lon": 18.14305,
+   "source": "wikipedia"
+  },
+  "70": {
+   "lat": 48.9944,
+   "lon": 14.75,
+   "source": "wikipedia"
+  },
+  "71": {
+   "lat": 49.8237,
+   "lon": 14.4341,
+   "source": "wikipedia"
+  },
+  "72": {
+   "lat": 49.50806,
+   "lon": 18.37083,
+   "source": "wikipedia"
+  },
+  "73": {
+   "lat": 50.8408,
+   "lon": 15.1836,
+   "source": "wikipedia"
+  },
+  "74": {
+   "lat": 50.73611,
+   "lon": 15.74028,
+   "source": "wikipedia"
+  },
+  "75": {
+   "lat": 49.05083,
+   "lon": 14.44194,
+   "source": "wikipedia"
+  },
+  "76": {
+   "lat": 50.00431,
+   "lon": 12.60558,
+   "source": "wikipedia"
+  },
+  "77": {
+   "lat": 50.72604,
+   "lon": 15.60743,
+   "source": "wikipedia"
+  },
+  "78": {
+   "lat": 49.5918,
+   "lon": 18.11744,
+   "source": "wikipedia"
+  },
+  "79": {
+   "lat": 49.4939,
+   "lon": 18.2758,
+   "source": "wikipedia"
+  },
+  "80": {
+   "lat": 49.18423,
+   "lon": 15.45277,
+   "source": "wikipedia"
+  },
+  "81": {
+   "lat": 50.78778,
+   "lon": 14.02889,
+   "source": "wikipedia"
+  },
+  "82": {
+   "lat": 50.30167,
+   "lon": 16.39778,
+   "source": "wikipedia"
+  },
+  "83": {
+   "lat": 48.85778,
+   "lon": 17.67583,
+   "source": "wikipedia"
+  },
+  "84": {
+   "lat": 50.46111,
+   "lon": 13.08667,
+   "source": "wikipedia"
+  },
+  "85": {
+   "lat": 49.05253,
+   "lon": 13.77427,
+   "source": "wikipedia"
+  },
+  "86": {
+   "lat": 48.64505,
+   "lon": 14.10327,
+   "source": "wikipedia"
+  },
+  "87": {
+   "lat": 49.7934,
+   "lon": 13.1702,
+   "source": "wikipedia"
+  },
+  "88": {
+   "lat": 50.45907,
+   "lon": 15.76463,
+   "source": "wikipedia"
+  },
+  "89": {
+   "lat": 50.83394,
+   "lon": 15.25927,
+   "source": "wikipedia"
+  },
+  "90": {
+   "lat": 49.17833,
+   "lon": 13.25389,
+   "source": "wikipedia"
+  },
+  "91": {
+   "lat": 50.65249,
+   "lon": 15.7417,
+   "source": "wikipedia"
+  },
+  "92": {
+   "lat": 50.73263,
+   "lon": 14.98459,
+   "source": "wikipedia"
+  },
+  "93": {
+   "lat": 50.08306,
+   "lon": 17.23097,
+   "source": "wikipedia"
+  },
+  "94": {
+   "lat": 49.86391,
+   "lon": 17.87477,
+   "source": "wikipedia"
+  },
+  "95": {
+   "lat": 49.58,
+   "lon": 15.94194,
+   "source": "wikipedia"
+  },
+  "96": {
+   "lat": 48.88924,
+   "lon": 14.35698,
+   "source": "wikipedia"
+  },
+  "97": {
+   "lat": 48.8758,
+   "lon": 16.6619,
+   "source": "wikipedia"
+  },
+  "98": {
+   "lat": 49.65011,
+   "lon": 15.30134,
+   "source": "wikipedia"
+  },
+  "99": {
+   "lat": 49.48886,
+   "lon": 18.26514,
+   "source": "wikipedia"
+  },
+  "100": {
+   "lat": 49.13754,
+   "lon": 13.23522,
+   "source": "wikipedia"
+  }
+ }
+}
