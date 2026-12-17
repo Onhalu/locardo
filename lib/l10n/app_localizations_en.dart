@@ -1,0 +1,295 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Locardo';
+
+  @override
+  String get appTagline => 'Can you tell whether the hike is planned right?';
+
+  @override
+  String get menuPlay => 'Play';
+
+  @override
+  String get menuHowToPlay => 'How to play';
+
+  @override
+  String get menuAbout => 'About';
+
+  @override
+  String get menuLanguage => 'Language';
+
+  @override
+  String bestScore(int score) {
+    return 'Personal best: $score';
+  }
+
+  @override
+  String streakLabel(int score) {
+    return 'Streak: $score';
+  }
+
+  @override
+  String get questionPrompt =>
+      'Are the places in the correct order from left to right?';
+
+  @override
+  String get answerCorrect => 'Correct';
+
+  @override
+  String get answerIncorrect => 'Incorrect';
+
+  @override
+  String get resultRight => 'Well done! +1 point';
+
+  @override
+  String get resultWrong => 'Wrong – the streak ends';
+
+  @override
+  String get rowWasValid => 'The row was in a correct order.';
+
+  @override
+  String get rowWasInvalid => 'The row was in a wrong order.';
+
+  @override
+  String transitionCards(int from, int to) {
+    return 'Card $from → $to';
+  }
+
+  @override
+  String transitionValid(
+    int fromZone,
+    int toZone,
+    int fromElevation,
+    int toElevation,
+  ) {
+    return 'Z$fromZone → Z$toZone, V$fromElevation → V$toElevation: both rules are met.';
+  }
+
+  @override
+  String zoneBackwards(int fromZone, int toZone) {
+    return 'Z$fromZone → Z$toZone: going back to the west is not allowed.';
+  }
+
+  @override
+  String elevationJump(int fromElevation, int toElevation) {
+    return 'V$fromElevation → V$toElevation: jumping two elevation categories is not allowed.';
+  }
+
+  @override
+  String get transitionOkShort => 'valid';
+
+  @override
+  String get transitionBadShort => 'rule broken';
+
+  @override
+  String get nextChallenge => 'Next';
+
+  @override
+  String get showGameOver => 'Show result';
+
+  @override
+  String get mapTitle => 'Map of the places in this round';
+
+  @override
+  String get mapHint => 'Tap a region to see its name and zone.';
+
+  @override
+  String mapRegionInfo(String region, int zone, String zoneName) {
+    return '$region – Z$zone $zoneName';
+  }
+
+  @override
+  String get mapSemantics =>
+      'Map of Czechia with the places from this challenge';
+
+  @override
+  String cardRegion(String region) {
+    return 'Region: $region';
+  }
+
+  @override
+  String elevationMeters(int meters) {
+    return '$meters m a.s.l.';
+  }
+
+  @override
+  String cardSemantics(int position, String name) {
+    return 'Card $position: $name';
+  }
+
+  @override
+  String get zone1 => 'Western Gate';
+
+  @override
+  String get zone2 => 'Heart of Bohemia';
+
+  @override
+  String get zone3 => 'Highlands and Watershed';
+
+  @override
+  String get zone4 => 'Moravian Gate';
+
+  @override
+  String get elevation1 => 'up to ~500 m';
+
+  @override
+  String get elevation2 => '~500–1,000 m';
+
+  @override
+  String get elevation3 => 'above ~1,000 m';
+
+  @override
+  String get typeNature => 'Nature';
+
+  @override
+  String get typeHistorical => 'Historical';
+
+  @override
+  String get typeTechnical => 'Technical';
+
+  @override
+  String get typeCity => 'City';
+
+  @override
+  String get zonesLegend => 'Zones';
+
+  @override
+  String get gameOverTitle => 'Game over';
+
+  @override
+  String gameOverScore(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Streak: $score points',
+      one: 'Streak: 1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newRecord => 'New personal best!';
+
+  @override
+  String get playAgain => 'Play again';
+
+  @override
+  String get backToMenu => 'Menu';
+
+  @override
+  String get share => 'Share result';
+
+  @override
+  String shareText(int score, String url) {
+    return 'My Locardo streak: $score. Can you beat it? $url';
+  }
+
+  @override
+  String shareRecordText(int score, String url) {
+    return 'New personal best in Locardo: $score! Can you beat it? $url';
+  }
+
+  @override
+  String get shareCopied => 'Result copied to the clipboard.';
+
+  @override
+  String get leaderboardSoon => 'A leaderboard with sign-in is coming soon.';
+
+  @override
+  String get howToPlayTitle => 'How to play';
+
+  @override
+  String get howToIntro =>
+      'You will see 2 or 3 places side by side. Decide whether a hike from left to right would follow both rules. Zones and elevations are revealed only after you answer.';
+
+  @override
+  String get howToZoneTitle => 'Rule I – Geography';
+
+  @override
+  String get howToZone =>
+      'Czechia is split into 4 zones from west to east (Z1–Z4). The next place must be in the same or a more eastern zone. You may skip zones, but never go back west.';
+
+  @override
+  String get howToElevationTitle => 'Rule II – Elevation';
+
+  @override
+  String get howToElevation =>
+      'Every place belongs to an elevation category V1 (up to ~500 m), V2 (~500–1,000 m) or V3 (above ~1,000 m). Neighbouring places may differ by at most one category; V1 ↔ V3 is a mistake.';
+
+  @override
+  String get howToScoringTitle => 'Scoring';
+
+  @override
+  String get howToScoring =>
+      'Each correct decision earns a point. The first mistake ends the streak. From 10 points on, three-card rows appear as well.';
+
+  @override
+  String get howToMapTitle => 'Map';
+
+  @override
+  String get howToMap =>
+      'After every round the cards flip and a map shows where all the places are.';
+
+  @override
+  String get howToExampleTitle => 'Examples';
+
+  @override
+  String get howToExampleValid =>
+      'Z1 V2 → Z3 V3: correct (moving east, elevation changes by one).';
+
+  @override
+  String get howToExampleInvalid =>
+      'Z3 V1 → Z2 V1: incorrect (going back west).';
+
+  @override
+  String get howToExampleInvalid2 =>
+      'Z2 V1 → Z2 V3: incorrect (jump of two elevation categories).';
+
+  @override
+  String get howToPlaceholder =>
+      'The illustrated version of these instructions will be provided by the author.';
+
+  @override
+  String get aboutTitle => 'About';
+
+  @override
+  String get aboutPlaceholder =>
+      '[TO BE PROVIDED BY THE AUTHOR] Why the game was created, how the idea came about and its relation to the board game Karetní výšlap.';
+
+  @override
+  String get aboutAuthorship =>
+      'The game mechanics, rules and concept are original work of the project owner.';
+
+  @override
+  String get licensesTitle => 'Sources and licenses';
+
+  @override
+  String get licenseMap =>
+      'Region boundaries: Natural Earth (public domain), naturalearthdata.com.';
+
+  @override
+  String get licenseCoordinates =>
+      'Place coordinates: Wikipedia (cs.wikipedia.org).';
+
+  @override
+  String get licenseCards =>
+      'Card illustrations: licenses are being verified, so the images are not part of the repository.';
+
+  @override
+  String get licenseSoftware => 'Software licenses';
+
+  @override
+  String get dataErrorTitle => 'Card data is invalid';
+
+  @override
+  String get imageMissing => 'Image not available';
+}

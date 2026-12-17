@@ -1,0 +1,292 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Czech (`cs`).
+class AppLocalizationsCs extends AppLocalizations {
+  AppLocalizationsCs([String locale = 'cs']) : super(locale);
+
+  @override
+  String get appTitle => 'Locardo';
+
+  @override
+  String get appTagline => 'Poznáš, jestli je výšlap naplánovaný správně?';
+
+  @override
+  String get menuPlay => 'Hrát';
+
+  @override
+  String get menuHowToPlay => 'Jak hrát';
+
+  @override
+  String get menuAbout => 'O hře';
+
+  @override
+  String get menuLanguage => 'Jazyk';
+
+  @override
+  String bestScore(int score) {
+    return 'Osobní rekord: $score';
+  }
+
+  @override
+  String streakLabel(int score) {
+    return 'Série: $score';
+  }
+
+  @override
+  String get questionPrompt => 'Jsou místa seřazená správně zleva doprava?';
+
+  @override
+  String get answerCorrect => 'Správně';
+
+  @override
+  String get answerIncorrect => 'Špatně';
+
+  @override
+  String get resultRight => 'Trefa! +1 bod';
+
+  @override
+  String get resultWrong => 'Chyba – série končí';
+
+  @override
+  String get rowWasValid => 'Řada byla seřazená správně.';
+
+  @override
+  String get rowWasInvalid => 'Řada byla seřazená špatně.';
+
+  @override
+  String transitionCards(int from, int to) {
+    return '$from. → $to. karta';
+  }
+
+  @override
+  String transitionValid(
+    int fromZone,
+    int toZone,
+    int fromElevation,
+    int toElevation,
+  ) {
+    return 'Z$fromZone → Z$toZone, V$fromElevation → V$toElevation: obě pravidla platí.';
+  }
+
+  @override
+  String zoneBackwards(int fromZone, int toZone) {
+    return 'Z$fromZone → Z$toZone: zpátky na západ se jít nesmí.';
+  }
+
+  @override
+  String elevationJump(int fromElevation, int toElevation) {
+    return 'V$fromElevation → V$toElevation: skok o dvě výšková pásma není povolen.';
+  }
+
+  @override
+  String get transitionOkShort => 'v pořádku';
+
+  @override
+  String get transitionBadShort => 'porušení pravidla';
+
+  @override
+  String get nextChallenge => 'Další';
+
+  @override
+  String get showGameOver => 'Zobrazit výsledek';
+
+  @override
+  String get mapTitle => 'Mapa posuzovaných míst';
+
+  @override
+  String get mapHint => 'Klepnutím na kraj zobrazíš jeho název a zónu.';
+
+  @override
+  String mapRegionInfo(String region, int zone, String zoneName) {
+    return '$region – Z$zone $zoneName';
+  }
+
+  @override
+  String get mapSemantics => 'Mapa Česka s vyznačenými místy z této výzvy';
+
+  @override
+  String cardRegion(String region) {
+    return 'Kraj: $region';
+  }
+
+  @override
+  String elevationMeters(int meters) {
+    return '$meters m n. m.';
+  }
+
+  @override
+  String cardSemantics(int position, String name) {
+    return 'Karta $position: $name';
+  }
+
+  @override
+  String get zone1 => 'Západní brána';
+
+  @override
+  String get zone2 => 'Srdce Čech';
+
+  @override
+  String get zone3 => 'Rozvodí a Vysočina';
+
+  @override
+  String get zone4 => 'Moravská brána';
+
+  @override
+  String get elevation1 => 'do ~500 m';
+
+  @override
+  String get elevation2 => '~500–1 000 m';
+
+  @override
+  String get elevation3 => 'nad ~1 000 m';
+
+  @override
+  String get typeNature => 'Přírodní';
+
+  @override
+  String get typeHistorical => 'Historická';
+
+  @override
+  String get typeTechnical => 'Technická';
+
+  @override
+  String get typeCity => 'Město';
+
+  @override
+  String get zonesLegend => 'Zóny';
+
+  @override
+  String get gameOverTitle => 'Konec hry';
+
+  @override
+  String gameOverScore(int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: 'Série: $score bodů',
+      few: 'Série: $score body',
+      one: 'Série: 1 bod',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newRecord => 'Nový osobní rekord!';
+
+  @override
+  String get playAgain => 'Hrát znovu';
+
+  @override
+  String get backToMenu => 'Menu';
+
+  @override
+  String get share => 'Sdílet výsledek';
+
+  @override
+  String shareText(int score, String url) {
+    return 'Moje série v Locardu: $score. Zkus ji překonat! $url';
+  }
+
+  @override
+  String shareRecordText(int score, String url) {
+    return 'Nový osobní rekord v Locardu: $score! Zkus ho překonat! $url';
+  }
+
+  @override
+  String get shareCopied => 'Výsledek je zkopírovaný ve schránce.';
+
+  @override
+  String get leaderboardSoon => 'Žebříček s přihlášením připravujeme.';
+
+  @override
+  String get howToPlayTitle => 'Jak hrát';
+
+  @override
+  String get howToIntro =>
+      'Uvidíš 2 nebo 3 místa vedle sebe. Rozhodni, jestli by výšlap zleva doprava dodržel obě pravidla. Zóny a výšky se ukážou až po tvé odpovědi.';
+
+  @override
+  String get howToZoneTitle => 'Pravidlo I – Geografie';
+
+  @override
+  String get howToZone =>
+      'Česko je rozdělené do 4 zón od západu na východ (Z1–Z4). Další místo musí být ve stejné nebo východnější zóně. Zóny přeskakovat smíš, vracet se na západ ne.';
+
+  @override
+  String get howToElevationTitle => 'Pravidlo II – Výška';
+
+  @override
+  String get howToElevation =>
+      'Každé místo patří do výškového pásma V1 (do ~500 m), V2 (~500–1 000 m) nebo V3 (nad ~1 000 m). Sousední místa se smí lišit nejvýš o jedno pásmo, skok V1 ↔ V3 je chyba.';
+
+  @override
+  String get howToScoringTitle => 'Body';
+
+  @override
+  String get howToScoring =>
+      'Za každé správné rozhodnutí získáš bod. První chyba sérii ukončí. Od 10 bodů se začnou objevovat i trojice karet.';
+
+  @override
+  String get howToMapTitle => 'Mapa';
+
+  @override
+  String get howToMap =>
+      'Po každém kole se karty otočí a mapa ukáže, kde všechna posuzovaná místa leží.';
+
+  @override
+  String get howToExampleTitle => 'Příklady';
+
+  @override
+  String get howToExampleValid =>
+      'Z1 V2 → Z3 V3: správně (posun na východ, výška o jedno pásmo).';
+
+  @override
+  String get howToExampleInvalid => 'Z3 V1 → Z2 V1: špatně (návrat na západ).';
+
+  @override
+  String get howToExampleInvalid2 =>
+      'Z2 V1 → Z2 V3: špatně (skok o dvě výšková pásma).';
+
+  @override
+  String get howToPlaceholder => 'Grafickou podobu návodu dodá autor později.';
+
+  @override
+  String get aboutTitle => 'O hře';
+
+  @override
+  String get aboutPlaceholder =>
+      '[DOPLNÍ AUTOR] Proč hra vznikla, jak vznikl nápad a vztah k deskové hře Karetní výšlap.';
+
+  @override
+  String get aboutAuthorship =>
+      'Herní mechanika, pravidla a koncept jsou autorským dílem vlastníka projektu.';
+
+  @override
+  String get licensesTitle => 'Zdroje a licence';
+
+  @override
+  String get licenseMap =>
+      'Hranice krajů: Natural Earth (public domain), naturalearthdata.com.';
+
+  @override
+  String get licenseCoordinates =>
+      'Souřadnice míst: Wikipedie (cs.wikipedia.org).';
+
+  @override
+  String get licenseCards =>
+      'Ilustrace karet: licence se ověřují, obrázky proto nejsou součástí repozitáře.';
+
+  @override
+  String get licenseSoftware => 'Licence použitého softwaru';
+
+  @override
+  String get dataErrorTitle => 'Data karet nejsou platná';
+
+  @override
+  String get imageMissing => 'Obrázek není k dispozici';
+}

@@ -1,0 +1,33 @@
+/// Tunable gameplay parameters (see instruction.md, section 5).
+class GameConfig {
+  const GameConfig({
+    this.threeCardsFromScore = 10,
+    this.threeCardShare = 0.5,
+    this.validShare = 0.5,
+    this.subtleInvalidShare = 0.7,
+    this.recentCardWindow = 12,
+    this.maxSameAnswerRun = 4,
+    this.flipDuration = const Duration(milliseconds: 650),
+  });
+
+  /// Below this score every challenge has two cards.
+  final int threeCardsFromScore;
+
+  /// Share of three-card challenges once [threeCardsFromScore] is reached.
+  final double threeCardShare;
+
+  /// Share of challenges whose correct answer is "correct order".
+  final double validShare;
+
+  /// Share of invalid challenges with exactly one violated condition.
+  /// The rest violate two or more conditions.
+  final double subtleInvalidShare;
+
+  /// Cards shown in this many most recent card slots are avoided when possible.
+  final int recentCardWindow;
+
+  /// Longest allowed run of challenges with the same expected answer.
+  final int maxSameAnswerRun;
+
+  final Duration flipDuration;
+}
