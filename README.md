@@ -35,6 +35,10 @@ flutter test                      # pravidla, generátor (simulace 10 000 výzev
 dart run tool/validate_cards.dart # validace karet + přesné počty správných dvojic a trojic
 ```
 
+## Nasazení
+
+Každý push do `main` (nebo ruční spuštění) pustí workflow [`deploy-wedos.yml`](.github/workflows/deploy-wedos.yml). Workflow spustí testy, sestaví web a přes FTPS ho nahraje na WEDOS do `domains/locardo.limitlessdreams.cz/`. Potřebuje GitHub secrets `WEDOS_FTP_HOST`, `WEDOS_FTP_USER` a `WEDOS_FTP_PASSWORD`. Směrování adres jako `/play` zajišťuje `web/.htaccess`.
+
 ## Struktura
 
 ```
