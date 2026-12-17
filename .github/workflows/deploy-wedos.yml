@@ -1,0 +1,101 @@
+name: Deploy to WEDOS (locardo.limitlessdreams.cz)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: wedos-deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # Matches the version pubspec.lock was resolved with (needs >= 3.47).
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Test
+        run: flutter test
+
+      - name: Build web
+        run: flutter build web --release
+
+      - name: Verify build output
+        run: |
+          set -euo pipefail
+          # Flutter copies web/.htaccess; fall back to an explicit copy just in case.
+          if [ ! -f build/web/.htaccess ]; then
+            echo "build/web/.htaccess missing, copying web/.htaccess"
+            cp web/.htaccess build/web/.htaccess
+          fi
+          test -f build/web/index.html || { echo "::error::build/web/index.html missing"; exit 1; }
+          test -f build/web/.htaccess || { echo "::error::build/web/.htaccess missing"; exit 1; }
+          echo "Files to upload: $(find build/web -type f ! -name '.DS_Store' | wc -l)"
+
+      - name: Validate FTP secrets
+        env:
+          FTP_HOST: ${{ secrets.WEDOS_FTP_HOST }}
+          FTP_USER: ${{ secrets.WEDOS_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.WEDOS_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          missing=0
+          if [ "${#FTP_HOST}" -lt 5 ]; then echo "::error::WEDOS_FTP_HOST is missing or too short"; missing=1; fi
+          if [ "${#FTP_USER}" -lt 3 ]; then echo "::error::WEDOS_FTP_USER is missing or too short"; missing=1; fi
+          if [ "${#FTP_PASSWORD}" -lt 1 ]; then echo "::error::WEDOS_FTP_PASSWORD is missing"; missing=1; fi
+          [ "$missing" -eq 0 ] || exit 1
+          echo "FTP secrets present."
+
+      - name: Upload to WEDOS over FTPS
+        env:
+          FTP_HOST: ${{ secrets.WEDOS_FTP_HOST }}
+          FTP_USER: ${{ secrets.WEDOS_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.WEDOS_FTP_PASSWORD }}
+          # WEDOS serves the subdomain from domains/<domain>/, never subdom/.
+          REMOTE_DIR: domains/locardo.limitlessdreams.cz
+        run: |
+          set -uo pipefail
+          ok=0
+          fail=0
+          while IFS= read -r -d '' file; do
+            rel="${file#build/web/}"
+            url="ftp://${FTP_HOST}/${REMOTE_DIR}/${rel}"
+            uploaded=0
+            for attempt in $(seq 1 10); do
+              if curl --ssl-reqd --ftp-pasv --ftp-skip-pasv-ip --ftp-create-dirs \
+                  --user "${FTP_USER}:${FTP_PASSWORD}" \
+                  -T "build/web/${rel}" "${url}" \
+                  -o /dev/null --silent --show-error; then
+                uploaded=1
+                break
+              fi
+              echo "Retry ${attempt}/10 for ${rel}"
+              sleep 2
+            done
+            if [ "$uploaded" -eq 1 ]; then
+              ok=$((ok + 1))
+              echo "OK   ${rel}"
+            else
+              fail=$((fail + 1))
+              echo "::error::FAIL ${rel}"
+            fi
+          done < <(find build/web -type f ! -name '.DS_Store' -print0 | sort -z)
+          echo "Uploaded: ${ok}, failed: ${fail}"
+          [ "$fail" -eq 0 ] || exit 1
