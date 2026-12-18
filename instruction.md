@@ -669,7 +669,7 @@ The planned testing subdomain is:
 
 This subdomain will be used for development previews and testing.
 
-It is hosted on WEDOS (Apache). `.github/workflows/deploy-wedos.yml` runs on every push to `main` (or manually): it runs the tests, builds `flutter build web --release` and uploads `build/web` over FTPS to `domains/locardo.limitlessdreams.cz/`. Never upload to `subdom/` on WEDOS. `web/.htaccess` (copied into the build) rewrites unknown paths to `index.html` so `go_router` routes such as `/play` work. Required GitHub secrets: `WEDOS_FTP_HOST`, `WEDOS_FTP_USER`, `WEDOS_FTP_PASSWORD`. Card illustrations are not deployed (section 6.3); the deployed app loads them from `obrazek_url`.
+It is hosted on WEDOS (Apache). `.github/workflows/deploy-wedos.yml` runs on every push to `main` (or manually): it runs the tests, builds `flutter build web --release` and uploads `build/web` over FTPS to `domains/locardo.limitlessdreams.cz/`. Never upload to `subdom/` on WEDOS. `web/.htaccess` (copied into the build) rewrites unknown paths to `index.html` so `go_router` routes such as `/play` work. Do not put `Options` directives into `.htaccess`: WEDOS does not allow them and answers every request with HTTP 500. Required GitHub secrets: `WEDOS_FTP_HOST`, `WEDOS_FTP_USER`, `WEDOS_FTP_PASSWORD`. Card illustrations are not deployed (section 6.3); the deployed app loads them from `obrazek_url`.
 
 The user owns the main domain:
 
