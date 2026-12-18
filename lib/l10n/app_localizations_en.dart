@@ -317,6 +317,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imageMissing => 'Image not available';
 
   @override
+  String get menuSupport => 'Support';
+
+  @override
   String get homeTooltip => 'Home';
 
   @override

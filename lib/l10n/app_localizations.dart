@@ -612,6 +612,12 @@ abstract class AppLocalizations {
   /// **'Obrázek není k dispozici'**
   String get imageMissing;
 
+  /// No description provided for @menuSupport.
+  ///
+  /// In cs, this message translates to:
+  /// **'Podpořit'**
+  String get menuSupport;
+
   /// No description provided for @homeTooltip.
   ///
   /// In cs, this message translates to:

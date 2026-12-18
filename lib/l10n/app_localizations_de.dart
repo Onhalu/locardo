@@ -318,6 +318,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get imageMissing => 'Bild nicht verfügbar';
 
   @override
+  String get menuSupport => 'Unterstützen';
+
+  @override
   String get homeTooltip => 'Startseite';
 
   @override

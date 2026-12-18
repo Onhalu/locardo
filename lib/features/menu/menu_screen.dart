@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/locardo_button.dart';
 import '../../shared/widgets/site_footer.dart';
 import '../game/game_controller.dart';
+import '../game/open_link.dart';
 
 class MenuScreen extends ConsumerWidget {
   const MenuScreen({super.key});
@@ -25,68 +26,94 @@ class MenuScreen extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Image.asset(
-                    'assets/logo/locardo_logo.png',
-                    key: const Key('locardo-logo'),
-                    width: logoWidth,
-                    height: logoWidth * 512 / 507,
-                    fit: BoxFit.contain,
-                    semanticLabel: l10n.appTitle,
-                    filterQuality: FilterQuality.high,
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    l10n.appTagline,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: BrandColors.bark,
-                      fontWeight: FontWeight.w500,
+        child: Column(
+          children: [
+            Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 440),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Image.asset(
+                          'assets/logo/locardo_logo.png',
+                          key: const Key('locardo-logo'),
+                          width: logoWidth,
+                          height: logoWidth * 512 / 507,
+                          fit: BoxFit.contain,
+                          semanticLabel: l10n.appTitle,
+                          filterQuality: FilterQuality.high,
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          l10n.appTagline,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: BrandColors.bark,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        const SizedBox(height: 32),
+                        LocardoButton(
+                          autofocus: true,
+                          label: l10n.menuPlay,
+                          icon: Icons.play_arrow,
+                          onPressed: () {
+                            ref.read(gameControllerProvider.notifier).newGame();
+                            context.go('/play');
+                          },
+                        ),
+                        const SizedBox(height: 12),
+                        LocardoButton(
+                          variant: LocardoButtonVariant.secondary,
+                          label: l10n.menuHowToPlay,
+                          icon: Icons.help_outline,
+                          onPressed: () => context.go('/how-to-play'),
+                        ),
+                        const SizedBox(height: 12),
+                        LocardoButton(
+                          variant: LocardoButtonVariant.secondary,
+                          label: l10n.menuAbout,
+                          icon: Icons.info_outline,
+                          onPressed: () => context.go('/about'),
+                        ),
+                        const SizedBox(height: 24),
+                        Text(
+                          l10n.bestScore(best),
+                          textAlign: TextAlign.center,
+                          style: onestFigures(
+                            fontSize: 16,
+                            weight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 32),
-                  LocardoButton(
-                    autofocus: true,
-                    label: l10n.menuPlay,
-                    icon: Icons.play_arrow,
-                    onPressed: () {
-                      ref.read(gameControllerProvider.notifier).newGame();
-                      context.go('/play');
-                    },
+                ),
+              ),
+            ),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(12, 0, 12, 8),
+              child: Row(
+                children: [
+                  Flexible(
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: _SupportPill(),
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 12),
-                  LocardoButton(
-                    variant: LocardoButtonVariant.secondary,
-                    label: l10n.menuHowToPlay,
-                    icon: Icons.help_outline,
-                    onPressed: () => context.go('/how-to-play'),
-                  ),
-                  const SizedBox(height: 12),
-                  LocardoButton(
-                    variant: LocardoButtonVariant.secondary,
-                    label: l10n.menuAbout,
-                    icon: Icons.info_outline,
-                    onPressed: () => context.go('/about'),
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    l10n.bestScore(best),
-                    textAlign: TextAlign.center,
-                    style: onestFigures(fontSize: 16, weight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 24),
-                  const _LanguagePicker(),
+                  SizedBox(width: 8),
+                  _FlagLanguagePicker(),
                 ],
               ),
             ),
-          ),
+          ],
         ),
       ),
       bottomNavigationBar: const SiteFooter(),
@@ -94,69 +121,122 @@ class MenuScreen extends ConsumerWidget {
   }
 }
 
-class _LanguagePicker extends ConsumerWidget {
-  const _LanguagePicker();
+class _SupportPill extends StatelessWidget {
+  const _SupportPill();
+
+  static const _url = 'https://buymeacoffee.com/limitlessdreams';
+
+  @override
+  Widget build(BuildContext context) {
+    final label = AppLocalizations.of(context).menuSupport;
+    return Semantics(
+      link: true,
+      button: true,
+      label: label,
+      child: Material(
+        color: BrandColors.neutral,
+        shape: const StadiumBorder(
+          side: BorderSide(color: BrandColors.forest, width: 1.5),
+        ),
+        child: InkWell(
+          key: const Key('support-link'),
+          onTap: () => openExternalLink(_url),
+          customBorder: const StadiumBorder(),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.coffee_rounded,
+                  size: 18,
+                  color: BrandColors.forest,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  label,
+                  style: onest(
+                    fontSize: 13,
+                    weight: FontWeight.w700,
+                    height: 1.2,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FlagLanguagePicker extends ConsumerWidget {
+  const _FlagLanguagePicker();
 
   static const _labels = {'cs': 'Čeština', 'de': 'Deutsch', 'en': 'English'};
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
     final current = ref.watch(localeProvider).languageCode;
-    return Column(
+    return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Text(l10n.menuLanguage, style: Theme.of(context).textTheme.labelLarge),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          alignment: WrapAlignment.center,
-          children: [
-            for (final code in supportedLanguageCodes)
-              _LanguageChip(
-                label: _labels[code]!,
-                selected: current == code,
-                onPressed: () => ref.read(localeProvider.notifier).select(code),
-              ),
-          ],
-        ),
+        for (final code in supportedLanguageCodes) ...[
+          if (code != supportedLanguageCodes.first) const SizedBox(width: 6),
+          _FlagButton(
+            code: code,
+            label: _labels[code]!,
+            selected: current == code,
+            onPressed: () => ref.read(localeProvider.notifier).select(code),
+          ),
+        ],
       ],
     );
   }
 }
 
-class _LanguageChip extends StatelessWidget {
-  const _LanguageChip({
+class _FlagButton extends StatelessWidget {
+  const _FlagButton({
+    required this.code,
     required this.label,
     required this.selected,
     required this.onPressed,
   });
 
+  final String code;
   final String label;
   final bool selected;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: selected ? BrandColors.forest : BrandColors.neutral,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: BrandColors.forest, width: 1.5),
-      ),
-      child: InkWell(
-        onTap: onPressed,
-        borderRadius: BorderRadius.circular(12),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Text(
-              label,
-              style: onest(
-                fontSize: 14,
-                weight: FontWeight.w600,
-                color: selected ? BrandColors.cream : BrandColors.forest,
+    return Tooltip(
+      message: label,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: label,
+        child: Material(
+          color: selected ? BrandColors.neutral : BrandColors.cream,
+          shape: CircleBorder(
+            side: BorderSide(
+              color: selected ? BrandColors.forest : BrandColors.beige,
+              width: selected ? 2 : 1,
+            ),
+          ),
+          child: InkWell(
+            key: Key('lang-$code'),
+            onTap: onPressed,
+            customBorder: const CircleBorder(),
+            child: SizedBox(
+              width: 34,
+              height: 34,
+              child: Padding(
+                padding: const EdgeInsets.all(5),
+                child: Opacity(
+                  opacity: selected ? 1 : 0.55,
+                  child: CustomPaint(painter: _FlagPainter(code)),
+                ),
               ),
             ),
           ),
@@ -164,4 +244,100 @@ class _LanguageChip extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Miniature vector flags. Emoji flags render as letter pairs in Chromium.
+class _FlagPainter extends CustomPainter {
+  const _FlagPainter(this.code);
+
+  final String code;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    canvas.save();
+    canvas.clipRRect(
+      RRect.fromRectAndRadius(rect, Radius.circular(size.shortestSide * 0.18)),
+    );
+    switch (code) {
+      case 'de':
+        _germany(canvas, size);
+      case 'en':
+        _unitedKingdom(canvas, size);
+      default:
+        _czechia(canvas, size);
+    }
+    canvas.restore();
+  }
+
+  void _czechia(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, w, h / 2),
+      Paint()..color = const Color(0xFFFFFFFF),
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(0, h / 2, w, h / 2),
+      Paint()..color = const Color(0xFFD7141A),
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, 0)
+        ..lineTo(w * 0.46, h / 2)
+        ..lineTo(0, h)
+        ..close(),
+      Paint()..color = const Color(0xFF11457E),
+    );
+  }
+
+  void _germany(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final band = h / 3;
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, w, band),
+      Paint()..color = const Color(0xFF000000),
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(0, band, w, band),
+      Paint()..color = const Color(0xFFDD0000),
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(0, band * 2, w, band),
+      Paint()..color = const Color(0xFFFFCE00),
+    );
+  }
+
+  void _unitedKingdom(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    const blue = Color(0xFF012169);
+    const white = Color(0xFFFFFFFF);
+    const red = Color(0xFFC8102E);
+    canvas.drawRect(Offset.zero & size, Paint()..color = blue);
+
+    void line(Offset a, Offset b, Color color, double width) {
+      canvas.drawLine(
+        a,
+        b,
+        Paint()
+          ..color = color
+          ..strokeWidth = width
+          ..strokeCap = StrokeCap.square,
+      );
+    }
+
+    line(Offset(0, 0), Offset(w, h), white, h * 0.28);
+    line(Offset(w, 0), Offset(0, h), white, h * 0.28);
+    line(Offset(0, 0), Offset(w, h), red, h * 0.1);
+    line(Offset(w, 0), Offset(0, h), red, h * 0.1);
+    line(Offset(w / 2, 0), Offset(w / 2, h), white, w * 0.34);
+    line(Offset(0, h / 2), Offset(w, h / 2), white, h * 0.34);
+    line(Offset(w / 2, 0), Offset(w / 2, h), red, w * 0.18);
+    line(Offset(0, h / 2), Offset(w, h / 2), red, h * 0.18);
+  }
+
+  @override
+  bool shouldRepaint(_FlagPainter old) => old.code != code;
 }

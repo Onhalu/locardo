@@ -315,6 +315,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get imageMissing => 'Obrázek není k dispozici';
 
   @override
+  String get menuSupport => 'Podpořit';
+
+  @override
   String get homeTooltip => 'Domů';
 
   @override

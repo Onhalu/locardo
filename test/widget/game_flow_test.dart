@@ -108,11 +108,11 @@ void main() {
   testWidgets('language can be switched to English and German', (tester) async {
     await _pumpApp(tester);
 
-    await tester.tap(find.text('English'));
+    await tester.tap(find.byTooltip('English'));
     await tester.pumpAndSettle();
     expect(find.text('Play'), findsOneWidget);
 
-    await tester.tap(find.text('Deutsch'));
+    await tester.tap(find.byTooltip('Deutsch'));
     await tester.pumpAndSettle();
     expect(find.text('Spielen'), findsOneWidget);
   });
