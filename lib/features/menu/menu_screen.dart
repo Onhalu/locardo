@@ -148,7 +148,7 @@ class _SupportPill extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(
-                  Icons.coffee_rounded,
+                  Icons.favorite_rounded,
                   size: 18,
                   color: BrandColors.forest,
                 ),
@@ -210,32 +210,40 @@ class _FlagButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Selected: 42 px outer, 3 px forest stroke, 2 px cream gap, 32 px flag.
+    final outer = selected ? 42.0 : 34.0;
+    final flag = selected ? 32.0 : 26.0;
     return Tooltip(
       message: label,
       child: Semantics(
         button: true,
         selected: selected,
         label: label,
-        child: Material(
-          color: selected ? BrandColors.neutral : BrandColors.cream,
-          shape: CircleBorder(
-            side: BorderSide(
-              color: selected ? BrandColors.forest : BrandColors.beige,
-              width: selected ? 2 : 1,
+        child: SizedBox(
+          width: outer,
+          height: outer,
+          child: Material(
+            color: BrandColors.cream,
+            shape: CircleBorder(
+              side: BorderSide(
+                color: selected ? BrandColors.forest : BrandColors.beige,
+                width: selected ? 3 : 1,
+              ),
             ),
-          ),
-          child: InkWell(
-            key: Key('lang-$code'),
-            onTap: onPressed,
-            customBorder: const CircleBorder(),
-            child: SizedBox(
-              width: 34,
-              height: 34,
-              child: Padding(
-                padding: const EdgeInsets.all(5),
+            child: InkWell(
+              key: Key('lang-$code'),
+              onTap: onPressed,
+              customBorder: const CircleBorder(),
+              child: Center(
                 child: Opacity(
                   opacity: selected ? 1 : 0.55,
-                  child: CustomPaint(painter: _FlagPainter(code)),
+                  child: ClipOval(
+                    child: SizedBox(
+                      width: flag,
+                      height: flag,
+                      child: CustomPaint(painter: _FlagPainter(code)),
+                    ),
+                  ),
                 ),
               ),
             ),
