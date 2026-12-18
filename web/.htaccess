@@ -6,11 +6,16 @@
 </IfModule>
 
 # WEDOS Global CDN caches static files for 30 days unless the origin
-# sends a short Cache-Control. These entrypoints must revalidate so a
-# deploy is not stuck behind that TTL. Query-string busting is applied
-# in deploy-wedos.yml; these headers cover the unversioned URLs too.
+# sends a short Cache-Control. Entrypoints must revalidate so a deploy is
+# not stuck behind that TTL. Query-string busting is applied in
+# deploy-wedos.yml; these headers cover the unversioned URLs too.
+# FontManifest.json, the asset manifests, and MaterialIcons-Regular.otf are
+# included: a stale copy leaves iOS Safari with a blank icon font after a
+# deploy. Correct and incorrect marks are also painted as vectors.
 <IfModule mod_headers.c>
-  <FilesMatch "(^|/)(index\.html|flutter_bootstrap\.js|flutter_service_worker\.js|version\.json|manifest\.json|main\.dart\.js)$">
+  <FilesMatch "(^|/)(index\.html|flutter_bootstrap\.js|flutter_service_worker\.js|version\.json|manifest\.json|main\.dart\.js|FontManifest\.json|AssetManifest\.bin\.json|AssetManifest\.json|MaterialIcons-Regular\.otf)$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
   </FilesMatch>
 </IfModule>

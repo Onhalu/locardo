@@ -37,8 +37,9 @@ jobs:
       - name: Build web
         # --pwa-strategy=none is deprecated in Flutter 3.50 but still required:
         # the default remains offline-first and would ship flutter_service_worker.js
-        # that keeps serving a stale app shell on mobile Safari. The flag emits an
-        # empty worker so this upload overwrites any previously deployed worker.
+        # that cache-firsts FontManifest.json and the icon font on mobile Safari.
+        # The flag emits an empty worker so this upload overwrites any previously
+        # deployed worker. Correct/incorrect marks are also painted as vectors.
         run: flutter build web --release --pwa-strategy=none
 
       - name: Cache-bust CDN entrypoints
@@ -72,8 +73,10 @@ jobs:
             cat >> "$HTACCESS" <<'EOF'
 
           <IfModule mod_headers.c>
-            <FilesMatch "(^|/)(index\.html|flutter_bootstrap\.js|flutter_service_worker\.js|version\.json|manifest\.json|main\.dart\.js)$">
+            <FilesMatch "(^|/)(index\.html|flutter_bootstrap\.js|flutter_service_worker\.js|version\.json|manifest\.json|main\.dart\.js|FontManifest\.json|AssetManifest\.bin\.json|AssetManifest\.json|MaterialIcons-Regular\.otf)$">
               Header set Cache-Control "no-cache, no-store, must-revalidate"
+              Header set Pragma "no-cache"
+              Header set Expires "0"
             </FilesMatch>
           </IfModule>
           EOF
@@ -83,7 +86,7 @@ jobs:
             exit 1
           }
           grep -q 'Header set Cache-Control "no-cache, no-store, must-revalidate"' "$HTACCESS"
-          for entry in index.html flutter_bootstrap.js flutter_service_worker.js version.json manifest.json main.dart.js; do
+          for entry in index.html flutter_bootstrap.js flutter_service_worker.js version.json manifest.json main.dart.js FontManifest.json AssetManifest.bin.json AssetManifest.json MaterialIcons-Regular.otf; do
             # FilesMatch escapes dots (flutter_bootstrap\.js). Accept either form.
             if ! grep -Fq "$entry" "$HTACCESS" && ! grep -Fq "${entry//./\\.}" "$HTACCESS"; then
               echo "::error::${HTACCESS} does not mention ${entry}"
@@ -162,12 +165,16 @@ jobs:
           fi
           test -f build/web/index.html || { echo "::error::build/web/index.html missing"; exit 1; }
           test -f build/web/.htaccess || { echo "::error::build/web/.htaccess missing"; exit 1; }
+          test -f build/web/assets/FontManifest.json || { echo "::error::FontManifest.json missing"; exit 1; }
+          test -f build/web/assets/fonts/MaterialIcons-Regular.otf || { echo "::error::MaterialIcons-Regular.otf missing"; exit 1; }
+          grep -q MaterialIcons build/web/assets/FontManifest.json || { echo "::error::FontManifest.json does not list MaterialIcons"; exit 1; }
           test -f build/web/flutter_bootstrap.js || { echo "::error::build/web/flutter_bootstrap.js missing"; exit 1; }
           grep -q 'src="flutter_bootstrap.js?v=' build/web/index.html || { echo "::error::index.html is not cache-busted"; exit 1; }
           grep -q 'href="manifest.json?v=' build/web/index.html || { echo "::error::manifest.json is not cache-busted"; exit 1; }
           grep -q '"mainJsPath":"main.dart.js?v=' build/web/flutter_bootstrap.js || { echo "::error::mainJsPath is not cache-busted"; exit 1; }
           grep -q 'RewriteRule . /index.html \[L\]' build/web/.htaccess || { echo "::error::SPA rewrite missing"; exit 1; }
           grep -q 'Header set Cache-Control "no-cache, no-store, must-revalidate"' build/web/.htaccess || { echo "::error::Cache-Control header missing"; exit 1; }
+          grep -q 'FontManifest' build/web/.htaccess || { echo "::error::FontManifest.json is not marked no-cache"; exit 1; }
           # `find -type f` includes dotfiles. FTP-Deploy-Action excludes them unless
           # configured; this job uploads with curl and must keep .htaccess in the set.
           find build/web -type f ! -name '.DS_Store' -print | grep -qx 'build/web/.htaccess' || {

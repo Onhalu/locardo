@@ -73,13 +73,18 @@ class CardFrontFace extends StatelessWidget {
     required this.card,
     this.forceCaption,
     this.showTypeName = false,
+    this.detail = false,
   });
 
   final GameCard card;
 
-  /// Null shows the caption only when the card is at least 180 px wide.
+  /// Shows the short caption. The playing card leaves it off so the drawing
+  /// can fill the face; the detail dialog opts in.
   final bool? forceCaption;
   final bool showTypeName;
+
+  /// Larger type icon and title, for [CardDetailDialog].
+  final bool detail;
 
   @override
   Widget build(BuildContext context) {
@@ -88,80 +93,67 @@ class CardFrontFace extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;
-          final height = constraints.maxHeight;
           final showCaption =
-              (forceCaption ?? width >= 168) &&
-              (card.caption?.isNotEmpty ?? false);
-          final nameSize = (width * 0.118).clamp(15.0, 28.0);
-          final captionSize = (width * 0.068).clamp(12.0, 16.0);
-          final idSize = (width * 0.072).clamp(12.0, 16.0);
-          final inset = math.max(10.0, width * 0.075);
-          final gapAfterArt = math.max(14.0, height * 0.05);
-          final gapAfterTitle = math.max(8.0, height * 0.028);
-          final gapBeforeIcon = math.max(12.0, height * 0.04);
-          final bottomPad = math.max(16.0, height * 0.055);
-          final sidePad = math.max(10.0, width * 0.07);
-          final iconSize = (width * 0.2).clamp(24.0, 36.0);
+              forceCaption == true && (card.caption?.isNotEmpty ?? false);
+          final nameSize = detail
+              ? 16.0
+              : (width * 0.072).clamp(12.0, 15.0);
+          final idSize = (width * 0.068).clamp(12.0, 14.0);
+          final iconSize = detail ? 30.0 : (width * 0.14).clamp(20.0, 24.0);
+          final artInset = math.max(2.0, width * 0.012);
 
-          final captionAndTitle = Column(
-            mainAxisSize: MainAxisSize.min,
+          return Column(
             children: [
-              Text(
-                card.name,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: onestHeading(
-                  fontSize: nameSize,
-                  weight: FontWeight.w700,
-                  height: 1.2,
-                ),
-              ),
-              if (showCaption) ...[
-                SizedBox(height: gapAfterTitle),
-                Text(
-                  card.caption!,
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: onest(
-                    fontSize: captionSize,
-                    color: BrandColors.bark,
-                    height: 1.2,
-                  ),
-                ),
-              ],
-            ],
-          );
-
-          return Stack(
-            children: [
-              Padding(
-                padding: EdgeInsets.fromLTRB(sidePad, 0, sidePad, bottomPad),
-                child: Column(
+              Expanded(
+                child: Stack(
                   children: [
-                    Expanded(
+                    Positioned.fill(
                       child: Padding(
                         padding: EdgeInsets.fromLTRB(
-                          width * 0.02,
-                          inset + idSize * 0.2,
-                          width * 0.02,
+                          artInset,
+                          artInset,
+                          artInset,
                           0,
                         ),
                         child: CardIllustration(card: card),
                       ),
                     ),
-                    SizedBox(height: gapAfterArt),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: SizedBox(
-                        width: math.max(1, width - sidePad * 2),
-                        child: captionAndTitle,
+                    Positioned(
+                      top: 4,
+                      right: 6,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: BrandColors.neutral.withValues(alpha: 0.92),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5,
+                            vertical: 1,
+                          ),
+                          child: Text(
+                            '#${card.id}',
+                            style: onest(
+                              fontSize: idSize,
+                              weight: FontWeight.w600,
+                              color: BrandColors.bark,
+                              height: 1.2,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                    SizedBox(height: gapBeforeIcon),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(6, 2, 6, detail ? 8 : 5),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         CardTypeIcon(
                           type: card.type,
@@ -170,37 +162,51 @@ class CardFrontFace extends StatelessWidget {
                               ? null
                               : l10n.typeName(card.type),
                         ),
-                        if (showTypeName) ...[
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: Text(
-                              l10n.typeName(card.type),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: onest(
-                                fontSize: math.max(12, captionSize),
-                                weight: FontWeight.w600,
-                                height: 1.2,
-                              ),
+                        const SizedBox(width: 7),
+                        Flexible(
+                          child: Text(
+                            card.name,
+                            textAlign: TextAlign.start,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: onestHeading(
+                              fontSize: nameSize,
+                              weight: FontWeight.w700,
+                              height: 1.2,
                             ),
                           ),
-                        ],
+                        ),
                       ],
                     ),
+                    if (showCaption) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        card.caption!,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: onest(
+                          fontSize: 12,
+                          color: BrandColors.bark,
+                          height: 1.2,
+                        ),
+                      ),
+                    ],
+                    if (showTypeName) ...[
+                      const SizedBox(height: 1),
+                      Text(
+                        l10n.typeName(card.type),
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: onest(
+                          fontSize: 12,
+                          weight: FontWeight.w600,
+                          height: 1.2,
+                        ),
+                      ),
+                    ],
                   ],
-                ),
-              ),
-              Positioned(
-                top: inset,
-                right: inset,
-                child: Text(
-                  '#${card.id}',
-                  style: onest(
-                    fontSize: idSize,
-                    weight: FontWeight.w600,
-                    color: BrandColors.bark,
-                    height: 1.2,
-                  ),
                 ),
               ),
             ],

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/color_adjust.dart';
+import 'mark_glyph.dart';
 
 enum AnswerKind { yes, no }
 
@@ -50,9 +51,12 @@ class _AnswerIconButtonState extends State<AnswerIconButton> {
   @override
   Widget build(BuildContext context) {
     final enabled = _enabled;
-    final icon = widget.kind == AnswerKind.yes
-        ? Icons.check_rounded
-        : Icons.close_rounded;
+    final mark = MarkGlyph(
+      kind: widget.kind == AnswerKind.yes ? MarkKind.check : MarkKind.cross,
+      size: _diameter * 0.56,
+      color: Colors.white,
+      strokeWidth: 4,
+    );
 
     return Semantics(
       button: true,
@@ -109,13 +113,7 @@ class _AnswerIconButtonState extends State<AnswerIconButton> {
                             customBorder: const CircleBorder(),
                             onTap: enabled ? _activate : null,
                             child: Center(
-                              child: ExcludeSemantics(
-                                child: Icon(
-                                  icon,
-                                  size: _diameter * 0.55,
-                                  color: BrandColors.neutral,
-                                ),
-                              ),
+                              child: ExcludeSemantics(child: mark),
                             ),
                           ),
                         ),

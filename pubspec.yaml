@@ -25,6 +25,11 @@ dev_dependencies:
   shared_preferences_platform_interface: ^2.4.2
 
 flutter:
+  # Still bundles MaterialIcons for chrome icons (home, arrows, chevrons).
+  # Correct/incorrect marks are custom-painted in MarkGlyph so they stay
+  # visible when iOS Safari fails to load MaterialIcons-Regular.otf — release
+  # builds tree-shake that font, and a cached FontManifest.json on WEDOS can
+  # point Safari at a subset that no longer contains the check and cross.
   uses-material-design: true
   generate: true
 

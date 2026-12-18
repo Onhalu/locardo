@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/mark_glyph.dart';
 
 /// Three paper cards that teach the game. Neighbours peek in, and the
 /// chevrons, dots, counter and arrow keys all move the same page.
@@ -392,10 +393,13 @@ class _RoundMark extends StatelessWidget {
       width: 72,
       height: 72,
       decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      child: Icon(
-        yes ? Icons.check_rounded : Icons.close_rounded,
-        color: BrandColors.neutral,
-        size: 34,
+      child: Center(
+        child: MarkGlyph(
+          kind: yes ? MarkKind.check : MarkKind.cross,
+          size: 36,
+          color: Colors.white,
+          strokeWidth: 4,
+        ),
       ),
     );
   }
@@ -977,7 +981,12 @@ class _Example extends StatelessWidget {
           ),
           _CodeChip(right),
           const SizedBox(width: 8),
-          Icon(ok ? Icons.check_circle : Icons.cancel, color: mark, size: 26),
+          MarkGlyph(
+            kind: ok ? MarkKind.check : MarkKind.cross,
+            size: 24,
+            color: mark,
+            strokeWidth: 3,
+          ),
           const SizedBox(width: 6),
           Expanded(
             child: Text(caption, style: onest(fontSize: 15, height: 1.25)),

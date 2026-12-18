@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme.dart';
 import '../../domain/game_card.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/mark_glyph.dart';
 import 'card_face.dart';
 import 'game_controller.dart';
 import 'open_link.dart';
@@ -42,12 +43,12 @@ class _CardDetailDialogState extends ConsumerState<CardDetailDialog> {
     }
     final media = MediaQuery.sizeOf(context);
     final czechFact = Localizations.localeOf(context).languageCode != 'cs';
-    final dialogWidth = math.min(480.0, media.width - 32);
+    final dialogWidth = math.min(520.0, media.width - 32);
     final verticalChrome = revealed ? 220.0 : 88.0;
     final cardWidth = [
       dialogWidth - 48,
       math.max(120.0, media.height - verticalChrome) * cardAspectRatio,
-      360.0,
+      400.0,
     ].reduce(math.min);
 
     final card = SizedBox(
@@ -60,6 +61,7 @@ class _CardDetailDialogState extends ConsumerState<CardDetailDialog> {
                 card: widget.card,
                 forceCaption: true,
                 showTypeName: true,
+                detail: true,
               ),
       ),
     );
@@ -201,7 +203,12 @@ class _CardDetailDialogState extends ConsumerState<CardDetailDialog> {
                     key: const Key('card-detail-close'),
                     tooltip: l10n.cardDetailClose,
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close, color: BrandColors.forest),
+                    icon: const MarkGlyph(
+                      kind: MarkKind.cross,
+                      size: 22,
+                      color: BrandColors.forest,
+                      strokeWidth: 2.6,
+                    ),
                   ),
                 ),
               ],
