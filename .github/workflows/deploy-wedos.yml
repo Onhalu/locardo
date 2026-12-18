@@ -35,18 +35,149 @@ jobs:
         run: flutter test
 
       - name: Build web
-        run: flutter build web --release
+        # --pwa-strategy=none is deprecated in Flutter 3.50 but still required:
+        # the default remains offline-first and would ship flutter_service_worker.js
+        # that keeps serving a stale app shell on mobile Safari. The flag emits an
+        # empty worker so this upload overwrites any previously deployed worker.
+        run: flutter build web --release --pwa-strategy=none
 
-      - name: Verify build output
+      - name: Cache-bust CDN entrypoints
+        shell: bash
         run: |
           set -euo pipefail
-          # Flutter copies web/.htaccess; fall back to an explicit copy just in case.
+          if [ -n "${GITHUB_SHA:-}" ]; then
+            BUILD_VER="${GITHUB_SHA::8}"
+          else
+            BUILD_VER="$(date +%s)"
+          fi
+          if ! [[ "$BUILD_VER" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            echo "::error::BUILD_VER is empty or unsafe: ${BUILD_VER}"
+            exit 1
+          fi
+          echo "BUILD_VER=${BUILD_VER}"
+
+          INDEX="build/web/index.html"
+          BOOT="build/web/flutter_bootstrap.js"
+          HTACCESS="build/web/.htaccess"
+          test -f "$INDEX" || { echo "::error::${INDEX} missing"; exit 1; }
+          test -f "$BOOT" || { echo "::error::${BOOT} missing"; exit 1; }
+
+          # Flutter copies web/.htaccess. If a future Flutter drop skips dotfiles,
+          # restore it here and keep the SPA rewrite rules intact.
+          if [ ! -f "$HTACCESS" ]; then
+            echo "build/web/.htaccess missing, copying web/.htaccess"
+            cp web/.htaccess "$HTACCESS"
+          fi
+          if ! grep -q 'Header set Cache-Control "no-cache, no-store, must-revalidate"' "$HTACCESS"; then
+            cat >> "$HTACCESS" <<'EOF'
+
+          <IfModule mod_headers.c>
+            <FilesMatch "(^|/)(index\.html|flutter_bootstrap\.js|flutter_service_worker\.js|version\.json|manifest\.json|main\.dart\.js)$">
+              Header set Cache-Control "no-cache, no-store, must-revalidate"
+            </FilesMatch>
+          </IfModule>
+          EOF
+          fi
+          grep -q 'RewriteRule . /index.html \[L\]' "$HTACCESS" || {
+            echo "::error::SPA rewrite missing from ${HTACCESS}"
+            exit 1
+          }
+          grep -q 'Header set Cache-Control "no-cache, no-store, must-revalidate"' "$HTACCESS"
+          for entry in index.html flutter_bootstrap.js flutter_service_worker.js version.json manifest.json main.dart.js; do
+            # FilesMatch escapes dots (flutter_bootstrap\.js). Accept either form.
+            if ! grep -Fq "$entry" "$HTACCESS" && ! grep -Fq "${entry//./\\.}" "$HTACCESS"; then
+              echo "::error::${HTACCESS} does not mention ${entry}"
+              exit 1
+            fi
+          done
+
+          # An empty worker overwrites a previously deployed offline-first worker.
+          # FTP upload does not delete remote files, so the empty file must exist.
+          # A missing or non-empty file means --pwa-strategy=none was dropped.
+          if [ ! -f build/web/flutter_service_worker.js ] || [ -s build/web/flutter_service_worker.js ]; then
+            echo "::error::flutter_service_worker.js must exist and be empty so this deploy overwrites a caching service worker"
+            exit 1
+          fi
+
+          python3 - "$BUILD_VER" "$INDEX" "$BOOT" <<'PY'
+          import pathlib, sys
+          ver, index_path, boot_path = sys.argv[1:]
+          index = pathlib.Path(index_path).read_text()
+          boot = pathlib.Path(boot_path).read_text()
+
+          def swap_attr(text, attr, filename, label):
+              old = f'{attr}="{filename}"'
+              new = f'{attr}="{filename}?v={ver}"'
+              if old not in text:
+                  raise SystemExit(f'::error::{label} is missing {old}')
+              return text.replace(old, new)
+
+          index = swap_attr(index, "src", "flutter_bootstrap.js", "index.html")
+          index = swap_attr(index, "href", "manifest.json", "index.html")
+          if f'src="flutter_bootstrap.js?v={ver}"' not in index:
+              raise SystemExit("::error::index.html flutter_bootstrap.js was not cache-busted")
+          if f'href="manifest.json?v={ver}"' not in index:
+              raise SystemExit("::error::index.html manifest.json was not cache-busted")
+          if 'src="flutter_bootstrap.js"' in index or 'href="manifest.json"' in index:
+              raise SystemExit("::error::index.html still has an unversioned entry URL")
+
+          # Flutter 3.50 fetches the app from buildConfig.mainJsPath
+          # ("mainJsPath":"main.dart.js" inside _flutter.buildConfig). The inlined
+          # loader also contains quoted "main.dart.js" fallbacks. Rewrite every
+          # quoted occurrence so the script URL the loader inserts is versioned.
+          needle = '"main.dart.js"'
+          if needle not in boot:
+              raise SystemExit('::error::flutter_bootstrap.js does not reference "main.dart.js"')
+          count = boot.count(needle)
+          boot = boot.replace(needle, f'"main.dart.js?v={ver}"')
+          expected = f'"mainJsPath":"main.dart.js?v={ver}"'
+          if expected not in boot:
+              raise SystemExit(
+                  "::error::mainJsPath was not rewritten; Flutter's loader would still fetch unversioned main.dart.js"
+              )
+          if needle in boot:
+              raise SystemExit('::error::unversioned "main.dart.js" remains in flutter_bootstrap.js')
+          load_at = boot.rfind("_flutter.loader.load")
+          if load_at < 0:
+              raise SystemExit("::error::flutter_bootstrap.js has no _flutter.loader.load call")
+          invocation = boot[load_at:].lstrip()
+          if not invocation.startswith("_flutter.loader.load();"):
+              raise SystemExit(
+                  "::error::flutter_bootstrap.js still configures a service worker: "
+                  + invocation.splitlines()[0][:180]
+              )
+
+          pathlib.Path(index_path).write_text(index)
+          pathlib.Path(boot_path).write_text(boot)
+          print(f"Rewrote {count} main.dart.js reference(s); loader call is _flutter.loader.load();")
+          PY
+
+      - name: Verify build output
+        shell: bash
+        run: |
+          set -euo pipefail
           if [ ! -f build/web/.htaccess ]; then
             echo "build/web/.htaccess missing, copying web/.htaccess"
             cp web/.htaccess build/web/.htaccess
           fi
           test -f build/web/index.html || { echo "::error::build/web/index.html missing"; exit 1; }
           test -f build/web/.htaccess || { echo "::error::build/web/.htaccess missing"; exit 1; }
+          test -f build/web/flutter_bootstrap.js || { echo "::error::build/web/flutter_bootstrap.js missing"; exit 1; }
+          grep -q 'src="flutter_bootstrap.js?v=' build/web/index.html || { echo "::error::index.html is not cache-busted"; exit 1; }
+          grep -q 'href="manifest.json?v=' build/web/index.html || { echo "::error::manifest.json is not cache-busted"; exit 1; }
+          grep -q '"mainJsPath":"main.dart.js?v=' build/web/flutter_bootstrap.js || { echo "::error::mainJsPath is not cache-busted"; exit 1; }
+          grep -q 'RewriteRule . /index.html \[L\]' build/web/.htaccess || { echo "::error::SPA rewrite missing"; exit 1; }
+          grep -q 'Header set Cache-Control "no-cache, no-store, must-revalidate"' build/web/.htaccess || { echo "::error::Cache-Control header missing"; exit 1; }
+          # `find -type f` includes dotfiles. FTP-Deploy-Action excludes them unless
+          # configured; this job uploads with curl and must keep .htaccess in the set.
+          find build/web -type f ! -name '.DS_Store' -print | grep -qx 'build/web/.htaccess' || {
+            echo "::error::.htaccess is not in the upload set"
+            exit 1
+          }
+          if [ ! -f build/web/flutter_service_worker.js ] || [ -s build/web/flutter_service_worker.js ]; then
+            echo "::error::flutter_service_worker.js must exist and be empty"
+            exit 1
+          fi
           echo "Files to upload: $(find build/web -type f ! -name '.DS_Store' | wc -l)"
 
       - name: Validate FTP secrets
@@ -72,6 +203,13 @@ jobs:
           REMOTE_DIR: domains/locardo.limitlessdreams.cz
         run: |
           set -uo pipefail
+          # Dotfiles are included: `find -type f` lists .htaccess. Do not switch
+          # this loop to FTP-Deploy-Action without overriding its default dotfile
+          # exclude, or the Cache-Control rules never reach the origin.
+          if ! find build/web -type f -name '.htaccess' -print | grep -q '/\.htaccess$'; then
+            echo "::error::.htaccess is missing from the FTPS upload set"
+            exit 1
+          fi
           ok=0
           fail=0
           while IFS= read -r -d '' file; do

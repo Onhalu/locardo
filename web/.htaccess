@@ -4,3 +4,13 @@
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
 </IfModule>
+
+# WEDOS Global CDN caches static files for 30 days unless the origin
+# sends a short Cache-Control. These entrypoints must revalidate so a
+# deploy is not stuck behind that TTL. Query-string busting is applied
+# in deploy-wedos.yml; these headers cover the unversioned URLs too.
+<IfModule mod_headers.c>
+  <FilesMatch "(^|/)(index\.html|flutter_bootstrap\.js|flutter_service_worker\.js|version\.json|manifest\.json|main\.dart\.js)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+</IfModule>
