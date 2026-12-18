@@ -76,7 +76,7 @@ class _LocardoButtonState extends State<LocardoButton> {
     };
 
     final labelStyle =
-        jakarta(
+        onest(
           fontSize: 16,
           weight: FontWeight.w600,
           color: labelColor,

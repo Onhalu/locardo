@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/locardo_button.dart';
+import '../../shared/widgets/site_footer.dart';
 import '../game/game_controller.dart';
 
 class MenuScreen extends ConsumerWidget {
@@ -18,22 +21,28 @@ class MenuScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final best = ref.watch(bestStreakProvider);
 
+    final logoWidth = math.min(240.0, MediaQuery.sizeOf(context).width - 64);
     return Scaffold(
       body: SafeArea(
+        bottom: false,
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    l10n.appTitle,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.displayMedium,
+                  Image.asset(
+                    'assets/logo/locardo_logo.png',
+                    key: const Key('locardo-logo'),
+                    width: logoWidth,
+                    height: logoWidth * 512 / 507,
+                    fit: BoxFit.contain,
+                    semanticLabel: l10n.appTitle,
+                    filterQuality: FilterQuality.high,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 12),
                   Text(
                     l10n.appTagline,
                     textAlign: TextAlign.center,
@@ -70,10 +79,7 @@ class MenuScreen extends ConsumerWidget {
                   Text(
                     l10n.bestScore(best),
                     textAlign: TextAlign.center,
-                    style: jakartaFigures(
-                      fontSize: 16,
-                      weight: FontWeight.w600,
-                    ),
+                    style: onestFigures(fontSize: 16, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 24),
                   const _LanguagePicker(),
@@ -83,6 +89,7 @@ class MenuScreen extends ConsumerWidget {
           ),
         ),
       ),
+      bottomNavigationBar: const SiteFooter(),
     );
   }
 }
@@ -146,7 +153,7 @@ class _LanguageChip extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Text(
               label,
-              style: jakarta(
+              style: onest(
                 fontSize: 14,
                 weight: FontWeight.w600,
                 color: selected ? BrandColors.cream : BrandColors.forest,

@@ -60,7 +60,8 @@ void main() {
   ) async {
     await _pumpApp(tester);
 
-    expect(find.text('Locardo'), findsOneWidget);
+    expect(find.byKey(const Key('locardo-logo')), findsOneWidget);
+    expect(find.text('limitlessdreams.cz'), findsOneWidget);
     await tester.tap(find.text('Hrát'));
     await tester.pumpAndSettle();
 

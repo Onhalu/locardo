@@ -1,47 +1,49 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'brand_colors.dart';
+import 'brand_typography.dart';
 import 'locardo_colors.dart';
 
-const playfairFamily = 'Playfair Display';
-const jakartaFamily = 'Plus Jakarta Sans';
-
-TextStyle playfair({
-  required double fontSize,
-  FontWeight weight = FontWeight.w700,
-  Color color = BrandColors.forest,
-  double height = 1.15,
-}) => TextStyle(
-  fontFamily: playfairFamily,
-  fontWeight: weight,
-  fontSize: fontSize,
-  color: color,
-  height: height,
-);
-
-TextStyle jakarta({
+/// UI text in Onest. Weights match the former Plus Jakarta Sans styles.
+TextStyle onest({
   required double fontSize,
   FontWeight weight = FontWeight.w400,
   Color color = BrandColors.forest,
   double height = 1.25,
   List<FontFeature>? features,
-}) => TextStyle(
-  fontFamily: jakartaFamily,
-  fontWeight: weight,
-  fontSize: fontSize,
-  color: color,
-  height: height,
-  fontFeatures: features,
-);
-
-TextStyle jakartaFigures({
-  required double fontSize,
-  FontWeight weight = FontWeight.w700,
-  Color color = BrandColors.forest,
-}) => jakarta(
+}) => BrandTypography.text(
   fontSize: fontSize,
   weight: weight,
   color: color,
+  height: height,
+  features: features,
+);
+
+/// Headings and card titles. Former Playfair 600/700 both become Onest 700.
+TextStyle onestHeading({
+  required double fontSize,
+  FontWeight weight = FontWeight.w700,
+  Color color = BrandColors.forest,
+  double height = BrandTypography.minLineHeight,
+  List<FontFeature>? features,
+}) => BrandTypography.heading(
+  fontSize: fontSize,
+  weight: weight,
+  color: color,
+  height: height,
+  features: features,
+);
+
+/// Streak and score figures stay tabular.
+TextStyle onestFigures({
+  required double fontSize,
+  FontWeight weight = FontWeight.w700,
+  Color color = BrandColors.forest,
+}) => onest(
+  fontSize: fontSize,
+  weight: weight,
+  color: color,
+  height: BrandTypography.minLineHeight,
   features: const [FontFeature.tabularFigures()],
 );
 
@@ -70,27 +72,28 @@ ThemeData buildAppTheme() {
       );
 
   final text = TextTheme(
-    displayLarge: playfair(fontSize: 48),
-    displayMedium: playfair(fontSize: 40),
-    displaySmall: playfair(fontSize: 32),
-    headlineLarge: playfair(fontSize: 28),
-    headlineMedium: playfair(fontSize: 24),
-    headlineSmall: playfair(fontSize: 22, weight: FontWeight.w600),
-    titleLarge: jakarta(fontSize: 20, weight: FontWeight.w700, height: 1.2),
-    titleMedium: jakarta(fontSize: 16, weight: FontWeight.w600),
-    titleSmall: jakarta(fontSize: 14, weight: FontWeight.w600),
-    bodyLarge: jakarta(fontSize: 16),
-    bodyMedium: jakarta(fontSize: 14),
-    bodySmall: jakarta(fontSize: 12, color: BrandColors.bark),
-    labelLarge: jakarta(fontSize: 14, weight: FontWeight.w600),
-    labelMedium: jakarta(fontSize: 12, weight: FontWeight.w600),
-    labelSmall: jakarta(fontSize: 12, weight: FontWeight.w600),
+    displayLarge: onestHeading(fontSize: 48),
+    displayMedium: onestHeading(fontSize: 40),
+    displaySmall: onestHeading(fontSize: 32),
+    headlineLarge: onestHeading(fontSize: 28),
+    headlineMedium: onestHeading(fontSize: 24),
+    headlineSmall: onestHeading(fontSize: 22),
+    titleLarge: onest(fontSize: 20, weight: FontWeight.w700, height: 1.2),
+    titleMedium: onest(fontSize: 16, weight: FontWeight.w600),
+    titleSmall: onest(fontSize: 14, weight: FontWeight.w600),
+    bodyLarge: onest(fontSize: 16),
+    bodyMedium: onest(fontSize: 14),
+    bodySmall: onest(fontSize: 12, color: BrandColors.bark),
+    labelLarge: onest(fontSize: 14, weight: FontWeight.w600),
+    labelMedium: onest(fontSize: 12, weight: FontWeight.w600),
+    labelSmall: onest(fontSize: 12, weight: FontWeight.w600),
   );
 
   return ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
     colorScheme: scheme,
+    fontFamily: BrandTypography.family,
     scaffoldBackgroundColor: BrandColors.cream,
     textTheme: text,
     extensions: [LocardoColors.light],
@@ -100,11 +103,11 @@ ThemeData buildAppTheme() {
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
-      titleTextStyle: jakarta(
+      titleTextStyle: onest(
         fontSize: 20,
         weight: FontWeight.w700,
         color: BrandColors.cream,
-        height: 1.1,
+        height: 1.2,
       ),
       iconTheme: const IconThemeData(color: BrandColors.cream, size: 24),
     ),
@@ -124,7 +127,7 @@ ThemeData buildAppTheme() {
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: BrandColors.forest,
-      contentTextStyle: jakarta(fontSize: 14, color: BrandColors.cream),
+      contentTextStyle: onest(fontSize: 14, color: BrandColors.cream),
     ),
   );
 }

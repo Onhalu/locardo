@@ -1,20 +1,18 @@
 # Asset licenses
 
-## Playfair Display
+## Onest
 
-Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display".
+Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest).
 
-Licensed under the SIL Open Font License, Version 1.1. The fonts are bundled as static instances (weights 600 and 700) so the app does not request fonts from Google at runtime.
-
-## Plus Jakarta Sans
-
-Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans).
-
-Licensed under the SIL Open Font License, Version 1.1. Bundled weights: 400, 500, 600 and 800.
+Licensed under the SIL Open Font License, Version 1.1. The full license is in `assets/licenses/OFL.txt`. The variable font `assets/fonts/Onest[wght].ttf` is bundled so the app does not request fonts from Google at runtime. It is the same family Vandery uses for display type. Former Playfair Display 600 and 700 both map to Onest 700.
 
 ## Card type pictograms
 
-`assets/icons/ikon_prirodni.png`, `ikon_historicka.png`, `ikon_technicka.png` and `ikon_mesto.png` are the original Karetní výšlap location-type marks supplied by the project owner for Locardo. They are black silhouettes on a transparent background and are tinted Forest `#35483C` in the app.
+`assets/icons/place_type_nature.png`, `place_type_historical.png`, `place_type_technical.png` and `place_type_city.png` are the final_v2 bevel location-type marks. They keep their own bevel colours (`#374833`, `#5E7457`, `#A3B59D`, `#24301F`) and are not tinted in the app.
+
+## Logo
+
+`assets/logo/locardo_logo.png` is the official Locardo mark (transparent background, dark olive wordmark and card illustration). It is also the source for `web/favicon.png` and `web/icons/Icon-192.png` / `Icon-512.png`.
 
 ## Card illustrations
 

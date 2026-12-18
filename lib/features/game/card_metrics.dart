@@ -2,8 +2,10 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-/// Card width chosen so the question, a 3-card pyramid and the round answers
-/// fit in the viewport together. A 2-card row uses the same width.
+import '../../core/theme/app_theme.dart';
+
+/// Card width for the pyramid (and the 2-card row, which uses the same width)
+/// so the question, the cards and the round answers share one viewport.
 class CardMetrics {
   const CardMetrics({required this.cardWidth, required this.horizontalPadding});
 
@@ -13,49 +15,106 @@ class CardMetrics {
   double get cardHeight => cardWidth * 3 / 2;
 
   /// Horizontal room kept for the arrow between two cards.
-  static const markerSlot = 28.0;
+  static const markerSlot = 36.0;
 
-  /// Vertical block under a card: a 2 px gap plus the order badge.
-  static const badgeBlock = 20.0;
+  /// Gap under a card plus the order badge.
+  static const badgeBlock = 24.0;
 
   /// Gap between the two pyramid rows, where the diagonal markers sit.
-  static const markerBand = 22.0;
+  static const markerBand = 20.0;
 
-  static CardMetrics of(MediaQueryData mq) {
-    final width = mq.size.width;
-    final height = mq.size.height;
-    final scale = mq.textScaler.scale(1);
-    final horizontalPadding = width < 600 ? 8.0 : 16.0;
-    // Worst case: the question wraps to two lines. minHeight is 56.
-    final questionHeight = math.max(56.0, 22 * scale * 1.25 * 2);
-    final badge = badgeBlock * math.max(1.0, scale);
-    const answers = 64.0;
-    const scrollPad = 6.0;
-    const gaps = 6.0;
-    const safety = 8.0;
-    final chrome =
-        kToolbarHeight +
-        mq.padding.vertical +
-        scrollPad +
-        questionHeight +
-        gaps +
-        badge * 2 +
-        markerBand +
-        answers +
-        safety;
-    final available = math.max(180.0, height - chrome);
-    var cardWidth = available / 3; // two card heights at 2:3 → width = height * 2/3, and height*2 = available, so width = available/3
-    final maxByWidth = (width - horizontalPadding * 2 - markerSlot - 4) / 2;
-    cardWidth = math.min(cardWidth, maxByWidth);
-    final cap = width >= 760
+  /// Breathing room under the question, above the cards.
+  static const questionGap = 20.0;
+
+  /// Room between the cards and the circular answers.
+  static const answerGap = 24.0;
+
+  static const answerSize = 64.0;
+
+  static double paddingFor(double viewportWidth) =>
+      viewportWidth < 600 ? 8.0 : 16.0;
+
+  /// [questionHeight] is the laid-out question (or result banner stand-in).
+  /// [bodyHeight] is the scaffold body, already below the app bar and above
+  /// the footer.
+  static CardMetrics forBody({
+    required double viewportWidth,
+    required double bodyWidth,
+    required double bodyHeight,
+    required double questionHeight,
+  }) {
+    final horizontalPadding = paddingFor(viewportWidth);
+    final innerWidth = math.max(
+      80.0,
+      math.min(bodyWidth, 1120) - horizontalPadding * 2,
+    );
+    // Top pad 4 + question + gaps + 64 px answers + bottom pad 8,
+    // plus 4 px so a one-pixel measurement miss cannot overflow.
+    const verticalChrome = 4 + questionGap + answerGap + answerSize + 8 + 4;
+    final areaHeight = math.max(
+      72.0,
+      bodyHeight - questionHeight - verticalChrome,
+    );
+    return _fit(
+      viewportWidth: viewportWidth,
+      areaWidth: innerWidth,
+      areaHeight: areaHeight,
+      horizontalPadding: horizontalPadding,
+    );
+  }
+
+  static CardMetrics _fit({
+    required double viewportWidth,
+    required double areaWidth,
+    required double areaHeight,
+    required double horizontalPadding,
+  }) {
+    final chrome = badgeBlock * 2 + markerBand;
+    final available = math.max(48.0, areaHeight - chrome);
+    var cardWidth = available / 3;
+    final markerReserve = areaWidth >= 720 ? 88.0 : markerSlot;
+    final maxByWidth = (areaWidth - markerReserve) / 2;
+    if (maxByWidth.isFinite && maxByWidth > 0) {
+      cardWidth = math.min(cardWidth, maxByWidth);
+    }
+    final cap = viewportWidth >= 1100
+        ? 248.0
+        : viewportWidth >= 760
+        ? 224.0
+        : viewportWidth >= 600
         ? 200.0
-        : width >= 600
-        ? 184.0
-        : 168.0;
-    cardWidth = cardWidth.clamp(120.0, cap);
+        : 188.0;
+    cardWidth = math.min(cardWidth, cap);
+    final heightLimit = available / 3;
+    if (heightLimit.isFinite && heightLimit > 0) {
+      cardWidth = math.min(cardWidth, heightLimit);
+    }
+    cardWidth = math.max(64.0, cardWidth);
     return CardMetrics(
       cardWidth: cardWidth,
       horizontalPadding: horizontalPadding,
     );
   }
 }
+
+/// Height of the question line as it will actually wrap.
+double measureQuestionHeight({
+  required String question,
+  required double maxWidth,
+  required TextScaler textScaler,
+}) {
+  final painter = TextPainter(
+    text: TextSpan(text: question, style: questionTextStyle),
+    textAlign: TextAlign.center,
+    textDirection: TextDirection.ltr,
+    textScaler: textScaler,
+    maxLines: 2,
+    ellipsis: '…',
+  )..layout(maxWidth: maxWidth);
+  final height = painter.height;
+  painter.dispose();
+  return height;
+}
+
+TextStyle get questionTextStyle =>
+    onest(fontSize: 20, weight: FontWeight.w700, height: 1.2);

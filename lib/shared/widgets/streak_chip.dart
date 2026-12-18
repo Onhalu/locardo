@@ -48,7 +48,7 @@ class _StreakChipState extends State<StreakChip>
       },
       child: Text(
         widget.label,
-        style: jakartaFigures(
+        style: onestFigures(
           fontSize: 19,
           weight: FontWeight.w700,
           color: BrandColors.cream,

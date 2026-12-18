@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +13,7 @@ import '../../domain/rules.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/answer_icon_button.dart';
 import '../../shared/widgets/locardo_button.dart';
+import '../../shared/widgets/site_footer.dart';
 import '../../shared/widgets/streak_chip.dart';
 import '../map/cz_map.dart';
 import 'card_metrics.dart';
@@ -26,7 +29,6 @@ class GameScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(gameControllerProvider);
     final controller = ref.read(gameControllerProvider.notifier);
-    final metrics = CardMetrics.of(MediaQuery.of(context));
     return GameShortcuts(
       phase: state.phase,
       onYes: () => controller.answer(true),
@@ -35,6 +37,16 @@ class GameScreen extends ConsumerWidget {
       onReplay: controller.newGame,
       child: Scaffold(
         appBar: AppBar(
+          automaticallyImplyLeading: false,
+          leading: IconButton(
+            key: const Key('game-home'),
+            tooltip: l10n.homeTooltip,
+            onPressed: () => context.go('/'),
+            icon: const Icon(Icons.home_outlined),
+            iconSize: 26,
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+          ),
+          titleSpacing: 0,
           title: Text(l10n.appTitle),
           actions: [
             Padding(
@@ -49,33 +61,30 @@ class GameScreen extends ConsumerWidget {
           ],
         ),
         body: SafeArea(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(
-              metrics.horizontalPadding,
-              2,
-              metrics.horizontalPadding,
-              4,
-            ),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1120),
-                child: state.phase == GamePhase.over
-                    ? _GameOverView(state: state)
-                    : _RoundView(state: state, metrics: metrics),
-              ),
-            ),
-          ),
+          top: false,
+          bottom: false,
+          child: state.phase == GamePhase.over
+              ? SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 1120),
+                      child: _GameOverView(state: state),
+                    ),
+                  ),
+                )
+              : _RoundView(state: state),
         ),
+        bottomNavigationBar: const SiteFooter(),
       ),
     );
   }
 }
 
 class _RoundView extends ConsumerWidget {
-  const _RoundView({required this.state, required this.metrics});
+  const _RoundView({required this.state});
 
   final GameState state;
-  final CardMetrics metrics;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -84,77 +93,106 @@ class _RoundView extends ConsumerWidget {
     final revealed = state.phase == GamePhase.revealed;
     final challenge = state.challenge;
     final duration = ref.watch(gameConfigProvider).flipDuration;
-    final wide = MediaQuery.sizeOf(context).width >= 760;
     final prompt = challenge.cards.length >= 3
         ? l10n.questionPromptThree
         : l10n.questionPromptTwo;
+    final viewport = MediaQuery.sizeOf(context);
+    final textScaler = MediaQuery.textScalerOf(context);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
-          child: Center(
-            child: revealed
-                ? _ResultBanner(correct: state.answeredCorrectly)
-                : Text(
-                    prompt,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-          ),
-        ),
-        const SizedBox(height: 4),
-        CardRow(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final pad = CardMetrics.paddingFor(viewport.width);
+        final innerWidth = (math.min(constraints.maxWidth, 1120) - pad * 2)
+            .clamp(80.0, double.infinity);
+        final questionHeight = measureQuestionHeight(
+          question: prompt,
+          maxWidth: innerWidth,
+          textScaler: textScaler,
+        );
+        final metrics = CardMetrics.forBody(
+          viewportWidth: viewport.width,
+          bodyWidth: constraints.maxWidth,
+          bodyHeight: constraints.maxHeight,
+          questionHeight: revealed
+              ? math.max(questionHeight, 44)
+              : questionHeight,
+        );
+        final cards = CardRow(
           challenge: challenge,
           revealed: revealed,
           duration: duration,
           metrics: metrics,
-        ),
-        const SizedBox(height: 8),
-        ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
-          child: revealed
-              ? Center(
-                  child: LocardoButton(
-                    label: state.answeredCorrectly
-                        ? l10n.nextChallenge
-                        : l10n.showGameOver,
-                    icon: state.answeredCorrectly
-                        ? Icons.arrow_forward
-                        : Icons.flag_outlined,
-                    onPressed: controller.next,
+        );
+        final answers = revealed
+            ? LocardoButton(
+                label: state.answeredCorrectly
+                    ? l10n.nextChallenge
+                    : l10n.showGameOver,
+                icon: state.answeredCorrectly
+                    ? Icons.arrow_forward
+                    : Icons.flag_outlined,
+                onPressed: controller.next,
+              )
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AnswerIconButton(
+                    key: const Key('answer-yes'),
+                    kind: AnswerKind.yes,
+                    semanticsLabel: l10n.answerCorrect,
+                    onPressed: () => controller.answer(true),
                   ),
-                )
-              : Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AnswerIconButton(
-                      key: const Key('answer-yes'),
-                      kind: AnswerKind.yes,
-                      semanticsLabel: l10n.answerCorrect,
-                      shortcutHint: wide ? '1' : null,
-                      onPressed: () => controller.answer(true),
-                    ),
-                    const SizedBox(width: 32),
-                    AnswerIconButton(
-                      key: const Key('answer-no'),
-                      kind: AnswerKind.no,
-                      semanticsLabel: l10n.answerIncorrect,
-                      shortcutHint: wide ? '2' : null,
-                      onPressed: () => controller.answer(false),
-                    ),
-                  ],
-                ),
-        ),
-        if (revealed) ...[
-          const SizedBox(height: 24),
-          _RevealDetails(challenge: challenge),
-        ],
-      ],
+                  const SizedBox(width: 32),
+                  AnswerIconButton(
+                    key: const Key('answer-no'),
+                    kind: AnswerKind.no,
+                    semanticsLabel: l10n.answerIncorrect,
+                    onPressed: () => controller.answer(false),
+                  ),
+                ],
+              );
+        final header = revealed
+            ? _ResultBanner(correct: state.answeredCorrectly)
+            : Text(
+                prompt,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: questionTextStyle,
+              );
+
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(pad, 4, pad, 8),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Column(
+                    children: [
+                      header,
+                      const SizedBox(height: CardMetrics.questionGap),
+                      cards,
+                    ],
+                  ),
+                  Column(
+                    children: [
+                      const SizedBox(height: CardMetrics.answerGap),
+                      Center(child: answers),
+                      if (revealed) ...[
+                        const SizedBox(height: 24),
+                        _RevealDetails(challenge: challenge),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

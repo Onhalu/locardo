@@ -87,7 +87,6 @@ class _CzMapState extends State<CzMap> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final highlighted = widget.places.map((p) => p.region).toSet();
     final selected = widget.regions
         .where((r) => r.name == _selectedRegion)
         .firstOrNull;
@@ -138,11 +137,10 @@ class _CzMapState extends State<CzMap> {
                       projection: _projection,
                       regions: widget.regions,
                       country: _countryPath(size),
-                      highlighted: highlighted,
                       selected: _selectedRegion,
                       places: widget.places,
                       transitionsValid: widget.transitionsValid,
-                      labelStyle: jakarta(
+                      labelStyle: onest(
                         fontSize: 12,
                         weight: FontWeight.w800,
                         height: 1,
@@ -254,7 +252,6 @@ class _MapPainter extends CustomPainter {
     required this.projection,
     required this.regions,
     required this.country,
-    required this.highlighted,
     required this.selected,
     required this.places,
     required this.transitionsValid,
@@ -264,7 +261,6 @@ class _MapPainter extends CustomPainter {
   final _Projection projection;
   final List<RegionShape> regions;
   final Path country;
-  final Set<String> highlighted;
   final String? selected;
   final List<MapPlace> places;
   final List<bool> transitionsValid;
@@ -272,54 +268,30 @@ class _MapPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final border = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..strokeJoin = StrokeJoin.miter
+      ..strokeMiterLimit = 2
+      ..color = BrandColors.forest
+      ..isAntiAlias = true;
+
     for (final region in regions) {
       final path = projection.pathOf(region, size);
       canvas.drawPath(path, Paint()..color = mapZoneFill(region.zone));
-      canvas.drawPath(
-        path,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1
-          ..color = BrandColors.forest.withValues(alpha: 0.4),
-      );
+      if (region.name == selected) {
+        canvas.drawPath(
+          path,
+          Paint()..color = BrandColors.forest.withValues(alpha: 0.16),
+        );
+      }
     }
-    canvas.drawPath(
-      country,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.5
-        ..color = BrandColors.forest,
-    );
+    // Every kraj gets the same forest stroke, painted after every fill so a
+    // highlight cannot turn a border white or hide it.
     for (final region in regions) {
-      final path = projection.pathOf(region, size);
-      final isSelected = region.name == selected;
-      final isHighlighted = highlighted.contains(region.name);
-      if (isHighlighted) {
-        canvas.drawPath(
-          path,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2.5
-            ..color = BrandColors.forest,
-        );
-        canvas.drawPath(
-          path,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1
-            ..color = BrandColors.neutral,
-        );
-      }
-      if (isSelected) {
-        canvas.drawPath(
-          path,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 3
-            ..color = BrandColors.forest,
-        );
-      }
+      canvas.drawPath(projection.pathOf(region, size), border);
     }
+    canvas.drawPath(country, border);
 
     final points = [
       for (final p in places) projection.toScreen(p.location, size),
@@ -427,7 +399,5 @@ class _MapPainter extends CustomPainter {
   bool shouldRepaint(_MapPainter old) =>
       old.selected != selected ||
       old.places != places ||
-      old.transitionsValid != transitionsValid ||
-      old.highlighted.length != highlighted.length ||
-      !old.highlighted.containsAll(highlighted);
+      old.transitionsValid != transitionsValid;
 }

@@ -313,4 +313,125 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get imageMissing => 'Obrázek není k dispozici';
+
+  @override
+  String get homeTooltip => 'Domů';
+
+  @override
+  String get footerPrivacy => 'Ochrana osobních údajů';
+
+  @override
+  String get howToCard1Title => 'Cíl hry a průběh kola';
+
+  @override
+  String get howToCard1Goal =>
+      'Locardo tě zve na výšlap napříč Českem. Posuzuješ, jestli jsou místa seřazená jako platná trasa od západu na východ, bez náhlých skoků ve výšce. Cílem je udržet co nejdelší sérii správných odpovědí.';
+
+  @override
+  String get howToCard1FlowTitle => 'Jak probíhá kolo';
+
+  @override
+  String get howToCard1Flow =>
+      'Začínáš dvojicí karet a otázkou „Jsou lokace seřazené správně?“. Od série 10 přichází pyramida tří karet a otázka „Je prostřední lokace správně?“. Klepnutím libovolnou kartu přiblížíš. Po odhalení se na rubu dozvíš zónu, výšku a krátkou zajímavost.';
+
+  @override
+  String get howToCard2Title => 'Kódy na rubu karty';
+
+  @override
+  String get howToZonesHeading => 'Geografické zóny Z1–Z4';
+
+  @override
+  String get howToElevHeading => 'Výšková pásma V1–V3';
+
+  @override
+  String get howToZone1Regions => 'Karlovarský, Plzeňský, Ústecký kraj';
+
+  @override
+  String get howToZone2Regions =>
+      'Praha, Středočeský, Jihočeský, Liberecký kraj';
+
+  @override
+  String get howToZone3Regions =>
+      'Královéhradecký, Pardubický, Vysočina, Jihomoravský kraj';
+
+  @override
+  String get howToZone4Regions => 'Olomoucký, Zlínský, Moravskoslezský kraj';
+
+  @override
+  String get howToWest => 'ZÁPAD';
+
+  @override
+  String get howToEast => 'VÝCHOD';
+
+  @override
+  String get howToV3 => 'hornatiny a hřebenové trasy, nad ~1 000 m';
+
+  @override
+  String get howToV2 => 'vrchoviny a podhůří, ~500–1 000 m';
+
+  @override
+  String get howToV1 => 'nížiny a pahorkatiny, do ~500 m';
+
+  @override
+  String get howToMeters500 => '500 m';
+
+  @override
+  String get howToMeters1000 => '1 000 m';
+
+  @override
+  String get howToCard3Title => 'Správné spojení';
+
+  @override
+  String get howToCond1Title =>
+      'Podmínka I · Geografický směr (západ → východ)';
+
+  @override
+  String get howToCond1Pill => 'Z pravé karty ≥ Z levé karty';
+
+  @override
+  String get howToCond1Body =>
+      'Trasa může stagnovat nebo postupovat vpřed; zpátečka je zakázána.';
+
+  @override
+  String get howToExForward => 'postup vpřed';
+
+  @override
+  String get howToExSkip => 'přeskok je povolen';
+
+  @override
+  String get howToExBack => 'pokles = chyba';
+
+  @override
+  String get howToCond2Title =>
+      'Podmínka II · Výšková plynulost (pohyb v terénu)';
+
+  @override
+  String get howToCond2Pill => 'rozdíl V kódů ≤ 1';
+
+  @override
+  String get howToCond2Body =>
+      'Stoupat, klesat i stagnovat smíte — skok o dvě pásma ne.';
+
+  @override
+  String get howToExUp => 'stoupání o 1 pásmo';
+
+  @override
+  String get howToExDown => 'klesání o 1 pásmo';
+
+  @override
+  String get howToExJump => 'skok o 2 = chyba';
+
+  @override
+  String get howToBothRules => 'Obě podmínky musí platit současně.';
+
+  @override
+  String howToPage(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get howToPrev => 'Předchozí karta';
+
+  @override
+  String get howToNext => 'Další karta';
 }

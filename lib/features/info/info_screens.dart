@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/site_footer.dart';
+import 'how_to_carousel.dart';
 
 class _InfoScaffold extends StatelessWidget {
   const _InfoScaffold({required this.title, required this.children});
@@ -18,6 +20,7 @@ class _InfoScaffold extends StatelessWidget {
       leading: BackButton(onPressed: () => context.go('/')),
     ),
     body: SafeArea(
+      bottom: false,
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Center(
@@ -31,6 +34,7 @@ class _InfoScaffold extends StatelessWidget {
         ),
       ),
     ),
+    bottomNavigationBar: const SiteFooter(),
   );
 }
 
@@ -70,7 +74,7 @@ class _Placeholder extends StatelessWidget {
     ),
     child: Text(
       text,
-      style: jakarta(
+      style: onest(
         fontSize: 16,
         color: BrandColors.bark,
       ).copyWith(fontStyle: FontStyle.italic),
@@ -84,25 +88,13 @@ class HowToPlayScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return _InfoScaffold(
-      title: l10n.howToPlayTitle,
-      children: [
-        _Placeholder(l10n.howToPlaceholder),
-        Text(l10n.howToIntro, style: Theme.of(context).textTheme.bodyLarge),
-        const SizedBox(height: 20),
-        _Section(l10n.howToZoneTitle, l10n.howToZone),
-        _Section(l10n.howToElevationTitle, l10n.howToElevation),
-        _Section(l10n.howToScoringTitle, l10n.howToScoring),
-        _Section(l10n.howToMapTitle, l10n.howToMap),
-        _Section(
-          l10n.howToExampleTitle,
-          [
-            l10n.howToExampleValid,
-            l10n.howToExampleInvalid,
-            l10n.howToExampleInvalid2,
-          ].map((e) => '• $e').join('\n'),
-        ),
-      ],
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.howToPlayTitle),
+        leading: BackButton(onPressed: () => context.go('/')),
+      ),
+      body: const SafeArea(bottom: false, child: HowToCarousel()),
+      bottomNavigationBar: const SiteFooter(),
     );
   }
 }
@@ -116,6 +108,15 @@ class AboutScreen extends StatelessWidget {
     return _InfoScaffold(
       title: l10n.aboutTitle,
       children: [
+        const Center(
+          child: Image(
+            image: AssetImage('assets/logo/locardo_logo.png'),
+            width: 180,
+            semanticLabel: 'Locardo',
+            filterQuality: FilterQuality.high,
+          ),
+        ),
+        const SizedBox(height: 20),
         _Placeholder(l10n.aboutPlaceholder),
         Text(
           l10n.aboutAuthorship,
