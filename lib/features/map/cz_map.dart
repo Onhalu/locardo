@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme.dart';
@@ -42,13 +43,33 @@ class CzMap extends StatefulWidget {
 class _CzMapState extends State<CzMap> {
   String? _selectedRegion;
   late _Projection _projection = _Projection.of(widget.regions);
+  Offset? _down;
+  Path? _country;
+  Size? _countrySize;
 
   @override
   void didUpdateWidget(CzMap oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.regions != widget.regions) {
       _projection = _Projection.of(widget.regions);
+      _country = null;
     }
+  }
+
+  Path _countryPath(Size size) {
+    if (_country != null && _countrySize == size) return _country!;
+    var path = Path();
+    var first = true;
+    for (final region in widget.regions) {
+      final regionPath = _projection.pathOf(region, size);
+      path = first
+          ? regionPath
+          : Path.combine(PathOperation.union, path, regionPath);
+      first = false;
+    }
+    _country = path;
+    _countrySize = size;
+    return path;
   }
 
   void _handleTap(Offset position, Size size) {
@@ -74,8 +95,8 @@ class _CzMapState extends State<CzMap> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(
-          height: 22,
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 22),
           child: Text(
             selected == null
                 ? l10n.mapHint
@@ -84,10 +105,11 @@ class _CzMapState extends State<CzMap> {
                     selected.zone,
                     l10n.zoneName(selected.zone),
                   ),
+            maxLines: 2,
             style: theme.textTheme.bodySmall?.copyWith(
-              fontWeight: selected == null ? null : FontWeight.w600,
+              fontWeight: selected == null ? FontWeight.w400 : FontWeight.w600,
+              color: BrandColors.forest,
             ),
-            overflow: TextOverflow.ellipsis,
           ),
         ),
         AspectRatio(
@@ -98,18 +120,33 @@ class _CzMapState extends State<CzMap> {
               return Semantics(
                 label: l10n.mapSemantics,
                 child: GestureDetector(
-                  onTapUp: (details) => _handleTap(details.localPosition, size),
+                  onTapDown: (details) => _down = details.localPosition,
+                  onTapCancel: () => _down = null,
+                  onTapUp: (details) {
+                    final origin = _down;
+                    _down = null;
+                    if (origin == null) return;
+                    if ((details.localPosition - origin).distance >
+                        kTouchSlop) {
+                      return;
+                    }
+                    _handleTap(details.localPosition, size);
+                  },
                   child: CustomPaint(
                     size: size,
                     painter: _MapPainter(
                       projection: _projection,
                       regions: widget.regions,
+                      country: _countryPath(size),
                       highlighted: highlighted,
                       selected: _selectedRegion,
                       places: widget.places,
                       transitionsValid: widget.transitionsValid,
-                      outline: theme.colorScheme.outline,
-                      labelStyle: theme.textTheme.labelSmall!,
+                      labelStyle: jakarta(
+                        fontSize: 12,
+                        weight: FontWeight.w800,
+                        height: 1,
+                      ),
                     ),
                   ),
                 ),
@@ -129,17 +166,22 @@ class _CzMapState extends State<CzMap> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                    width: 12,
-                    height: 12,
+                    width: 14,
+                    height: 14,
                     decoration: BoxDecoration(
-                      color: zoneColor(zone),
-                      borderRadius: BorderRadius.circular(3),
+                      color: mapZoneFill(zone),
+                      borderRadius: BorderRadius.circular(2),
+                      border: Border.all(color: BrandColors.forest),
                     ),
                   ),
                   const SizedBox(width: 4),
-                  Text(
-                    'Z$zone ${l10n.zoneName(zone)}',
-                    style: theme.textTheme.bodySmall,
+                  Flexible(
+                    child: Text(
+                      'Z$zone ${l10n.zoneName(zone)}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: BrandColors.forest,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -211,43 +253,72 @@ class _MapPainter extends CustomPainter {
   _MapPainter({
     required this.projection,
     required this.regions,
+    required this.country,
     required this.highlighted,
     required this.selected,
     required this.places,
     required this.transitionsValid,
-    required this.outline,
     required this.labelStyle,
   });
 
   final _Projection projection;
   final List<RegionShape> regions;
+  final Path country;
   final Set<String> highlighted;
   final String? selected;
   final List<MapPlace> places;
   final List<bool> transitionsValid;
-  final Color outline;
   final TextStyle labelStyle;
 
   @override
   void paint(Canvas canvas, Size size) {
     for (final region in regions) {
       final path = projection.pathOf(region, size);
-      final isHighlighted = highlighted.contains(region.name);
-      canvas.drawPath(
-        path,
-        Paint()
-          ..color = zoneColor(region.zone)
-              .withValues(alpha: isHighlighted ? 0.55 : 0.16),
-      );
+      canvas.drawPath(path, Paint()..color = mapZoneFill(region.zone));
       canvas.drawPath(
         path,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = region.name == selected ? 2.5 : 1
-          ..color = region.name == selected
-              ? Colors.black87
-              : outline.withValues(alpha: 0.7),
+          ..strokeWidth = 1
+          ..color = BrandColors.forest.withValues(alpha: 0.4),
       );
+    }
+    canvas.drawPath(
+      country,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..color = BrandColors.forest,
+    );
+    for (final region in regions) {
+      final path = projection.pathOf(region, size);
+      final isSelected = region.name == selected;
+      final isHighlighted = highlighted.contains(region.name);
+      if (isHighlighted) {
+        canvas.drawPath(
+          path,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.5
+            ..color = BrandColors.forest,
+        );
+        canvas.drawPath(
+          path,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1
+            ..color = BrandColors.neutral,
+        );
+      }
+      if (isSelected) {
+        canvas.drawPath(
+          path,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 3
+            ..color = BrandColors.forest,
+        );
+      }
     }
 
     final points = [
@@ -259,24 +330,24 @@ class _MapPainter extends CustomPainter {
       _drawLeg(canvas, points[i], points[i + 1], valid, radius);
     }
     for (var i = 0; i < points.length; i++) {
-      canvas.drawCircle(points[i], radius, Paint()..color = Colors.white);
+      canvas.drawCircle(
+        points[i],
+        radius,
+        Paint()..color = BrandColors.neutral,
+      );
       canvas.drawCircle(
         points[i],
         radius,
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2.5
-          ..color = Colors.black87,
+          ..color = BrandColors.forest,
       );
       _drawText(
         canvas,
         '${places[i].number}',
         points[i],
-        labelStyle.copyWith(
-          color: Colors.black,
-          fontWeight: FontWeight.w800,
-          fontSize: 12,
-        ),
+        labelStyle.copyWith(color: BrandColors.forest),
       );
     }
   }
@@ -294,16 +365,15 @@ class _MapPainter extends CustomPainter {
     final direction = vector / length;
     final start = from + direction * radius;
     final end = to - direction * (radius + 2);
-    final color = valid ? validColor : invalidColor;
+    final style = MapLegStyle.forTransition(valid);
     final paint = Paint()
-      ..color = color
+      ..color = style.color
       ..strokeWidth = 2.5
       ..strokeCap = StrokeCap.round;
 
-    if (valid) {
+    if (!style.dashed) {
       canvas.drawLine(start, end, paint);
     } else {
-      // Dashed, so validity is not communicated by colour alone.
       final total = (end - start).distance;
       for (var d = 0.0; d < total; d += 10) {
         canvas.drawLine(
@@ -326,17 +396,17 @@ class _MapPainter extends CustomPainter {
         (end - direction * 9 - normal * 5).dy,
       )
       ..close();
-    canvas.drawPath(arrow, Paint()..color = color);
+    canvas.drawPath(arrow, Paint()..color = style.color);
 
     final middle = Offset.lerp(start, end, 0.5)!;
-    canvas.drawCircle(middle, 8, Paint()..color = color);
+    canvas.drawCircle(middle, 8, Paint()..color = style.color);
     _drawText(
       canvas,
       valid ? '✓' : '✗',
       middle,
       labelStyle.copyWith(
-        color: Colors.white,
-        fontWeight: FontWeight.w900,
+        color: BrandColors.cream,
+        fontWeight: FontWeight.w800,
         fontSize: 11,
       ),
     );
@@ -359,6 +429,5 @@ class _MapPainter extends CustomPainter {
       old.places != places ||
       old.transitionsValid != transitionsValid ||
       old.highlighted.length != highlighted.length ||
-      !old.highlighted.containsAll(highlighted) ||
-      old.outline != outline;
+      !old.highlighted.containsAll(highlighted);
 }

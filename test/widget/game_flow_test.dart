@@ -1,6 +1,6 @@
-import 'dart:ui' show Size;
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:locardo/app.dart';
@@ -73,7 +73,7 @@ void main() {
       expect(find.textContaining(_hiddenCode), findsNothing);
       expect(find.byType(CzMap), findsNothing);
 
-      await tester.tap(find.text('Správně'));
+      await tester.tap(find.byKey(const Key('answer-yes')));
       await tester.pumpAndSettle();
 
       // After answering: card backs with codes and the map of all places.
@@ -129,7 +129,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(FlipCard), findsNWidgets(3));
 
-    await tester.tap(find.text('Špatně'));
+    await tester.tap(find.byKey(const Key('answer-no')));
     await tester.pumpAndSettle();
     expect(find.byType(CzMap), findsOneWidget);
     expect(tester.takeException(), isNull);

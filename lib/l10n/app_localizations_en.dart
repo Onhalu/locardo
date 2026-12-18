@@ -38,8 +38,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get questionPrompt =>
-      'Are the places in the correct order from left to right?';
+  String get questionPromptTwo => 'Are the locations ordered correctly?';
+
+  @override
+  String get questionPromptThree => 'Is the middle location correct?';
 
   @override
   String get answerCorrect => 'Correct';
@@ -133,7 +135,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get zone2 => 'Heart of Bohemia';
 
   @override
-  String get zone3 => 'Highlands and Watershed';
+  String get zone3 => 'Bohemian-Moravian Axis';
 
   @override
   String get zone4 => 'Moravian Gate';
@@ -209,7 +211,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howToIntro =>
-      'You will see 2 or 3 places side by side. Decide whether a hike from left to right would follow both rules. Zones and elevations are revealed only after you answer.';
+      'You will see two places side by side; with three places the middle one sits centered below. Decide whether the hike would follow both rules. Zones and elevations are revealed only after you answer.';
 
   @override
   String get howToZoneTitle => 'Rule I – Geography';
@@ -282,7 +284,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get licenseCards =>
-      'Card illustrations: licenses are being verified, so the images are not part of the repository.';
+      'Card illustrations: pen drawings from Karetní výšlap (limitlessdreams.cz), bundled with a transparent background.';
+
+  @override
+  String get cardDetailHint => 'Show card details';
+
+  @override
+  String get cardDetailClose => 'Close';
+
+  @override
+  String get cardFaceFront => 'Front';
+
+  @override
+  String get cardFaceBack => 'Back';
+
+  @override
+  String get cardFactTitle => 'Did you know';
+
+  @override
+  String get cardFactLanguage => 'Czech';
+
+  @override
+  String get cardWiki => 'Wikipedia';
 
   @override
   String get licenseSoftware => 'Software licenses';

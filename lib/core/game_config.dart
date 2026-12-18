@@ -7,7 +7,7 @@ class GameConfig {
     this.subtleInvalidShare = 0.7,
     this.recentCardWindow = 12,
     this.maxSameAnswerRun = 4,
-    this.flipDuration = const Duration(milliseconds: 650),
+    this.flipDuration = const Duration(milliseconds: 420),
   });
 
   /// Below this score every challenge has two cards.

@@ -16,7 +16,18 @@ final preferencesProvider = Provider<SharedPreferencesWithCache>(
   (ref) => throw UnimplementedError('preferencesProvider must be overridden'),
 );
 
-final gameConfigProvider = Provider<GameConfig>((ref) => const GameConfig());
+/// `?preview=3` forces a three-card pyramid from the first round so the
+/// layout can be reviewed without playing up to score 10. Scoring is unchanged.
+GameConfig gameConfigFromUri(Uri uri) {
+  if (uri.queryParameters['preview'] == '3') {
+    return const GameConfig(threeCardsFromScore: 0, threeCardShare: 1);
+  }
+  return const GameConfig();
+}
+
+final gameConfigProvider = Provider<GameConfig>(
+  (ref) => gameConfigFromUri(Uri.base),
+);
 
 const bestStreakKey = 'best_streak';
 const localeKey = 'locale';

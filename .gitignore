@@ -32,7 +32,3 @@ coverage/
 .pub-cache/
 .pub/
 *.iml
-
-# Card illustrations are downloaded locally (licenses not verified yet)
-assets/cards/*
-!assets/cards/.gitkeep

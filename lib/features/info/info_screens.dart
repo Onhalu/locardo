@@ -1,6 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/app_theme.dart';
+import '../../core/theme/brand_colors.dart';
 import '../../l10n/app_localizations.dart';
 
 class _InfoScaffold extends StatelessWidget {
@@ -44,7 +46,7 @@ class _Section extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: Theme.of(context).textTheme.titleMedium),
+        Text(title, style: Theme.of(context).textTheme.headlineSmall),
         const SizedBox(height: 6),
         Text(body, style: Theme.of(context).textTheme.bodyLarge),
       ],
@@ -63,10 +65,16 @@ class _Placeholder extends StatelessWidget {
     margin: const EdgeInsets.only(bottom: 20),
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
-      border: Border.all(color: Theme.of(context).colorScheme.outline),
+      border: Border.all(color: BrandColors.beige),
       borderRadius: BorderRadius.circular(8),
     ),
-    child: Text(text, style: const TextStyle(fontStyle: FontStyle.italic)),
+    child: Text(
+      text,
+      style: jakarta(
+        fontSize: 16,
+        color: BrandColors.bark,
+      ).copyWith(fontStyle: FontStyle.italic),
+    ),
   );
 }
 
