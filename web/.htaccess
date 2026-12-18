@@ -5,14 +5,15 @@
   RewriteRule . /index.html [L]
 </IfModule>
 
-# Flutter loads icon fonts from FontManifest.json. WEDOS and intermediate
-# caches must not pin these manifests or MaterialIcons-Regular.otf: a stale
-# copy leaves iOS Safari with a blank check and cross after a deploy (the
-# app looks for glyphs the cached font subset does not contain). Correct and
-# incorrect marks are also painted as vectors so they do not depend on this
-# font; the headers keep the remaining Material icons in sync with the build.
+# WEDOS Global CDN caches static files for 30 days unless the origin
+# sends a short Cache-Control. Entrypoints must revalidate so a deploy is
+# not stuck behind that TTL. Query-string busting is applied in
+# deploy-wedos.yml; these headers cover the unversioned URLs too.
+# FontManifest.json, the asset manifests, and MaterialIcons-Regular.otf are
+# included: a stale copy leaves iOS Safari with a blank icon font after a
+# deploy. Correct and incorrect marks are also painted as vectors.
 <IfModule mod_headers.c>
-  <FilesMatch "^(FontManifest\.json|AssetManifest\.bin\.json|AssetManifest\.json|MaterialIcons-Regular\.otf)$">
+  <FilesMatch "(^|/)(index\.html|flutter_bootstrap\.js|flutter_service_worker\.js|version\.json|manifest\.json|main\.dart\.js|FontManifest\.json|AssetManifest\.bin\.json|AssetManifest\.json|MaterialIcons-Regular\.otf)$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
     Header set Expires "0"
