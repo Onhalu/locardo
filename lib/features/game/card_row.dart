@@ -229,8 +229,8 @@ class _OrderBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       key: Key('order-badge-$position'),
-      width: 20,
-      height: 18,
+      width: 22,
+      height: 22,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
@@ -239,7 +239,7 @@ class _OrderBadge extends StatelessWidget {
       ),
       child: Text(
         '$position',
-        style: jakarta(fontSize: 12, weight: FontWeight.w700, height: 1),
+        style: onest(fontSize: 12, weight: FontWeight.w700, height: 1.2),
       ),
     );
   }
@@ -352,31 +352,37 @@ class _TransitionMarkerState extends State<TransitionMarker>
                 size: 18,
                 semanticLabel: l10n.transitionBadShort,
               );
+        final marker = KeyedSubtree(
+          key: Key('transition-${widget.from}-${widget.to}'),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (!widget.compact)
+                Text(
+                  '${widget.from} → ${widget.to}',
+                  style: onest(
+                    fontSize: 12,
+                    weight: FontWeight.w600,
+                    color: showResult
+                        ? (widget.transition.isValid
+                              ? BrandColors.forest
+                              : BrandColors.error)
+                        : BrandColors.bark,
+                    height: 1.2,
+                  ),
+                ),
+              if (!widget.compact) const SizedBox(width: 2),
+              icon,
+            ],
+          ),
+        );
         return Transform.translate(
           offset: Offset(dx, 0),
-          child: KeyedSubtree(
-            key: Key('transition-${widget.from}-${widget.to}'),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (!widget.compact)
-                  Text(
-                    '${widget.from} → ${widget.to}',
-                    style: jakarta(
-                      fontSize: 12,
-                      weight: FontWeight.w600,
-                      color: showResult
-                          ? (widget.transition.isValid
-                                ? BrandColors.forest
-                                : BrandColors.error)
-                          : BrandColors.bark,
-                      height: 1,
-                    ),
-                  ),
-                if (!widget.compact) const SizedBox(width: 2),
-                icon,
-              ],
-            ),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              if (!constraints.maxWidth.isFinite) return marker;
+              return FittedBox(fit: BoxFit.scaleDown, child: marker);
+            },
           ),
         );
       },

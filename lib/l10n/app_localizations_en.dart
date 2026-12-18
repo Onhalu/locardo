@@ -315,4 +315,128 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get imageMissing => 'Image not available';
+
+  @override
+  String get menuSupport => 'Support';
+
+  @override
+  String get homeTooltip => 'Home';
+
+  @override
+  String get footerPrivacy => 'Privacy policy';
+
+  @override
+  String get howToCard1Title => 'Goal and how a round works';
+
+  @override
+  String get howToCard1Goal =>
+      'Locardo invites you on a hike across Czechia. You judge whether the places form a valid route from west to east, without sudden jumps in elevation. The aim is the longest streak of correct answers you can hold.';
+
+  @override
+  String get howToCard1FlowTitle => 'How a round goes';
+
+  @override
+  String get howToCard1Flow =>
+      'You start with a pair of cards and the question “Are the locations ordered correctly?”. From a streak of 10, a three-card pyramid appears and the question becomes “Is the middle location correct?”. Tap any card to zoom in. After the reveal, the back shows the zone, the elevation and a short fun fact.';
+
+  @override
+  String get howToCard2Title => 'Codes on the back of a card';
+
+  @override
+  String get howToZonesHeading => 'Geographic zones Z1–Z4';
+
+  @override
+  String get howToElevHeading => 'Elevation bands V1–V3';
+
+  @override
+  String get howToZone1Regions => 'Karlovy Vary, Plzeň and Ústí regions';
+
+  @override
+  String get howToZone2Regions =>
+      'Prague, Central Bohemia, South Bohemia, Liberec';
+
+  @override
+  String get howToZone3Regions =>
+      'Hradec Králové, Pardubice, Vysočina, South Moravia';
+
+  @override
+  String get howToZone4Regions => 'Olomouc, Zlín and Moravian-Silesian regions';
+
+  @override
+  String get howToWest => 'WEST';
+
+  @override
+  String get howToEast => 'EAST';
+
+  @override
+  String get howToV3 => 'mountains and ridge routes, above ~1,000 m';
+
+  @override
+  String get howToV2 => 'highlands and foothills, ~500–1,000 m';
+
+  @override
+  String get howToV1 => 'lowlands and hills, up to ~500 m';
+
+  @override
+  String get howToMeters500 => '500 m';
+
+  @override
+  String get howToMeters1000 => '1,000 m';
+
+  @override
+  String get howToCard3Title => 'A valid link';
+
+  @override
+  String get howToCond1Title =>
+      'Condition I · Geographic direction (west → east)';
+
+  @override
+  String get howToCond1Pill => 'Right card’s Z ≥ left card’s Z';
+
+  @override
+  String get howToCond1Body =>
+      'The route may stay put or move forward; turning back is not allowed.';
+
+  @override
+  String get howToExForward => 'moving forward';
+
+  @override
+  String get howToExSkip => 'skipping ahead is allowed';
+
+  @override
+  String get howToExBack => 'a drop is a mistake';
+
+  @override
+  String get howToCond2Title =>
+      'Condition II · Smooth elevation (moving over the land)';
+
+  @override
+  String get howToCond2Pill => 'difference of V codes ≤ 1';
+
+  @override
+  String get howToCond2Body =>
+      'You may climb, descend or stay level — not jump two bands.';
+
+  @override
+  String get howToExUp => 'climb of 1 band';
+
+  @override
+  String get howToExDown => 'descent of 1 band';
+
+  @override
+  String get howToExJump => 'a jump of 2 is a mistake';
+
+  @override
+  String get howToBothRules => 'Both conditions must hold at once.';
+
+  @override
+  String howToPage(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get howToPrev => 'Previous card';
+
+  @override
+  String get howToNext => 'Next card';
 }

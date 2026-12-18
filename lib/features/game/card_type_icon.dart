@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/brand_colors.dart';
 import '../../domain/game_card.dart';
 
-/// Karetní výšlap location-type pictogram, tinted in place.
+/// Location-type bevel from the final_v2 set.
+///
+/// The PNGs already carry their bevel colours (`#374833`, `#5E7457`,
+/// `#A3B59D`, `#24301F`). Do not tint them with [Color] or a blend mode.
 class CardTypeIcon extends StatelessWidget {
   const CardTypeIcon({
     super.key,
@@ -17,10 +19,10 @@ class CardTypeIcon extends StatelessWidget {
   final String? semanticLabel;
 
   static String assetFor(CardType type) => switch (type) {
-    CardType.nature => 'assets/icons/ikon_prirodni.png',
-    CardType.historical => 'assets/icons/ikon_historicka.png',
-    CardType.technical => 'assets/icons/ikon_technicka.png',
-    CardType.city => 'assets/icons/ikon_mesto.png',
+    CardType.nature => 'assets/icons/place_type_nature.png',
+    CardType.historical => 'assets/icons/place_type_historical.png',
+    CardType.technical => 'assets/icons/place_type_technical.png',
+    CardType.city => 'assets/icons/place_type_city.png',
   };
 
   @override
@@ -30,8 +32,7 @@ class CardTypeIcon extends StatelessWidget {
       width: size,
       height: size,
       fit: BoxFit.contain,
-      color: BrandColors.forest,
-      colorBlendMode: BlendMode.srcIn,
+      filterQuality: FilterQuality.high,
       semanticLabel: semanticLabel,
       excludeFromSemantics: semanticLabel == null,
     );

@@ -316,4 +316,126 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get imageMissing => 'Bild nicht verfügbar';
+
+  @override
+  String get menuSupport => 'Unterstützen';
+
+  @override
+  String get homeTooltip => 'Startseite';
+
+  @override
+  String get footerPrivacy => 'Datenschutz';
+
+  @override
+  String get howToCard1Title => 'Ziel und Spielablauf';
+
+  @override
+  String get howToCard1Goal =>
+      'Locardo lädt dich auf eine Wanderung durch Tschechien ein. Du beurteilst, ob die Orte als gültige Route von West nach Ost geordnet sind, ohne plötzliche Höhensprünge. Ziel ist die längste Serie richtiger Antworten.';
+
+  @override
+  String get howToCard1FlowTitle => 'So läuft eine Runde';
+
+  @override
+  String get howToCard1Flow =>
+      'Du beginnst mit einem Kartenpaar und der Frage „Sind die Orte richtig geordnet?“. Ab Serie 10 kommt eine Pyramide aus drei Karten und die Frage „Ist der mittlere Ort richtig?“. Tippe eine Karte an, um sie zu vergrößern. Nach dem Aufdecken zeigen die Rückseite Zone, Höhe und eine kurze Wissenswertes-Notiz.';
+
+  @override
+  String get howToCard2Title => 'Codes auf der Kartenrückseite';
+
+  @override
+  String get howToZonesHeading => 'Geografische Zonen Z1–Z4';
+
+  @override
+  String get howToElevHeading => 'Höhenstufen V1–V3';
+
+  @override
+  String get howToZone1Regions => 'Regionen Karlsbad, Pilsen und Aussig';
+
+  @override
+  String get howToZone2Regions => 'Prag, Mittelböhmen, Südböhmen, Reichenberg';
+
+  @override
+  String get howToZone3Regions => 'Königgrätz, Pardubitz, Hochland, Südmähren';
+
+  @override
+  String get howToZone4Regions => 'Olmütz, Zlín und Mährisch-Schlesien';
+
+  @override
+  String get howToWest => 'WESTEN';
+
+  @override
+  String get howToEast => 'OSTEN';
+
+  @override
+  String get howToV3 => 'Gebirge und Kammwege, über ~1.000 m';
+
+  @override
+  String get howToV2 => 'Bergland und Vorland, ~500–1.000 m';
+
+  @override
+  String get howToV1 => 'Tiefland und Hügelland, bis ~500 m';
+
+  @override
+  String get howToMeters500 => '500 m';
+
+  @override
+  String get howToMeters1000 => '1.000 m';
+
+  @override
+  String get howToCard3Title => 'Gültige Verbindung';
+
+  @override
+  String get howToCond1Title =>
+      'Bedingung I · Geografische Richtung (West → Ost)';
+
+  @override
+  String get howToCond1Pill => 'Z der rechten Karte ≥ Z der linken Karte';
+
+  @override
+  String get howToCond1Body =>
+      'Die Route darf bleiben oder vorangehen; zurück geht nicht.';
+
+  @override
+  String get howToExForward => 'Schritt nach vorn';
+
+  @override
+  String get howToExSkip => 'Überspringen ist erlaubt';
+
+  @override
+  String get howToExBack => 'Rückschritt = Fehler';
+
+  @override
+  String get howToCond2Title =>
+      'Bedingung II · Fließende Höhe (Bewegung im Gelände)';
+
+  @override
+  String get howToCond2Pill => 'Differenz der V-Codes ≤ 1';
+
+  @override
+  String get howToCond2Body =>
+      'Steigen, sinken und bleiben ist erlaubt — ein Sprung um zwei Stufen nicht.';
+
+  @override
+  String get howToExUp => 'Anstieg um 1 Stufe';
+
+  @override
+  String get howToExDown => 'Abstieg um 1 Stufe';
+
+  @override
+  String get howToExJump => 'Sprung um 2 = Fehler';
+
+  @override
+  String get howToBothRules => 'Beide Bedingungen müssen zugleich gelten.';
+
+  @override
+  String howToPage(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get howToPrev => 'Vorherige Karte';
+
+  @override
+  String get howToNext => 'Nächste Karte';
 }

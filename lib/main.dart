@@ -5,11 +5,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'core/providers.dart';
+import 'core/theme/brand_typography.dart';
 import 'data/card_parser.dart';
 import 'data/game_data.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerOnestLicense();
 
   final GameData data;
   try {

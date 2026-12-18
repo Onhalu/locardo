@@ -60,7 +60,8 @@ void main() {
   ) async {
     await _pumpApp(tester);
 
-    expect(find.text('Locardo'), findsOneWidget);
+    expect(find.byKey(const Key('locardo-logo')), findsOneWidget);
+    expect(find.text('Limitless Dreams'), findsOneWidget);
     await tester.tap(find.text('Hrát'));
     await tester.pumpAndSettle();
 
@@ -107,11 +108,11 @@ void main() {
   testWidgets('language can be switched to English and German', (tester) async {
     await _pumpApp(tester);
 
-    await tester.tap(find.text('English'));
+    await tester.tap(find.byTooltip('English'));
     await tester.pumpAndSettle();
     expect(find.text('Play'), findsOneWidget);
 
-    await tester.tap(find.text('Deutsch'));
+    await tester.tap(find.byTooltip('Deutsch'));
     await tester.pumpAndSettle();
     expect(find.text('Spielen'), findsOneWidget);
   });

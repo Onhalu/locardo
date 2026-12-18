@@ -611,6 +611,234 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Obrázek není k dispozici'**
   String get imageMissing;
+
+  /// No description provided for @menuSupport.
+  ///
+  /// In cs, this message translates to:
+  /// **'Podpořit'**
+  String get menuSupport;
+
+  /// No description provided for @homeTooltip.
+  ///
+  /// In cs, this message translates to:
+  /// **'Domů'**
+  String get homeTooltip;
+
+  /// No description provided for @footerPrivacy.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ochrana osobních údajů'**
+  String get footerPrivacy;
+
+  /// No description provided for @howToCard1Title.
+  ///
+  /// In cs, this message translates to:
+  /// **'Cíl hry a průběh kola'**
+  String get howToCard1Title;
+
+  /// No description provided for @howToCard1Goal.
+  ///
+  /// In cs, this message translates to:
+  /// **'Locardo tě zve na výšlap napříč Českem. Posuzuješ, jestli jsou místa seřazená jako platná trasa od západu na východ, bez náhlých skoků ve výšce. Cílem je udržet co nejdelší sérii správných odpovědí.'**
+  String get howToCard1Goal;
+
+  /// No description provided for @howToCard1FlowTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jak probíhá kolo'**
+  String get howToCard1FlowTitle;
+
+  /// No description provided for @howToCard1Flow.
+  ///
+  /// In cs, this message translates to:
+  /// **'Začínáš dvojicí karet a otázkou „Jsou lokace seřazené správně?“. Od série 10 přichází pyramida tří karet a otázka „Je prostřední lokace správně?“. Klepnutím libovolnou kartu přiblížíš. Po odhalení se na rubu dozvíš zónu, výšku a krátkou zajímavost.'**
+  String get howToCard1Flow;
+
+  /// No description provided for @howToCard2Title.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kódy na rubu karty'**
+  String get howToCard2Title;
+
+  /// No description provided for @howToZonesHeading.
+  ///
+  /// In cs, this message translates to:
+  /// **'Geografické zóny Z1–Z4'**
+  String get howToZonesHeading;
+
+  /// No description provided for @howToElevHeading.
+  ///
+  /// In cs, this message translates to:
+  /// **'Výšková pásma V1–V3'**
+  String get howToElevHeading;
+
+  /// No description provided for @howToZone1Regions.
+  ///
+  /// In cs, this message translates to:
+  /// **'Karlovarský, Plzeňský, Ústecký kraj'**
+  String get howToZone1Regions;
+
+  /// No description provided for @howToZone2Regions.
+  ///
+  /// In cs, this message translates to:
+  /// **'Praha, Středočeský, Jihočeský, Liberecký kraj'**
+  String get howToZone2Regions;
+
+  /// No description provided for @howToZone3Regions.
+  ///
+  /// In cs, this message translates to:
+  /// **'Královéhradecký, Pardubický, Vysočina, Jihomoravský kraj'**
+  String get howToZone3Regions;
+
+  /// No description provided for @howToZone4Regions.
+  ///
+  /// In cs, this message translates to:
+  /// **'Olomoucký, Zlínský, Moravskoslezský kraj'**
+  String get howToZone4Regions;
+
+  /// No description provided for @howToWest.
+  ///
+  /// In cs, this message translates to:
+  /// **'ZÁPAD'**
+  String get howToWest;
+
+  /// No description provided for @howToEast.
+  ///
+  /// In cs, this message translates to:
+  /// **'VÝCHOD'**
+  String get howToEast;
+
+  /// No description provided for @howToV3.
+  ///
+  /// In cs, this message translates to:
+  /// **'hornatiny a hřebenové trasy, nad ~1 000 m'**
+  String get howToV3;
+
+  /// No description provided for @howToV2.
+  ///
+  /// In cs, this message translates to:
+  /// **'vrchoviny a podhůří, ~500–1 000 m'**
+  String get howToV2;
+
+  /// No description provided for @howToV1.
+  ///
+  /// In cs, this message translates to:
+  /// **'nížiny a pahorkatiny, do ~500 m'**
+  String get howToV1;
+
+  /// No description provided for @howToMeters500.
+  ///
+  /// In cs, this message translates to:
+  /// **'500 m'**
+  String get howToMeters500;
+
+  /// No description provided for @howToMeters1000.
+  ///
+  /// In cs, this message translates to:
+  /// **'1 000 m'**
+  String get howToMeters1000;
+
+  /// No description provided for @howToCard3Title.
+  ///
+  /// In cs, this message translates to:
+  /// **'Správné spojení'**
+  String get howToCard3Title;
+
+  /// No description provided for @howToCond1Title.
+  ///
+  /// In cs, this message translates to:
+  /// **'Podmínka I · Geografický směr (západ → východ)'**
+  String get howToCond1Title;
+
+  /// No description provided for @howToCond1Pill.
+  ///
+  /// In cs, this message translates to:
+  /// **'Z pravé karty ≥ Z levé karty'**
+  String get howToCond1Pill;
+
+  /// No description provided for @howToCond1Body.
+  ///
+  /// In cs, this message translates to:
+  /// **'Trasa může stagnovat nebo postupovat vpřed; zpátečka je zakázána.'**
+  String get howToCond1Body;
+
+  /// No description provided for @howToExForward.
+  ///
+  /// In cs, this message translates to:
+  /// **'postup vpřed'**
+  String get howToExForward;
+
+  /// No description provided for @howToExSkip.
+  ///
+  /// In cs, this message translates to:
+  /// **'přeskok je povolen'**
+  String get howToExSkip;
+
+  /// No description provided for @howToExBack.
+  ///
+  /// In cs, this message translates to:
+  /// **'pokles = chyba'**
+  String get howToExBack;
+
+  /// No description provided for @howToCond2Title.
+  ///
+  /// In cs, this message translates to:
+  /// **'Podmínka II · Výšková plynulost (pohyb v terénu)'**
+  String get howToCond2Title;
+
+  /// No description provided for @howToCond2Pill.
+  ///
+  /// In cs, this message translates to:
+  /// **'rozdíl V kódů ≤ 1'**
+  String get howToCond2Pill;
+
+  /// No description provided for @howToCond2Body.
+  ///
+  /// In cs, this message translates to:
+  /// **'Stoupat, klesat i stagnovat smíte — skok o dvě pásma ne.'**
+  String get howToCond2Body;
+
+  /// No description provided for @howToExUp.
+  ///
+  /// In cs, this message translates to:
+  /// **'stoupání o 1 pásmo'**
+  String get howToExUp;
+
+  /// No description provided for @howToExDown.
+  ///
+  /// In cs, this message translates to:
+  /// **'klesání o 1 pásmo'**
+  String get howToExDown;
+
+  /// No description provided for @howToExJump.
+  ///
+  /// In cs, this message translates to:
+  /// **'skok o 2 = chyba'**
+  String get howToExJump;
+
+  /// No description provided for @howToBothRules.
+  ///
+  /// In cs, this message translates to:
+  /// **'Obě podmínky musí platit současně.'**
+  String get howToBothRules;
+
+  /// No description provided for @howToPage.
+  ///
+  /// In cs, this message translates to:
+  /// **'{current} / {total}'**
+  String howToPage(int current, int total);
+
+  /// No description provided for @howToPrev.
+  ///
+  /// In cs, this message translates to:
+  /// **'Předchozí karta'**
+  String get howToPrev;
+
+  /// No description provided for @howToNext.
+  ///
+  /// In cs, this message translates to:
+  /// **'Další karta'**
+  String get howToNext;
 }
 
 class _AppLocalizationsDelegate
