@@ -4,3 +4,17 @@
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
 </IfModule>
+
+# Flutter loads icon fonts from FontManifest.json. WEDOS and intermediate
+# caches must not pin these manifests or MaterialIcons-Regular.otf: a stale
+# copy leaves iOS Safari with a blank check and cross after a deploy (the
+# app looks for glyphs the cached font subset does not contain). Correct and
+# incorrect marks are also painted as vectors so they do not depend on this
+# font; the headers keep the remaining Material icons in sync with the build.
+<IfModule mod_headers.c>
+  <FilesMatch "^(FontManifest\.json|AssetManifest\.bin\.json|AssetManifest\.json|MaterialIcons-Regular\.otf)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>

@@ -4,53 +4,64 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_theme.dart';
 
-/// Card width for the pyramid (and the 2-card row, which uses the same width)
-/// so the question, the cards and the round answers share one viewport.
+/// Card width for a round so the question, the cards and the answers share
+/// one viewport. Two-card rows and the three-card pyramid are fitted
+/// separately: a pair can be much wider than a pyramid of the same height.
 class CardMetrics {
-  const CardMetrics({required this.cardWidth, required this.horizontalPadding});
+  const CardMetrics({
+    required this.cardWidth,
+    required this.horizontalPadding,
+    required this.pairGap,
+  });
 
   final double cardWidth;
   final double horizontalPadding;
 
+  /// Space between the two cards of a pair (the transition marker) or between
+  /// the top cards of the pyramid.
+  final double pairGap;
+
   double get cardHeight => cardWidth * 3 / 2;
 
-  /// Horizontal room kept for the arrow between two cards.
-  static const markerSlot = 36.0;
-
-  /// Gap under a card plus the order badge.
+  /// Gap under a card plus the order badge (2 px gap + 22 px badge).
   static const badgeBlock = 24.0;
 
   /// Gap between the two pyramid rows, where the diagonal markers sit.
-  static const markerBand = 20.0;
+  static const markerBand = 12.0;
 
   /// Breathing room under the question, above the cards.
-  static const questionGap = 20.0;
+  static const questionGap = 12.0;
 
   /// Room between the cards and the circular answers.
-  static const answerGap = 24.0;
+  static const answerGap = 16.0;
 
   static const answerSize = 64.0;
+
+  /// Padding under the app bar, above the question.
+  static const topPadding = 16.0;
+
+  /// Padding under the answer buttons, above the footer.
+  static const bottomPadding = 12.0;
 
   static double paddingFor(double viewportWidth) =>
       viewportWidth < 600 ? 8.0 : 16.0;
 
-  /// [questionHeight] is the laid-out question (or result banner stand-in).
+  /// [questionHeight] is the laid-out question.
   /// [bodyHeight] is the scaffold body, already below the app bar and above
-  /// the footer.
+  /// the footer. [cardCount] is 2 for a row and 3 for a pyramid.
   static CardMetrics forBody({
     required double viewportWidth,
     required double bodyWidth,
     required double bodyHeight,
     required double questionHeight,
+    required int cardCount,
   }) {
     final horizontalPadding = paddingFor(viewportWidth);
-    final innerWidth = math.max(
-      80.0,
-      math.min(bodyWidth, 1120) - horizontalPadding * 2,
-    );
-    // Top pad 4 + question + gaps + 64 px answers + bottom pad 8,
-    // plus 4 px so a one-pixel measurement miss cannot overflow.
-    const verticalChrome = 4 + questionGap + answerGap + answerSize + 8 + 4;
+    final innerWidth = math.max(80.0, bodyWidth - horizontalPadding * 2);
+    // Question + the padding and gaps around the centered cards and the
+    // 64 px answers, plus 4 px so a one-pixel measurement miss cannot overflow.
+    const verticalChrome =
+        topPadding + questionGap + answerGap + answerSize + bottomPadding + 4;
     final areaHeight = math.max(
       72.0,
       bodyHeight - questionHeight - verticalChrome,
@@ -60,6 +71,7 @@ class CardMetrics {
       areaWidth: innerWidth,
       areaHeight: areaHeight,
       horizontalPadding: horizontalPadding,
+      cardCount: cardCount,
     );
   }
 
@@ -68,31 +80,34 @@ class CardMetrics {
     required double areaWidth,
     required double areaHeight,
     required double horizontalPadding,
+    required int cardCount,
   }) {
-    final chrome = badgeBlock * 2 + markerBand;
-    final available = math.max(48.0, areaHeight - chrome);
-    var cardWidth = available / 3;
-    final markerReserve = areaWidth >= 720 ? 88.0 : markerSlot;
-    final maxByWidth = (areaWidth - markerReserve) / 2;
-    if (maxByWidth.isFinite && maxByWidth > 0) {
-      cardWidth = math.min(cardWidth, maxByWidth);
+    final pyramid = cardCount >= 3;
+    final pairGap = pyramid ? 10.0 : (viewportWidth < 600 ? 28.0 : 56.0);
+    final byWidth = (areaWidth - pairGap) / 2;
+    final double byHeight;
+    if (pyramid) {
+      final rowsChrome = badgeBlock * 2 + markerBand;
+      byHeight = (areaHeight - rowsChrome) / 3;
+    } else {
+      byHeight = (areaHeight - badgeBlock) / 1.5;
     }
-    final cap = viewportWidth >= 1100
-        ? 248.0
-        : viewportWidth >= 760
-        ? 224.0
-        : viewportWidth >= 600
-        ? 200.0
-        : 188.0;
+    var cardWidth = math.min(byWidth, byHeight);
+    if (!cardWidth.isFinite || cardWidth <= 0) cardWidth = 64;
+    // Tall windows stop growing once the cards are already generous.
+    // A short desktop (the 800×700 reveal) must still leave the map's
+    // center on screen, so a pair cannot fill the whole deciding area.
+    // Phones stay width-limited and ignore that cap.
+    final cap = pyramid
+        ? 260.0
+        : viewportWidth >= 600 && areaHeight < 520
+        ? 112.0
+        : 360.0;
     cardWidth = math.min(cardWidth, cap);
-    final heightLimit = available / 3;
-    if (heightLimit.isFinite && heightLimit > 0) {
-      cardWidth = math.min(cardWidth, heightLimit);
-    }
-    cardWidth = math.max(64.0, cardWidth);
     return CardMetrics(
       cardWidth: cardWidth,
       horizontalPadding: horizontalPadding,
+      pairGap: pairGap,
     );
   }
 }

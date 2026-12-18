@@ -35,7 +35,10 @@ jobs:
         run: flutter test
 
       - name: Build web
-        run: flutter build web --release
+        # No service worker. The default PWA worker cache-firsts
+        # FontManifest.json and MaterialIcons-Regular.otf, which is how an
+        # iPhone kept showing blank check and cross marks after a deploy.
+        run: flutter build web --release --pwa-strategy=none
 
       - name: Verify build output
         run: |
@@ -47,6 +50,9 @@ jobs:
           fi
           test -f build/web/index.html || { echo "::error::build/web/index.html missing"; exit 1; }
           test -f build/web/.htaccess || { echo "::error::build/web/.htaccess missing"; exit 1; }
+          test -f build/web/assets/FontManifest.json || { echo "::error::FontManifest.json missing"; exit 1; }
+          test -f build/web/assets/fonts/MaterialIcons-Regular.otf || { echo "::error::MaterialIcons-Regular.otf missing"; exit 1; }
+          grep -q MaterialIcons build/web/assets/FontManifest.json || { echo "::error::FontManifest.json does not list MaterialIcons"; exit 1; }
           echo "Files to upload: $(find build/web -type f ! -name '.DS_Store' | wc -l)"
 
       - name: Validate FTP secrets

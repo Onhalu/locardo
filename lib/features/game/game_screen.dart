@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +11,7 @@ import '../../domain/rules.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/answer_icon_button.dart';
 import '../../shared/widgets/locardo_button.dart';
+import '../../shared/widgets/mark_glyph.dart';
 import '../../shared/widgets/site_footer.dart';
 import '../../shared/widgets/streak_chip.dart';
 import '../map/cz_map.dart';
@@ -81,13 +80,23 @@ class GameScreen extends ConsumerWidget {
   }
 }
 
-class _RoundView extends ConsumerWidget {
+class _RoundView extends ConsumerStatefulWidget {
   const _RoundView({required this.state});
 
   final GameState state;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_RoundView> createState() => _RoundViewState();
+}
+
+class _RoundViewState extends ConsumerState<_RoundView> {
+  /// Keeps the flip and the transition markers alive when the revealed
+  /// layout reparents the card row into the scroll view.
+  final GlobalKey _cardsKey = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
+    final state = widget.state;
     final l10n = AppLocalizations.of(context);
     final controller = ref.read(gameControllerProvider.notifier);
     final revealed = state.phase == GamePhase.revealed;
@@ -102,8 +111,10 @@ class _RoundView extends ConsumerWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final pad = CardMetrics.paddingFor(viewport.width);
-        final innerWidth = (math.min(constraints.maxWidth, 1120) - pad * 2)
-            .clamp(80.0, double.infinity);
+        final innerWidth = (constraints.maxWidth - pad * 2).clamp(
+          80.0,
+          double.infinity,
+        );
         final questionHeight = measureQuestionHeight(
           question: prompt,
           maxWidth: innerWidth,
@@ -113,11 +124,11 @@ class _RoundView extends ConsumerWidget {
           viewportWidth: viewport.width,
           bodyWidth: constraints.maxWidth,
           bodyHeight: constraints.maxHeight,
-          questionHeight: revealed
-              ? math.max(questionHeight, 44)
-              : questionHeight,
+          questionHeight: questionHeight,
+          cardCount: challenge.cards.length,
         );
         final cards = CardRow(
+          key: _cardsKey,
           challenge: challenge,
           revealed: revealed,
           duration: duration,
@@ -161,35 +172,46 @@ class _RoundView extends ConsumerWidget {
                 style: questionTextStyle,
               );
 
-        return SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+        if (revealed) {
+          return SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsets.fromLTRB(pad, 4, pad, 8),
+              padding: EdgeInsets.fromLTRB(
+                pad,
+                CardMetrics.topPadding,
+                pad,
+                CardMetrics.bottomPadding,
+              ),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Column(
-                    children: [
-                      header,
-                      const SizedBox(height: CardMetrics.questionGap),
-                      cards,
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      const SizedBox(height: CardMetrics.answerGap),
-                      Center(child: answers),
-                      if (revealed) ...[
-                        const SizedBox(height: 24),
-                        _RevealDetails(challenge: challenge),
-                      ],
-                    ],
-                  ),
+                  Align(alignment: Alignment.center, child: header),
+                  const SizedBox(height: CardMetrics.questionGap),
+                  cards,
+                  const SizedBox(height: CardMetrics.answerGap),
+                  Center(child: answers),
+                  const SizedBox(height: 24),
+                  _RevealDetails(challenge: challenge),
                 ],
               ),
             ),
+          );
+        }
+
+        return Padding(
+          padding: EdgeInsets.fromLTRB(
+            pad,
+            CardMetrics.topPadding,
+            pad,
+            CardMetrics.bottomPadding,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Align(alignment: Alignment.topCenter, child: header),
+              const SizedBox(height: CardMetrics.questionGap),
+              Expanded(child: Center(child: cards)),
+              const SizedBox(height: CardMetrics.answerGap),
+              Center(child: answers),
+            ],
           ),
         );
       },
@@ -220,10 +242,11 @@ class _ResultBanner extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                correct ? Icons.check_rounded : Icons.close_rounded,
+              MarkGlyph(
+                kind: correct ? MarkKind.check : MarkKind.cross,
+                size: 26,
                 color: color,
-                size: 28,
+                strokeWidth: 3.2,
               ),
               const SizedBox(width: 8),
               Flexible(
@@ -403,10 +426,11 @@ class _TransitionExplanation extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                transition.isValid ? Icons.check_rounded : Icons.close_rounded,
-                color: color,
+              MarkGlyph(
+                kind: transition.isValid ? MarkKind.check : MarkKind.cross,
                 size: 20,
+                color: color,
+                strokeWidth: 2.6,
               ),
               const SizedBox(width: 8),
               Expanded(

@@ -8,6 +8,7 @@ import '../../domain/challenge_generator.dart';
 import '../../domain/game_card.dart';
 import '../../domain/rules.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/mark_glyph.dart';
 import 'card_metrics.dart';
 import 'flip_card.dart';
 
@@ -49,15 +50,18 @@ class CardRow extends StatelessWidget {
           duration: duration,
           width: metrics.cardWidth,
         ),
-        Padding(
-          padding: EdgeInsets.only(top: metrics.cardHeight / 2 - 14),
-          child: TransitionMarker(
-            from: 1,
-            to: 2,
-            transition: challenge.transitions.first,
-            revealed: revealed,
-            delay: duration + const Duration(milliseconds: 80),
-            compact: metrics.cardWidth < 170,
+        SizedBox(
+          width: metrics.pairGap,
+          child: Padding(
+            padding: EdgeInsets.only(top: metrics.cardHeight / 2 - 14),
+            child: TransitionMarker(
+              from: 1,
+              to: 2,
+              transition: challenge.transitions.first,
+              revealed: revealed,
+              delay: duration + const Duration(milliseconds: 80),
+              compact: false,
+            ),
           ),
         ),
         _CardSlot(
@@ -89,7 +93,7 @@ class _Pyramid extends StatelessWidget {
   Widget build(BuildContext context) {
     final cardWidth = metrics.cardWidth;
     final slotHeight = metrics.cardHeight + CardMetrics.badgeBlock;
-    final rowWidth = cardWidth * 2 + 12;
+    final rowWidth = cardWidth * 2 + metrics.pairGap;
     const band = CardMetrics.markerBand;
     final transitions = challenge.transitions;
 
@@ -337,19 +341,21 @@ class _TransitionMarkerState extends State<TransitionMarker>
         final dx = !_reduce && showResult && !widget.transition.isValid
             ? math.sin(_shake.value * math.pi * 5) * 6 * (1 - _shake.value)
             : 0.0;
-        final icon = !showResult
+        final Widget icon = !showResult
             ? const Icon(Icons.arrow_forward, color: BrandColors.bark, size: 18)
             : widget.transition.isValid
-            ? Icon(
-                Icons.check_rounded,
-                color: BrandColors.forest,
+            ? MarkGlyph(
+                kind: MarkKind.check,
                 size: 18,
+                color: BrandColors.forest,
+                strokeWidth: 2.6,
                 semanticLabel: l10n.transitionOkShort,
               )
-            : Icon(
-                Icons.close_rounded,
-                color: BrandColors.error,
+            : MarkGlyph(
+                kind: MarkKind.cross,
                 size: 18,
+                color: BrandColors.error,
+                strokeWidth: 2.6,
                 semanticLabel: l10n.transitionBadShort,
               );
         final marker = KeyedSubtree(
