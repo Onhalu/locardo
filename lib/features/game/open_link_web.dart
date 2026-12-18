@@ -1,0 +1,8 @@
+import 'dart:js_interop';
+
+@JS('open')
+external void _open(JSString url, JSString target);
+
+void openExternalLink(String url) {
+  _open(url.toJS, '_blank'.toJS);
+}

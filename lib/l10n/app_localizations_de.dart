@@ -38,8 +38,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get questionPrompt =>
-      'Sind die Orte von links nach rechts richtig angeordnet?';
+  String get questionPromptTwo => 'Sind die Orte richtig geordnet?';
+
+  @override
+  String get questionPromptThree => 'Ist der mittlere Ort richtig?';
 
   @override
   String get answerCorrect => 'Richtig';
@@ -133,7 +135,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get zone2 => 'Herz Böhmens';
 
   @override
-  String get zone3 => 'Hochland und Wasserscheide';
+  String get zone3 => 'Böhmisch-Mährische Achse';
 
   @override
   String get zone4 => 'Mährische Pforte';
@@ -210,7 +212,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get howToIntro =>
-      'Du siehst 2 oder 3 Orte nebeneinander. Entscheide, ob eine Wanderung von links nach rechts beide Regeln einhält. Zonen und Höhen werden erst nach deiner Antwort aufgedeckt.';
+      'Du siehst zwei Orte nebeneinander, bei drei Orten liegt der mittlere unten in der Mitte. Entscheide, ob die Wanderung beide Regeln einhält. Zonen und Höhen werden erst nach deiner Antwort aufgedeckt.';
 
   @override
   String get howToZoneTitle => 'Regel I – Geografie';
@@ -283,7 +285,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get licenseCards =>
-      'Kartenillustrationen: Die Lizenzen werden geprüft, daher sind die Bilder nicht im Repository enthalten.';
+      'Kartenillustrationen: Federzeichnungen von Karetní výšlap (limitlessdreams.cz), in der App mit transparentem Hintergrund.';
+
+  @override
+  String get cardDetailHint => 'Kartendetails anzeigen';
+
+  @override
+  String get cardDetailClose => 'Schließen';
+
+  @override
+  String get cardFaceFront => 'Vorderseite';
+
+  @override
+  String get cardFaceBack => 'Rückseite';
+
+  @override
+  String get cardFactTitle => 'Wissenswertes';
+
+  @override
+  String get cardFactLanguage => 'Tschechisch';
+
+  @override
+  String get cardWiki => 'Wikipedia';
 
   @override
   String get licenseSoftware => 'Softwarelizenzen';

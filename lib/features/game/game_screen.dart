@@ -9,9 +9,14 @@ import '../../domain/challenge_generator.dart';
 import '../../domain/game_card.dart';
 import '../../domain/rules.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/answer_icon_button.dart';
+import '../../shared/widgets/locardo_button.dart';
+import '../../shared/widgets/streak_chip.dart';
 import '../map/cz_map.dart';
-import 'flip_card.dart';
+import 'card_metrics.dart';
+import 'card_row.dart';
 import 'game_controller.dart';
+import 'game_shortcuts.dart';
 
 class GameScreen extends ConsumerWidget {
   const GameScreen({super.key});
@@ -20,30 +25,44 @@ class GameScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(gameControllerProvider);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.appTitle),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Center(
-              child: Text(
-                l10n.streakLabel(state.score),
-                style: Theme.of(context).textTheme.titleMedium,
+    final controller = ref.read(gameControllerProvider.notifier);
+    final metrics = CardMetrics.of(MediaQuery.of(context));
+    return GameShortcuts(
+      phase: state.phase,
+      onYes: () => controller.answer(true),
+      onNo: () => controller.answer(false),
+      onAdvance: controller.next,
+      onReplay: controller.newGame,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.appTitle),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: Center(
+                child: StreakChip(
+                  score: state.score,
+                  label: l10n.streakLabel(state.score),
+                ),
               ),
             ),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1000),
-              child: state.phase == GamePhase.over
-                  ? _GameOverView(state: state)
-                  : _RoundView(state: state),
+          ],
+        ),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(
+              metrics.horizontalPadding,
+              2,
+              metrics.horizontalPadding,
+              4,
+            ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1120),
+                child: state.phase == GamePhase.over
+                    ? _GameOverView(state: state)
+                    : _RoundView(state: state, metrics: metrics),
+              ),
             ),
           ),
         ),
@@ -53,74 +72,80 @@ class GameScreen extends ConsumerWidget {
 }
 
 class _RoundView extends ConsumerWidget {
-  const _RoundView({required this.state});
+  const _RoundView({required this.state, required this.metrics});
 
   final GameState state;
+  final CardMetrics metrics;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final controller = ref.read(gameControllerProvider.notifier);
     final revealed = state.phase == GamePhase.revealed;
     final challenge = state.challenge;
+    final duration = ref.watch(gameConfigProvider).flipDuration;
+    final wide = MediaQuery.sizeOf(context).width >= 760;
+    final prompt = challenge.cards.length >= 3
+        ? l10n.questionPromptThree
+        : l10n.questionPromptTwo;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(
-          height: 56,
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
           child: Center(
             child: revealed
                 ? _ResultBanner(correct: state.answeredCorrectly)
                 : Text(
-                    l10n.questionPrompt,
+                    prompt,
                     textAlign: TextAlign.center,
-                    style: theme.textTheme.titleLarge,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
           ),
         ),
+        const SizedBox(height: 4),
+        CardRow(
+          challenge: challenge,
+          revealed: revealed,
+          duration: duration,
+          metrics: metrics,
+        ),
         const SizedBox(height: 8),
-        _CardRow(challenge: challenge, revealed: revealed),
-        const SizedBox(height: 20),
-        SizedBox(
-          height: 56,
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
           child: revealed
               ? Center(
-                  child: FilledButton.icon(
-                    autofocus: true,
+                  child: LocardoButton(
+                    label: state.answeredCorrectly
+                        ? l10n.nextChallenge
+                        : l10n.showGameOver,
+                    icon: state.answeredCorrectly
+                        ? Icons.arrow_forward
+                        : Icons.flag_outlined,
                     onPressed: controller.next,
-                    icon: Icon(
-                      state.answeredCorrectly
-                          ? Icons.arrow_forward
-                          : Icons.flag,
-                    ),
-                    label: Text(
-                      state.answeredCorrectly
-                          ? l10n.nextChallenge
-                          : l10n.showGameOver,
-                    ),
                   ),
                 )
               : Row(
                   mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Flexible(
-                      child: _AnswerButton(
-                        label: l10n.answerCorrect,
-                        icon: Icons.check,
-                        color: validColor,
-                        onPressed: () => controller.answer(true),
-                      ),
+                    AnswerIconButton(
+                      key: const Key('answer-yes'),
+                      kind: AnswerKind.yes,
+                      semanticsLabel: l10n.answerCorrect,
+                      shortcutHint: wide ? '1' : null,
+                      onPressed: () => controller.answer(true),
                     ),
-                    const SizedBox(width: 16),
-                    Flexible(
-                      child: _AnswerButton(
-                        label: l10n.answerIncorrect,
-                        icon: Icons.close,
-                        color: invalidColor,
-                        onPressed: () => controller.answer(false),
-                      ),
+                    const SizedBox(width: 32),
+                    AnswerIconButton(
+                      key: const Key('answer-no'),
+                      kind: AnswerKind.no,
+                      semanticsLabel: l10n.answerIncorrect,
+                      shortcutHint: wide ? '2' : null,
+                      onPressed: () => controller.answer(false),
                     ),
                   ],
                 ),
@@ -134,35 +159,6 @@ class _RoundView extends ConsumerWidget {
   }
 }
 
-class _AnswerButton extends StatelessWidget {
-  const _AnswerButton({
-    required this.label,
-    required this.icon,
-    required this.color,
-    required this.onPressed,
-  });
-
-  final String label;
-  final IconData icon;
-  final Color color;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: const BoxConstraints(minWidth: 140, minHeight: 52),
-    child: FilledButton.icon(
-      style: FilledButton.styleFrom(
-        backgroundColor: color,
-        foregroundColor: Colors.white,
-        textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-      ),
-      onPressed: onPressed,
-      icon: Icon(icon),
-      label: Text(label),
-    ),
-  );
-}
-
 class _ResultBanner extends StatelessWidget {
   const _ResultBanner({required this.correct});
 
@@ -171,114 +167,81 @@ class _ResultBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final color = correct ? validColor : invalidColor;
+    final colors = context.colors;
+    final color = correct ? BrandColors.forest : BrandColors.error;
     return Semantics(
       liveRegion: true,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            correct ? Icons.check_circle : Icons.cancel,
-            color: color,
-            size: 32,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: correct ? colors.successFill : colors.errorFill,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: color),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                correct ? Icons.check_rounded : Icons.close_rounded,
+                color: color,
+                size: 28,
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  correct ? l10n.resultRight : l10n.resultWrong,
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(color: color, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 8),
-          Flexible(
-            child: Text(
-              correct ? l10n.resultRight : l10n.resultWrong,
-              style: Theme.of(context).textTheme.titleLarge
-                  ?.copyWith(color: color, fontWeight: FontWeight.w700),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
 }
 
-class _CardRow extends ConsumerWidget {
-  const _CardRow({required this.challenge, required this.revealed});
-
-  final Challenge challenge;
-  final bool revealed;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final data = ref.watch(gameDataProvider);
-    final duration = ref.watch(gameConfigProvider).flipDuration;
-    final transitions = challenge.transitions;
-    final children = <Widget>[];
-    for (var i = 0; i < challenge.cards.length; i++) {
-      final card = challenge.cards[i];
-      if (i > 0) {
-        children.add(
-          _TransitionMarker(transition: transitions[i - 1], revealed: revealed),
-        );
-      }
-      children.add(
-        Flexible(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 200),
-            child: FlipCard(
-              key: ValueKey('${challenge.key}#$i'),
-              card: card,
-              position: i + 1,
-              revealed: revealed,
-              hasLocalImage: data.localImages.contains(card.assetPath),
-              duration: duration,
-            ),
-          ),
-        ),
-      );
-    }
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: children,
-    );
-  }
-}
-
-class _TransitionMarker extends StatelessWidget {
-  const _TransitionMarker({required this.transition, required this.revealed});
-
-  final Transition<GameCard> transition;
-  final bool revealed;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    // Before the answer the marker is neutral and carries no information.
-    final Widget icon = !revealed
-        ? const Icon(Icons.arrow_forward, color: Colors.black38)
-        : transition.isValid
-        ? Icon(
-            Icons.check_circle,
-            color: validColor,
-            semanticLabel: l10n.transitionOkShort,
-          )
-        : Icon(
-            Icons.cancel,
-            color: invalidColor,
-            semanticLabel: l10n.transitionBadShort,
-          );
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: icon,
-    );
-  }
-}
-
-class _RevealDetails extends ConsumerWidget {
+class _RevealDetails extends ConsumerStatefulWidget {
   const _RevealDetails({required this.challenge});
 
   final Challenge challenge;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_RevealDetails> createState() => _RevealDetailsState();
+}
+
+class _RevealDetailsState extends ConsumerState<_RevealDetails> {
+  late final List<GlobalKey> _keys = [
+    for (var i = 0; i < widget.challenge.transitions.length; i++) GlobalKey(),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (MediaQuery.sizeOf(context).width >= 600) return;
+      final index = widget.challenge.transitions.indexWhere((t) => !t.isValid);
+      if (index < 0) return;
+      final target = _keys[index].currentContext;
+      if (target == null) return;
+      final reduce = MediaQuery.disableAnimationsOf(context);
+      Scrollable.ensureVisible(
+        target,
+        alignment: 0.15,
+        duration: reduce ? Duration.zero : const Duration(milliseconds: 280),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final data = ref.watch(gameDataProvider);
+    final challenge = widget.challenge;
     final transitions = challenge.transitions;
 
     final explanation = Card(
@@ -293,7 +256,11 @@ class _RevealDetails extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             for (var i = 0; i < transitions.length; i++)
-              _TransitionExplanation(index: i, transition: transitions[i]),
+              _TransitionExplanation(
+                key: _keys[i],
+                index: i,
+                transition: transitions[i],
+              ),
           ],
         ),
       ),
@@ -352,7 +319,11 @@ class _RevealDetails extends ConsumerWidget {
 }
 
 class _TransitionExplanation extends StatelessWidget {
-  const _TransitionExplanation({required this.index, required this.transition});
+  const _TransitionExplanation({
+    super.key,
+    required this.index,
+    required this.transition,
+  });
 
   final int index;
   final Transition<GameCard> transition;
@@ -361,6 +332,7 @@ class _TransitionExplanation extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final colors = context.colors;
     final from = transition.from;
     final to = transition.to;
     final lines = transition.isValid
@@ -377,31 +349,44 @@ class _TransitionExplanation extends StatelessWidget {
             if (!transition.elevationOk)
               l10n.elevationJump(from.elevation, to.elevation),
           ];
+    final color = transition.isValid ? BrandColors.forest : BrandColors.error;
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            transition.isValid ? Icons.check_circle : Icons.cancel,
-            color: transition.isValid ? validColor : invalidColor,
-            size: 20,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.transitionCards(index + 1, index + 2),
-                  style: theme.textTheme.labelLarge,
+      child: DecoratedBox(
+        decoration: transition.isValid
+            ? const BoxDecoration()
+            : BoxDecoration(
+                color: colors.errorFill,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: BrandColors.error),
+              ),
+        child: Padding(
+          padding: EdgeInsets.all(transition.isValid ? 0 : 8),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                transition.isValid ? Icons.check_rounded : Icons.close_rounded,
+                color: color,
+                size: 20,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.transitionCards(index + 1, index + 2),
+                      style: theme.textTheme.labelLarge,
+                    ),
+                    for (final line in lines)
+                      Text(line, style: theme.textTheme.bodyMedium),
+                  ],
                 ),
-                for (final line in lines)
-                  Text(line, style: theme.textTheme.bodyMedium),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -425,8 +410,6 @@ class _GameOverView extends ConsumerWidget {
       try {
         await Clipboard.setData(ClipboardData(text: text));
       } on Object {
-        // Clipboard access can be denied by the browser; let the player copy
-        // the text manually instead.
         if (context.mounted) {
           await showDialog<void>(
             context: context,
@@ -461,41 +444,49 @@ class _GameOverView extends ConsumerWidget {
             const SizedBox(height: 16),
             Text(
               l10n.gameOverScore(state.score),
-              style: theme.textTheme.displaySmall,
+              style: theme.textTheme.displaySmall?.copyWith(
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
             ),
             const SizedBox(height: 8),
             if (state.newRecord)
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.emoji_events, color: Color(0xFFE0A030)),
+                  const Icon(Icons.emoji_events, color: BrandColors.forest),
                   const SizedBox(width: 6),
                   Text(l10n.newRecord, style: theme.textTheme.titleMedium),
                 ],
               )
             else
-              Text(l10n.bestScore(best), style: theme.textTheme.titleMedium),
+              Text(
+                l10n.bestScore(best),
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
             const SizedBox(height: 24),
             Wrap(
               spacing: 12,
               runSpacing: 12,
               alignment: WrapAlignment.center,
               children: [
-                FilledButton.icon(
-                  autofocus: true,
+                LocardoButton(
+                  label: l10n.playAgain,
+                  icon: Icons.replay,
                   onPressed: ref.read(gameControllerProvider.notifier).newGame,
-                  icon: const Icon(Icons.replay),
-                  label: Text(l10n.playAgain),
                 ),
-                OutlinedButton.icon(
+                LocardoButton(
+                  variant: LocardoButtonVariant.secondary,
+                  label: l10n.share,
+                  icon: Icons.share,
                   onPressed: share,
-                  icon: const Icon(Icons.share),
-                  label: Text(l10n.share),
                 ),
-                TextButton.icon(
+                LocardoButton(
+                  variant: LocardoButtonVariant.tertiary,
+                  label: l10n.backToMenu,
+                  icon: Icons.home_outlined,
                   onPressed: () => context.go('/'),
-                  icon: const Icon(Icons.home),
-                  label: Text(l10n.backToMenu),
                 ),
               ],
             ),

@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/providers.dart';
-import 'core/theme.dart';
+import 'core/theme/app_theme.dart';
 import 'features/game/game_screen.dart';
 import 'features/info/info_screens.dart';
 import 'features/menu/menu_screen.dart';
@@ -29,8 +29,8 @@ class LocardoApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
     onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-    theme: buildTheme(Brightness.light),
-    darkTheme: buildTheme(Brightness.dark),
+    theme: buildAppTheme(),
+    themeMode: ThemeMode.light,
     locale: ref.watch(localeProvider),
     supportedLocales: AppLocalizations.supportedLocales,
     localizationsDelegates: const [

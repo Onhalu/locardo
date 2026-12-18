@@ -145,11 +145,17 @@ abstract class AppLocalizations {
   /// **'Série: {score}'**
   String streakLabel(int score);
 
-  /// No description provided for @questionPrompt.
+  /// No description provided for @questionPromptTwo.
   ///
   /// In cs, this message translates to:
-  /// **'Jsou místa seřazená správně zleva doprava?'**
-  String get questionPrompt;
+  /// **'Jsou lokace seřazené správně?'**
+  String get questionPromptTwo;
+
+  /// No description provided for @questionPromptThree.
+  ///
+  /// In cs, this message translates to:
+  /// **'Je prostřední lokace správně?'**
+  String get questionPromptThree;
 
   /// No description provided for @answerCorrect.
   ///
@@ -297,7 +303,7 @@ abstract class AppLocalizations {
   /// No description provided for @zone3.
   ///
   /// In cs, this message translates to:
-  /// **'Rozvodí a Vysočina'**
+  /// **'Českomoravská osa'**
   String get zone3;
 
   /// No description provided for @zone4.
@@ -423,7 +429,7 @@ abstract class AppLocalizations {
   /// No description provided for @howToIntro.
   ///
   /// In cs, this message translates to:
-  /// **'Uvidíš 2 nebo 3 místa vedle sebe. Rozhodni, jestli by výšlap zleva doprava dodržel obě pravidla. Zóny a výšky se ukážou až po tvé odpovědi.'**
+  /// **'Uvidíš dvě místa vedle sebe, u tří míst je prostřední dole uprostřed. Rozhodni, jestli by výšlap dodržel obě pravidla. Zóny a výšky se ukážou až po tvé odpovědi.'**
   String get howToIntro;
 
   /// No description provided for @howToZoneTitle.
@@ -543,8 +549,50 @@ abstract class AppLocalizations {
   /// No description provided for @licenseCards.
   ///
   /// In cs, this message translates to:
-  /// **'Ilustrace karet: licence se ověřují, obrázky proto nejsou součástí repozitáře.'**
+  /// **'Ilustrace karet: perokresby Karetního výšlapu (limitlessdreams.cz), v aplikaci s průhledným pozadím.'**
   String get licenseCards;
+
+  /// No description provided for @cardDetailHint.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zobrazit detail karty'**
+  String get cardDetailHint;
+
+  /// No description provided for @cardDetailClose.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zavřít'**
+  String get cardDetailClose;
+
+  /// No description provided for @cardFaceFront.
+  ///
+  /// In cs, this message translates to:
+  /// **'Líc'**
+  String get cardFaceFront;
+
+  /// No description provided for @cardFaceBack.
+  ///
+  /// In cs, this message translates to:
+  /// **'Rub'**
+  String get cardFaceBack;
+
+  /// No description provided for @cardFactTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zajímavost'**
+  String get cardFactTitle;
+
+  /// No description provided for @cardFactLanguage.
+  ///
+  /// In cs, this message translates to:
+  /// **'česky'**
+  String get cardFactLanguage;
+
+  /// No description provided for @cardWiki.
+  ///
+  /// In cs, this message translates to:
+  /// **'Wikipedia'**
+  String get cardWiki;
 
   /// No description provided for @licenseSoftware.
   ///

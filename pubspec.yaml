@@ -31,7 +31,23 @@ flutter:
   assets:
     - karetni_vyslap_karty.json
     - assets/data/
-    # Card illustrations are not committed (licenses not verified yet).
-    # Run `dart run tool/fetch_card_images.dart` to download them locally;
-    # otherwise the app loads them from obrazek_url.
     - assets/cards/
+    - assets/icons/
+
+  fonts:
+    - family: Playfair Display
+      fonts:
+        - asset: assets/fonts/PlayfairDisplay-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlayfairDisplay-Bold.ttf
+          weight: 700
+    - family: Plus Jakarta Sans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
+          weight: 800

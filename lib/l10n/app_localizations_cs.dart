@@ -38,7 +38,10 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get questionPrompt => 'Jsou místa seřazená správně zleva doprava?';
+  String get questionPromptTwo => 'Jsou lokace seřazené správně?';
+
+  @override
+  String get questionPromptThree => 'Je prostřední lokace správně?';
 
   @override
   String get answerCorrect => 'Správně';
@@ -131,7 +134,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get zone2 => 'Srdce Čech';
 
   @override
-  String get zone3 => 'Rozvodí a Vysočina';
+  String get zone3 => 'Českomoravská osa';
 
   @override
   String get zone4 => 'Moravská brána';
@@ -208,7 +211,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get howToIntro =>
-      'Uvidíš 2 nebo 3 místa vedle sebe. Rozhodni, jestli by výšlap zleva doprava dodržel obě pravidla. Zóny a výšky se ukážou až po tvé odpovědi.';
+      'Uvidíš dvě místa vedle sebe, u tří míst je prostřední dole uprostřed. Rozhodni, jestli by výšlap dodržel obě pravidla. Zóny a výšky se ukážou až po tvé odpovědi.';
 
   @override
   String get howToZoneTitle => 'Pravidlo I – Geografie';
@@ -279,7 +282,28 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get licenseCards =>
-      'Ilustrace karet: licence se ověřují, obrázky proto nejsou součástí repozitáře.';
+      'Ilustrace karet: perokresby Karetního výšlapu (limitlessdreams.cz), v aplikaci s průhledným pozadím.';
+
+  @override
+  String get cardDetailHint => 'Zobrazit detail karty';
+
+  @override
+  String get cardDetailClose => 'Zavřít';
+
+  @override
+  String get cardFaceFront => 'Líc';
+
+  @override
+  String get cardFaceBack => 'Rub';
+
+  @override
+  String get cardFactTitle => 'Zajímavost';
+
+  @override
+  String get cardFactLanguage => 'česky';
+
+  @override
+  String get cardWiki => 'Wikipedia';
 
   @override
   String get licenseSoftware => 'Licence použitého softwaru';
