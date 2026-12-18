@@ -235,9 +235,9 @@ class _CardScroll extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final pad = constraints.maxWidth < 520 ? 14.0 : 22.0;
+        final pad = constraints.maxWidth < 520 ? 16.0 : 28.0;
         return SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(pad, 16, pad, 18),
+          padding: EdgeInsets.fromLTRB(pad, 20, pad, 22),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: children,
@@ -258,7 +258,7 @@ class _CardTitle extends StatelessWidget {
     return Text(
       text,
       textAlign: TextAlign.center,
-      style: onestHeading(fontSize: 22, weight: FontWeight.w700, height: 1.2),
+      style: onestHeading(fontSize: 28, weight: FontWeight.w700, height: 1.2),
     );
   }
 }
@@ -273,17 +273,17 @@ class _GoalCard extends StatelessWidget {
     return _CardScroll(
       children: [
         _CardTitle(l10n.howToCard1Title),
-        const SizedBox(height: 14),
+        const SizedBox(height: 22),
         const _RoundSketch(),
-        const SizedBox(height: 16),
-        Text(l10n.howToCard1Goal, style: onest(fontSize: 15, height: 1.4)),
-        const SizedBox(height: 14),
+        const SizedBox(height: 22),
+        Text(l10n.howToCard1Goal, style: onest(fontSize: 20, height: 1.45)),
+        const SizedBox(height: 20),
         Text(
           l10n.howToCard1FlowTitle,
-          style: onestHeading(fontSize: 18, weight: FontWeight.w700),
+          style: onestHeading(fontSize: 24, weight: FontWeight.w700),
         ),
-        const SizedBox(height: 6),
-        Text(l10n.howToCard1Flow, style: onest(fontSize: 15, height: 1.4)),
+        const SizedBox(height: 8),
+        Text(l10n.howToCard1Flow, style: onest(fontSize: 20, height: 1.45)),
       ],
     );
   }
@@ -301,7 +301,7 @@ class _RoundSketch extends StatelessWidget {
         border: Border.all(color: BrandColors.beige),
       ),
       child: const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 28),
         child: Column(
           children: [
             Row(
@@ -313,18 +313,18 @@ class _RoundSketch extends StatelessWidget {
                   child: Icon(
                     Icons.arrow_forward,
                     color: BrandColors.forest,
-                    size: 22,
+                    size: 32,
                   ),
                 ),
                 _MiniPaper(),
               ],
             ),
-            SizedBox(height: 12),
+            SizedBox(height: 18),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 _RoundMark(yes: true),
-                SizedBox(width: 28),
+                SizedBox(width: 36),
                 _RoundMark(yes: false),
               ],
             ),
@@ -341,8 +341,8 @@ class _MiniPaper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 54,
-      height: 78,
+      width: 104,
+      height: 150,
       padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         color: BrandColors.neutral,
@@ -360,7 +360,7 @@ class _MiniPaper extends StatelessWidget {
               child: const Center(
                 child: Icon(
                   Icons.landscape_outlined,
-                  size: 18,
+                  size: 28,
                   color: BrandColors.forest,
                 ),
               ),
@@ -389,13 +389,13 @@ class _RoundMark extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = yes ? BrandColors.answerYes : BrandColors.error;
     return Container(
-      width: 42,
-      height: 42,
+      width: 72,
+      height: 72,
       decoration: BoxDecoration(color: color, shape: BoxShape.circle),
       child: Icon(
         yes ? Icons.check_rounded : Icons.close_rounded,
         color: BrandColors.neutral,
-        size: 26,
+        size: 34,
       ),
     );
   }
@@ -440,11 +440,11 @@ class _CodesCard extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           l10n.howToZonesHeading,
-          style: onestHeading(fontSize: 18, weight: FontWeight.w700),
+          style: onestHeading(fontSize: 22, weight: FontWeight.w700),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 10),
         SizedBox(
-          height: 168,
+          height: 196,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -470,9 +470,9 @@ class _CodesCard extends StatelessWidget {
         const SizedBox(height: 16),
         Text(
           l10n.howToElevHeading,
-          style: onestHeading(fontSize: 18, weight: FontWeight.w700),
+          style: onestHeading(fontSize: 22, weight: FontWeight.w700),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 10),
         LayoutBuilder(
           builder: (context, constraints) {
             final stacked = constraints.maxWidth < 460;
@@ -504,7 +504,7 @@ class _CodesCard extends StatelessWidget {
                 border: Border.all(color: BrandColors.beige),
               ),
               child: SizedBox(
-                height: stacked ? 140 : 148,
+                height: stacked ? 176 : 210,
                 child: CustomPaint(
                   painter: _ElevationProfilePainter(
                     lowLabel: l10n.howToMeters500,
@@ -571,7 +571,7 @@ class _ZonePanel extends StatelessWidget {
                 child: Text(
                   code,
                   style: onest(
-                    fontSize: 12,
+                    fontSize: 14,
                     weight: FontWeight.w800,
                     color: BrandColors.cream,
                     height: 1.2,
@@ -585,7 +585,7 @@ class _ZonePanel extends StatelessWidget {
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: onest(
-                  fontSize: 11,
+                  fontSize: 13,
                   weight: FontWeight.w700,
                   color: ink,
                   height: 1.2,
@@ -598,7 +598,7 @@ class _ZonePanel extends StatelessWidget {
                   textAlign: TextAlign.center,
                   maxLines: 6,
                   overflow: TextOverflow.ellipsis,
-                  style: onest(fontSize: 11, color: ink, height: 1.2),
+                  style: onest(fontSize: 12, color: ink, height: 1.2),
                 ),
               ),
             ],
@@ -639,7 +639,7 @@ class _WestEastBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = onest(fontSize: 12, weight: FontWeight.w800, height: 1.2);
+    final style = onest(fontSize: 14, weight: FontWeight.w800, height: 1.2);
     return Row(
       children: [
         Text(west, style: style),
@@ -725,7 +725,7 @@ class _ElevBand extends StatelessWidget {
               child: Text(
                 code,
                 style: onest(
-                  fontSize: 13,
+                  fontSize: 15,
                   weight: FontWeight.w800,
                   color: BrandColors.cream,
                   height: 1.2,
@@ -734,7 +734,7 @@ class _ElevBand extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(label, style: onest(fontSize: 13, height: 1.25)),
+              child: Text(label, style: onest(fontSize: 16, height: 1.25)),
             ),
           ],
         ),
@@ -834,7 +834,7 @@ class _ElevationProfilePainter extends CustomPainter {
       text: TextSpan(
         text: text,
         style: onest(
-          fontSize: 11,
+          fontSize: 13,
           weight: FontWeight.w700,
           color: BrandColors.bark,
         ),
@@ -862,12 +862,12 @@ class _RulesCard extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           l10n.howToCond1Title,
-          style: onestHeading(fontSize: 17, weight: FontWeight.w700),
+          style: onestHeading(fontSize: 21, weight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
         _Pill(l10n.howToCond1Pill),
         const SizedBox(height: 8),
-        Text(l10n.howToCond1Body, style: onest(fontSize: 15, height: 1.35)),
+        Text(l10n.howToCond1Body, style: onest(fontSize: 17, height: 1.4)),
         const SizedBox(height: 8),
         _Example(
           left: 'Z1',
@@ -880,12 +880,12 @@ class _RulesCard extends StatelessWidget {
         const SizedBox(height: 16),
         Text(
           l10n.howToCond2Title,
-          style: onestHeading(fontSize: 17, weight: FontWeight.w700),
+          style: onestHeading(fontSize: 21, weight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
         _Pill(l10n.howToCond2Pill),
         const SizedBox(height: 8),
-        Text(l10n.howToCond2Body, style: onest(fontSize: 15, height: 1.35)),
+        Text(l10n.howToCond2Body, style: onest(fontSize: 17, height: 1.4)),
         const SizedBox(height: 8),
         _Example(left: 'V1', right: 'V2', ok: true, caption: l10n.howToExUp),
         _Example(left: 'V3', right: 'V2', ok: true, caption: l10n.howToExDown),
@@ -902,7 +902,7 @@ class _RulesCard extends StatelessWidget {
               l10n.howToBothRules,
               textAlign: TextAlign.center,
               style: onest(
-                fontSize: 16,
+                fontSize: 18,
                 weight: FontWeight.w700,
                 color: BrandColors.cream,
                 height: 1.3,
@@ -934,7 +934,7 @@ class _Pill extends StatelessWidget {
           child: Text(
             text,
             style: onest(
-              fontSize: 13,
+              fontSize: 15,
               weight: FontWeight.w700,
               color: BrandColors.cream,
               height: 1.2,
@@ -971,16 +971,16 @@ class _Example extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 6),
             child: Icon(
               Icons.arrow_forward,
-              size: 16,
+              size: 18,
               color: BrandColors.forest,
             ),
           ),
           _CodeChip(right),
           const SizedBox(width: 8),
-          Icon(ok ? Icons.check_circle : Icons.cancel, color: mark, size: 22),
+          Icon(ok ? Icons.check_circle : Icons.cancel, color: mark, size: 26),
           const SizedBox(width: 6),
           Expanded(
-            child: Text(caption, style: onest(fontSize: 13, height: 1.2)),
+            child: Text(caption, style: onest(fontSize: 15, height: 1.25)),
           ),
         ],
       ),
@@ -1004,7 +1004,7 @@ class _CodeChip extends StatelessWidget {
       ),
       child: Text(
         code,
-        style: onest(fontSize: 14, weight: FontWeight.w800, height: 1.2),
+        style: onest(fontSize: 16, weight: FontWeight.w800, height: 1.2),
       ),
     );
   }
