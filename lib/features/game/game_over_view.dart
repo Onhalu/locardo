@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/providers.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/result_share_service.dart';
 import '../../shared/widgets/locardo_button.dart';
 import 'email_subscribe_card.dart';
 import 'game_controller.dart';
@@ -92,7 +93,7 @@ class GameOverViewState extends ConsumerState<GameOverView> {
     final state = widget.state;
     final best = ref.watch(bestStreakProvider);
     final scoreLabel = l10n.gameOverScore(state.score);
-    final encodedUrl = Uri.encodeComponent('$gameUrl/');
+    final lang = ref.watch(localeProvider).languageCode;
     final showingEmail = _pendingLeave != null;
 
     return Column(
@@ -237,7 +238,12 @@ class GameOverViewState extends ConsumerState<GameOverView> {
                                             label: l10n.shareFacebook,
                                             lockAfterPress: false,
                                             onPressed: () => openShareUrl(
-                                              'https://www.facebook.com/sharer/sharer.php?u=$encodedUrl',
+                                              const ResultShareService()
+                                                  .facebookSharerUrl(
+                                                score: state.score,
+                                                best: best,
+                                                lang: lang,
+                                              ),
                                             ),
                                           ),
                                           LocardoButton(

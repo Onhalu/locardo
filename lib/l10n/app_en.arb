@@ -63,7 +63,7 @@
   "timeExpired": "Time's up",
   "roundTimerSemantics": "{seconds} seconds left",
   "livesSemantics": "{lives} of {maxLives} lives left",
-  "emailCaptureHeadline": "Discover the challenge places – your first hiking challenge free",
+  "emailCaptureHeadline": "Visit these places in person – accept the first hiking challenge!",
   "emailFieldLabel": "Enter e-mail",
   "emailInvalid": "Enter a valid e-mail address.",
   "emailConsentBeforeLink": "I agree to receive the free hiking challenge and marketing emails from Limitless Dreams s.r.o. (Company ID 22512195). Details are in the ",

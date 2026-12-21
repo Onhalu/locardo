@@ -43,7 +43,7 @@ void main() {
     expect(find.text('Kopírovat výsledek'), findsNothing);
     expect(find.text('X'), findsNothing);
     expect(
-      find.text('Poznej místa na výzvě – tvoje první turistická výzva zdarma'),
+      find.text('Navštiv tato místa osobně – přijmi první turistickou výzvu!'),
       findsNothing,
     );
     expect(find.byKey(const Key('email-subscribe-card')), findsNothing);
@@ -85,7 +85,7 @@ void main() {
 
     expect(find.text('Konec hry'), findsNothing);
     expect(
-      find.text('Poznej místa na výzvě – tvoje první turistická výzva zdarma'),
+      find.text('Navštiv tato místa osobně – přijmi první turistickou výzvu!'),
       findsOneWidget,
     );
     expect(find.text('Zadej e-mail'), findsOneWidget);

@@ -63,7 +63,7 @@
   "timeExpired": "Zeit abgelaufen",
   "roundTimerSemantics": "Noch {seconds} Sekunden",
   "livesSemantics": "Noch {lives} von {maxLives} Leben",
-  "emailCaptureHeadline": "Entdecke die Orte der Challenge – deine erste Wander-Challenge gratis",
+  "emailCaptureHeadline": "Besuche diese Orte persönlich – nimm die erste Wander-Challenge an!",
   "emailFieldLabel": "E-Mail eingeben",
   "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
   "emailConsentBeforeLink": "Ich stimme dem Erhalt der kostenlosen Wander-Challenge und von Marketing-E-Mails der Limitless Dreams s.r.o. (IČO 22512195) zu. Details stehen in den ",

@@ -165,6 +165,15 @@ jobs:
           fi
           test -f build/web/index.html || { echo "::error::build/web/index.html missing"; exit 1; }
           test -f build/web/.htaccess || { echo "::error::build/web/.htaccess missing"; exit 1; }
+          test -f build/web/share.php || { echo "::error::build/web/share.php missing"; exit 1; }
+          test -f build/web/og-image.php || { echo "::error::build/web/og-image.php missing"; exit 1; }
+          test -f build/web/og.php || { echo "::error::build/web/og.php missing"; exit 1; }
+          test -f build/web/og-default.png || { echo "::error::build/web/og-default.png missing"; exit 1; }
+          test -f build/web/og-logo.png || { echo "::error::build/web/og-logo.png missing"; exit 1; }
+          test -f build/web/og-logo-card.png || { echo "::error::build/web/og-logo-card.png missing"; exit 1; }
+          test -f build/web/fonts/Onest-Bold.ttf || { echo "::error::build/web/fonts/Onest-Bold.ttf missing"; exit 1; }
+          test -f build/web/fonts/Onest-Regular.ttf || { echo "::error::build/web/fonts/Onest-Regular.ttf missing"; exit 1; }
+          grep -q 'og:image" content="https://locardo.limitlessdreams.cz/og-default.png"' build/web/index.html || { echo "::error::index.html is missing the default og:image"; exit 1; }
           test -f build/web/assets/FontManifest.json || { echo "::error::FontManifest.json missing"; exit 1; }
           test -f build/web/assets/fonts/MaterialIcons-Regular.otf || { echo "::error::MaterialIcons-Regular.otf missing"; exit 1; }
           grep -q MaterialIcons build/web/assets/FontManifest.json || { echo "::error::FontManifest.json does not list MaterialIcons"; exit 1; }

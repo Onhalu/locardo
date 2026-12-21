@@ -105,7 +105,7 @@ void main() {
     await tester.tap(find.text('Hrát znovu'));
     await tester.pumpAndSettle();
     expect(
-      find.text('Poznej místa na výzvě – tvoje první turistická výzva zdarma'),
+      find.text('Navštiv tato místa osobně – přijmi první turistickou výzvu!'),
       findsOneWidget,
     );
     await tester.tap(find.text('Přeskočit a hrát znovu'));
