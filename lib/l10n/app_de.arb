@@ -68,7 +68,7 @@
   "emailConsentAfterLink": ".",
   "emailDoubleOptInNote": "An die angegebene Adresse kommt eine Bestätigungs-E-Mail (Double-Opt-in). Die Einwilligung kann jederzeit widerrufen werden.",
   "emailSubmit": "Absenden",
-  "emailSuccess": "Danke. Bitte prüfe dein Postfach und bestätige die E-Mail.",
+  "emailSuccess": "Fertig! Schau in dein Postfach und bestätige die Anmeldung.",
   "emailErrorGeneric": "Senden fehlgeschlagen. Bitte versuche es erneut.",
   "emailErrorNotConfigured": "Die Anmeldung ist noch nicht angebunden. Bitte versuche es später.",
   "leaderboardSoon": "Eine Rangliste mit Anmeldung ist in Vorbereitung.",

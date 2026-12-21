@@ -513,7 +513,7 @@ abstract class AppLocalizations {
   /// No description provided for @emailSuccess.
   ///
   /// In cs, this message translates to:
-  /// **'Děkujeme. Zkontroluj schránku a potvrď e-mail.'**
+  /// **'Hotovo! Mrkni do e-mailu a potvrď přihlášení.'**
   String get emailSuccess;
 
   /// No description provided for @emailErrorGeneric.

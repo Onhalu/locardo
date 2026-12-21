@@ -22,11 +22,22 @@ class _FakeTransport implements EmailSubscribeTransport {
 }
 
 void main() {
+  test('SmartEmailing v2 action URL and list metadata are configured', () {
+    expect(smartEmailingFormActionUrl, isNotEmpty);
+    expect(
+      smartEmailingFormActionUrl,
+      'https://app.smartemailing.cz/public/web-forms-v2/display-form/682007-9ofo5miror4oggm929exstvs721ek5g4d3fy9dqw1xrno16mtluwuw1jgfdc11xbgg81ctfojqs2heoisuoy0nqibmk4wjaz0aaq',
+    );
+    expect(smartEmailingContactListId, 101);
+    expect(smartEmailingContactListName, 'Locardo');
+    expect(smartEmailingEmailFieldName, 'fields[df_emailaddress]');
+    expect(smartEmailingDoFieldValue, 'webFormHtmlRenderer-webFormForm-submit');
+    expect(smartEmailingSubmitFieldValue, 'PŘIJMI VÝZVU');
+  });
+
   test('rejects invalid email and missing consent', () async {
     final service = EmailSubscribeService(
-      config: const EmailSubscribeConfig(
-        formActionUrl: 'https://app.smartemailing.cz/public/web-forms/form',
-      ),
+      config: const EmailSubscribeConfig(),
       transport: _FakeTransport(200),
     );
     expect(
@@ -54,29 +65,26 @@ void main() {
     expect(result.status, EmailSubscribeStatus.notConfigured);
   });
 
-  test('posts SmartEmailing webform fields including extras', () async {
+  test('posts the live SmartEmailing v2 webform fields', () async {
     final transport = _FakeTransport(0);
     final service = EmailSubscribeService(
-      config: const EmailSubscribeConfig(
-        formActionUrl:
-            'https://app.smartemailing.cz/public/web-forms/subscribe/locardo',
-        consentFieldName: 'fields[purpose_gdpr]',
-        extraFields: {'referrer': '', 'sessionid': 'abc'},
-      ),
+      config: const EmailSubscribeConfig(),
       transport: transport,
     );
     final result = await service.subscribe(
       const EmailSubscribeRequest(email: ' hrac@example.cz ', consent: true),
     );
     expect(result.isSuccess, isTrue);
-    expect(
-      transport.uri.toString(),
-      'https://app.smartemailing.cz/public/web-forms/subscribe/locardo',
-    );
+    expect(transport.uri.toString(), smartEmailingFormActionUrl);
     expect(transport.fields?[smartEmailingEmailFieldName], 'hrac@example.cz');
-    expect(transport.fields?['fields[purpose_gdpr]'], '1');
-    expect(transport.fields?['sessionid'], 'abc');
-    expect(smartEmailingContactListId, 101);
-    expect(smartEmailingContactListName, 'Locardo');
+    expect(transport.fields?[smartEmailingNameFieldName], '');
+    expect(transport.fields?[smartEmailingDoFieldName], smartEmailingDoFieldValue);
+    expect(
+      transport.fields?[smartEmailingSubmitFieldName],
+      smartEmailingSubmitFieldValue,
+    );
+    expect(transport.fields?['referrer'], smartEmailingReferrerFallback);
+    expect(transport.fields?['sessionid'], '');
+    expect(transport.fields?['sessionUid'], '');
   });
 }

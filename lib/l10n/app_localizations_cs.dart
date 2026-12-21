@@ -257,7 +257,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get emailSubmit => 'Odeslat';
 
   @override
-  String get emailSuccess => 'Děkujeme. Zkontroluj schránku a potvrď e-mail.';
+  String get emailSuccess => 'Hotovo! Mrkni do e-mailu a potvrď přihlášení.';
 
   @override
   String get emailErrorGeneric =>

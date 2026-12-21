@@ -68,7 +68,7 @@
   "emailConsentAfterLink": ".",
   "emailDoubleOptInNote": "A confirmation e-mail (double opt-in) will arrive at the address you entered. You can withdraw consent at any time.",
   "emailSubmit": "Submit",
-  "emailSuccess": "Thank you. Check your inbox and confirm the e-mail.",
+  "emailSuccess": "Done! Check your inbox and confirm the sign-up.",
   "emailErrorGeneric": "Sending failed. Please try again.",
   "emailErrorNotConfigured": "Sign-up is not connected yet. Please try again later.",
   "leaderboardSoon": "A leaderboard with sign-in is coming soon.",

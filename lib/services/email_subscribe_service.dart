@@ -1,5 +1,6 @@
 import 'email_subscribe_transport.dart';
 import 'smart_emailing_config.dart';
+import 'subscribe_referrer.dart';
 
 class EmailSubscribeRequest {
   const EmailSubscribeRequest({
@@ -41,10 +42,14 @@ class EmailSubscribeConfig {
 
   bool get isConfigured => formActionUrl.trim().isNotEmpty;
 
-  Map<String, String> fieldsFor(String email) {
+  Map<String, String> fieldsFor(String email, {String? referrer}) {
+    final resolvedReferrer = (referrer ?? currentSubscribeReferrer()).trim();
     final fields = <String, String>{
       ...extraFields,
       emailFieldName: email,
+      'referrer': resolvedReferrer.isEmpty
+          ? smartEmailingReferrerFallback
+          : resolvedReferrer,
     };
     if (consentFieldName.trim().isNotEmpty) {
       fields[consentFieldName] = consentFieldValue;

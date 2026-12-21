@@ -258,7 +258,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get emailSuccess =>
-      'Danke. Bitte prüfe dein Postfach und bestätige die E-Mail.';
+      'Fertig! Schau in dein Postfach und bestätige die Anmeldung.';
 
   @override
   String get emailErrorGeneric =>

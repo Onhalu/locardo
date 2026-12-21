@@ -39,6 +39,18 @@ void main() {
     expect(find.text('Kopírovat výsledek'), findsOneWidget);
     expect(find.text('Facebook'), findsOneWidget);
     expect(find.text('X'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Sdílet výsledek')).dy,
+      lessThan(
+        tester
+            .getTopLeft(
+              find.text(
+                'Poznej místa na výzvě – tvoje první turistická výzva zdarma',
+              ),
+            )
+            .dy,
+      ),
+    );
 
     final submit = tester.widget<LocardoButton>(
       find.byKey(const Key('email-subscribe-submit')),
@@ -87,7 +99,7 @@ void main() {
     );
   });
 
-  testWidgets('unconfigured subscribe endpoint shows a clear error', (
+  testWidgets('configured subscribe shows the Czech confirmation', (
     tester,
   ) async {
     await pumpLocardo(tester, openGame: true);
@@ -99,12 +111,18 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('email-gdpr-checkbox')));
     await tester.pump();
+    expect(
+      tester
+          .widget<LocardoButton>(find.byKey(const Key('email-subscribe-submit')))
+          .onPressed,
+      isNotNull,
+    );
     await tester.ensureVisible(find.byKey(const Key('email-subscribe-submit')));
     await tester.tap(find.byKey(const Key('email-subscribe-submit')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('email-subscribe-error')), findsOneWidget);
+    expect(find.byKey(const Key('email-subscribe-success')), findsOneWidget);
     expect(
-      find.text('Odběr zatím není napojený. Zkus to prosím později.'),
+      find.text('Hotovo! Mrkni do e-mailu a potvrď přihlášení.'),
       findsOneWidget,
     );
   });

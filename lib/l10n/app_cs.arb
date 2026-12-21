@@ -82,7 +82,7 @@
   "emailConsentAfterLink": ".",
   "emailDoubleOptInNote": "Na zadanou adresu přijde potvrzovací e-mail (double opt-in). Souhlas můžeš kdykoli odvolat.",
   "emailSubmit": "Odeslat",
-  "emailSuccess": "Děkujeme. Zkontroluj schránku a potvrď e-mail.",
+  "emailSuccess": "Hotovo! Mrkni do e-mailu a potvrď přihlášení.",
   "emailErrorGeneric": "Odeslání se nepovedlo. Zkus to prosím znovu.",
   "emailErrorNotConfigured": "Odběr zatím není napojený. Zkus to prosím později.",
   "leaderboardSoon": "Žebříček s přihlášením připravujeme.",

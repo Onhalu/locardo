@@ -257,8 +257,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailSubmit => 'Submit';
 
   @override
-  String get emailSuccess =>
-      'Thank you. Check your inbox and confirm the e-mail.';
+  String get emailSuccess => 'Done! Check your inbox and confirm the sign-up.';
 
   @override
   String get emailErrorGeneric => 'Sending failed. Please try again.';
