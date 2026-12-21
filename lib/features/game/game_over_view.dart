@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -15,18 +16,23 @@ import 'game_controller.dart';
 import 'result_share.dart';
 import 'result_share_card.dart';
 
+/// Compact width shared by the Game Over card and the email-capture step.
+const gameOverCardMaxWidth = 560.0;
+
 class GameOverView extends ConsumerStatefulWidget {
   const GameOverView({super.key, required this.state});
 
   final GameState state;
 
   @override
-  ConsumerState<GameOverView> createState() => _GameOverViewState();
+  ConsumerState<GameOverView> createState() => GameOverViewState();
 }
 
-class _GameOverViewState extends ConsumerState<GameOverView> {
+class GameOverViewState extends ConsumerState<GameOverView> {
   final GlobalKey _cardKey = GlobalKey();
   bool _busy = false;
+  bool _shareOpen = false;
+  EmailLeaveTarget? _pendingLeave;
 
   String _shareText(AppLocalizations l10n) {
     final state = widget.state;
@@ -42,35 +48,6 @@ class _GameOverViewState extends ConsumerState<GameOverView> {
     final image = await boundary.toImage(pixelRatio: 1);
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
     return data?.buffer.asUint8List();
-  }
-
-  Future<void> _share() async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    final l10n = AppLocalizations.of(context);
-    final text = _shareText(l10n);
-    try {
-      final png = await _pngBytes();
-      final outcome = await shareResult(
-        title: l10n.appTitle,
-        text: text,
-        url: '$gameUrl/',
-        pngBytes: png,
-      );
-      if (!mounted) return;
-      if (outcome.copied) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l10n.shareCopied)));
-      }
-    } on Object {
-      if (!mounted) return;
-      await copyResultText(text);
-      if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l10n.shareCopied)));
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
   }
 
   Future<void> _download() async {
@@ -91,6 +68,23 @@ class _GameOverViewState extends ConsumerState<GameOverView> {
         .showSnackBar(SnackBar(content: Text(l10n.shareCopied)));
   }
 
+  void requestPlayAgain() => _requestLeave(EmailLeaveTarget.playAgain);
+
+  void _requestLeave(EmailLeaveTarget target) {
+    if (_pendingLeave != null) return;
+    setState(() => _pendingLeave = target);
+  }
+
+  void _completeLeave() {
+    final target = _pendingLeave;
+    if (target == null) return;
+    if (target == EmailLeaveTarget.playAgain) {
+      ref.read(gameControllerProvider.notifier).newGame();
+    } else {
+      context.go('/');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -98,8 +92,8 @@ class _GameOverViewState extends ConsumerState<GameOverView> {
     final state = widget.state;
     final best = ref.watch(bestStreakProvider);
     final scoreLabel = l10n.gameOverScore(state.score);
-    final encodedText = Uri.encodeComponent(_shareText(l10n));
     final encodedUrl = Uri.encodeComponent('$gameUrl/');
+    final showingEmail = _pendingLeave != null;
 
     return Column(
       children: [
@@ -126,125 +120,176 @@ class _GameOverViewState extends ConsumerState<GameOverView> {
             ),
           ),
         ),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              children: [
-                Text(l10n.gameOverTitle, style: theme.textTheme.headlineMedium),
-                if (state.timedOut) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.timeExpired,
-                    key: const Key('time-expired'),
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: BrandColors.terracotta,
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 16),
-                Text(
-                  scoreLabel,
-                  style: theme.textTheme.displaySmall?.copyWith(
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final width = math.min(gameOverCardMaxWidth, constraints.maxWidth);
+            return SizedBox(
+              width: width,
+              child: Card(
+                key: const Key('game-over-card'),
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: showingEmail
+                      ? EmailSubscribeCard(
+                          leaveTarget: _pendingLeave!,
+                          onContinue: _completeLeave,
+                        )
+                      : Column(
+                          children: [
+                            Text(
+                              l10n.gameOverTitle,
+                              style: theme.textTheme.headlineMedium,
+                            ),
+                            if (state.timedOut) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                l10n.timeExpired,
+                                key: const Key('time-expired'),
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  color: BrandColors.terracotta,
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: 16),
+                            Text(
+                              scoreLabel,
+                              style: theme.textTheme.displaySmall?.copyWith(
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            if (state.newRecord)
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(
+                                    Icons.emoji_events,
+                                    color: BrandColors.forest,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    l10n.newRecord,
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                ],
+                              )
+                            else
+                              Text(
+                                l10n.bestScore(best),
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
+                              ),
+                            const SizedBox(height: 24),
+                            Wrap(
+                              spacing: 12,
+                              runSpacing: 12,
+                              alignment: WrapAlignment.center,
+                              children: [
+                                LocardoButton(
+                                  key: const Key('game-over-play-again'),
+                                  label: l10n.playAgain,
+                                  icon: Icons.replay,
+                                  lockAfterPress: false,
+                                  onPressed: requestPlayAgain,
+                                ),
+                                LocardoButton(
+                                  key: const Key('share-result'),
+                                  variant: LocardoButtonVariant.secondary,
+                                  label: l10n.share,
+                                  icon: Icons.share,
+                                  lockAfterPress: false,
+                                  onPressed: () =>
+                                      setState(() => _shareOpen = !_shareOpen),
+                                ),
+                                LocardoButton(
+                                  key: const Key('game-over-menu'),
+                                  variant: LocardoButtonVariant.tertiary,
+                                  label: l10n.backToMenu,
+                                  icon: Icons.home_outlined,
+                                  lockAfterPress: false,
+                                  onPressed: () =>
+                                      _requestLeave(EmailLeaveTarget.menu),
+                                ),
+                              ],
+                            ),
+                            AnimatedSize(
+                              duration: const Duration(milliseconds: 220),
+                              curve: Curves.easeOutCubic,
+                              alignment: Alignment.topCenter,
+                              child: _shareOpen
+                                  ? Padding(
+                                      key: const Key('share-options'),
+                                      padding: const EdgeInsets.only(top: 16),
+                                      child: Wrap(
+                                        spacing: 8,
+                                        runSpacing: 8,
+                                        alignment: WrapAlignment.center,
+                                        children: [
+                                          LocardoButton(
+                                            key: const Key('share-facebook'),
+                                            variant:
+                                                LocardoButtonVariant.secondary,
+                                            label: l10n.shareFacebook,
+                                            lockAfterPress: false,
+                                            onPressed: () => openShareUrl(
+                                              'https://www.facebook.com/sharer/sharer.php?u=$encodedUrl',
+                                            ),
+                                          ),
+                                          LocardoButton(
+                                            key: const Key('share-download'),
+                                            variant:
+                                                LocardoButtonVariant.secondary,
+                                            label: l10n.shareDownload,
+                                            icon: Icons.download,
+                                            lockAfterPress: false,
+                                            onPressed: _busy
+                                                ? null
+                                                : () async {
+                                                    setState(
+                                                      () => _busy = true,
+                                                    );
+                                                    try {
+                                                      await _download();
+                                                    } finally {
+                                                      if (mounted) {
+                                                        setState(
+                                                          () => _busy = false,
+                                                        );
+                                                      }
+                                                    }
+                                                  },
+                                          ),
+                                          LocardoButton(
+                                            key: const Key('share-copy'),
+                                            variant:
+                                                LocardoButtonVariant.secondary,
+                                            label: l10n.shareCopy,
+                                            icon: Icons.copy,
+                                            lockAfterPress: false,
+                                            onPressed: _copy,
+                                          ),
+                                        ],
+                                      ),
+                                    )
+                                  : const SizedBox.shrink(),
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              l10n.leaderboardSoon,
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
                 ),
-                const SizedBox(height: 8),
-                if (state.newRecord)
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.emoji_events, color: BrandColors.forest),
-                      const SizedBox(width: 6),
-                      Text(l10n.newRecord, style: theme.textTheme.titleMedium),
-                    ],
-                  )
-                else
-                  Text(
-                    l10n.bestScore(best),
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
-                  ),
-                const SizedBox(height: 24),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  alignment: WrapAlignment.center,
-                  children: [
-                    LocardoButton(
-                      label: l10n.playAgain,
-                      icon: Icons.replay,
-                      onPressed: ref
-                          .read(gameControllerProvider.notifier)
-                          .newGame,
-                    ),
-                    LocardoButton(
-                      key: const Key('share-result'),
-                      variant: LocardoButtonVariant.secondary,
-                      label: l10n.share,
-                      icon: Icons.share,
-                      lockAfterPress: false,
-                      onPressed: _share,
-                    ),
-                    LocardoButton(
-                      variant: LocardoButtonVariant.tertiary,
-                      label: l10n.backToMenu,
-                      icon: Icons.home_outlined,
-                      onPressed: () => context.go('/'),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  alignment: WrapAlignment.center,
-                  children: [
-                    LocardoButton(
-                      key: const Key('share-download'),
-                      variant: LocardoButtonVariant.secondary,
-                      label: l10n.shareDownload,
-                      icon: Icons.download,
-                      lockAfterPress: false,
-                      onPressed: _download,
-                    ),
-                    LocardoButton(
-                      key: const Key('share-copy'),
-                      variant: LocardoButtonVariant.secondary,
-                      label: l10n.shareCopy,
-                      icon: Icons.copy,
-                      lockAfterPress: false,
-                      onPressed: _copy,
-                    ),
-                    LocardoButton(
-                      key: const Key('share-facebook'),
-                      variant: LocardoButtonVariant.tertiary,
-                      label: l10n.shareFacebook,
-                      lockAfterPress: false,
-                      onPressed: () => openShareUrl(
-                        'https://www.facebook.com/sharer/sharer.php?u=$encodedUrl',
-                      ),
-                    ),
-                    LocardoButton(
-                      key: const Key('share-x'),
-                      variant: LocardoButtonVariant.tertiary,
-                      label: l10n.shareX,
-                      lockAfterPress: false,
-                      onPressed: () => openShareUrl(
-                        'https://twitter.com/intent/tweet?text=$encodedText',
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Text(l10n.leaderboardSoon, style: theme.textTheme.bodySmall),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         ),
-        const SizedBox(height: 16),
-        const EmailSubscribeCard(),
       ],
     );
   }

@@ -269,6 +269,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Anmeldung ist noch nicht angebunden. Bitte versuche es später.';
 
   @override
+  String get emailSkipPlayAgain => 'Überspringen und nochmal spielen';
+
+  @override
+  String get emailSkipMenu => 'Überspringen und zum Menü';
+
+  @override
+  String get emailContinueMenu => 'Zum Menü';
+
+  @override
   String get leaderboardSoon =>
       'Eine Rangliste mit Anmeldung ist in Vorbereitung.';
 

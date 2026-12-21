@@ -528,6 +528,24 @@ abstract class AppLocalizations {
   /// **'Odběr zatím není napojený. Zkus to prosím později.'**
   String get emailErrorNotConfigured;
 
+  /// No description provided for @emailSkipPlayAgain.
+  ///
+  /// In cs, this message translates to:
+  /// **'Přeskočit a hrát znovu'**
+  String get emailSkipPlayAgain;
+
+  /// No description provided for @emailSkipMenu.
+  ///
+  /// In cs, this message translates to:
+  /// **'Přeskočit a jít do menu'**
+  String get emailSkipMenu;
+
+  /// No description provided for @emailContinueMenu.
+  ///
+  /// In cs, this message translates to:
+  /// **'Do menu'**
+  String get emailContinueMenu;
+
   /// No description provided for @leaderboardSoon.
   ///
   /// In cs, this message translates to:

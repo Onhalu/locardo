@@ -268,6 +268,15 @@ class AppLocalizationsCs extends AppLocalizations {
       'Odběr zatím není napojený. Zkus to prosím později.';
 
   @override
+  String get emailSkipPlayAgain => 'Přeskočit a hrát znovu';
+
+  @override
+  String get emailSkipMenu => 'Přeskočit a jít do menu';
+
+  @override
+  String get emailContinueMenu => 'Do menu';
+
+  @override
   String get leaderboardSoon => 'Žebříček s přihlášením připravujeme.';
 
   @override

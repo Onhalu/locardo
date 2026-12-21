@@ -31,6 +31,8 @@ class GameScreen extends ConsumerStatefulWidget {
 
 class _GameScreenState extends ConsumerState<GameScreen> {
   late final RoundTimerController _timer;
+  final GlobalKey<GameOverViewState> _gameOverKey =
+      GlobalKey<GameOverViewState>();
   int _confettiBurst = 0;
   int _seenScore = 0;
   GamePhase? _seenPhase;
@@ -102,7 +104,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       onYes: () => controller.answer(true),
       onNo: () => controller.answer(false),
       onAdvance: controller.next,
-      onReplay: controller.newGame,
+      onReplay: () {
+        final gameOver = _gameOverKey.currentState;
+        if (gameOver != null) {
+          gameOver.requestPlayAgain();
+        } else {
+          controller.newGame();
+        }
+      },
       child: Stack(
         children: [
           Scaffold(
@@ -154,7 +163,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                       child: Center(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 1120),
-                          child: GameOverView(state: state),
+                          child: GameOverView(key: _gameOverKey, state: state),
                         ),
                       ),
                     )

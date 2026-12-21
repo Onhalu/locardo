@@ -267,6 +267,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sign-up is not connected yet. Please try again later.';
 
   @override
+  String get emailSkipPlayAgain => 'Skip and play again';
+
+  @override
+  String get emailSkipMenu => 'Skip and go to menu';
+
+  @override
+  String get emailContinueMenu => 'Go to menu';
+
+  @override
   String get leaderboardSoon => 'A leaderboard with sign-in is coming soon.';
 
   @override
