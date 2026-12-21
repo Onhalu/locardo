@@ -8,6 +8,8 @@ class GameConfig {
     this.recentCardWindow = 12,
     this.maxSameAnswerRun = 4,
     this.flipDuration = const Duration(milliseconds: 420),
+    this.timerFromStreak = 5,
+    this.roundTimeLimit = const Duration(seconds: 60),
   });
 
   /// Below this score every challenge has two cards.
@@ -30,4 +32,10 @@ class GameConfig {
   final int maxSameAnswerRun;
 
   final Duration flipDuration;
+
+  /// Countdown starts on deciding rounds once the streak reaches this value.
+  final int timerFromStreak;
+
+  /// Time allowed for each timed round.
+  final Duration roundTimeLimit;
 }

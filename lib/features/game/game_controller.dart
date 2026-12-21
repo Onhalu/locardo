@@ -21,6 +21,7 @@ class GameState {
     required this.phase,
     this.answer,
     this.newRecord = false,
+    this.timedOut = false,
   });
 
   final Challenge challenge;
@@ -31,6 +32,9 @@ class GameState {
   final bool? answer;
   final bool newRecord;
 
+  /// True when the round ended because the 60-second timer reached zero.
+  final bool timedOut;
+
   bool get answeredCorrectly => answer == challenge.isValid;
 
   GameState copyWith({
@@ -39,12 +43,14 @@ class GameState {
     GamePhase? phase,
     bool? answer,
     bool? newRecord,
+    bool? timedOut,
   }) => GameState(
     challenge: challenge ?? this.challenge,
     score: score ?? this.score,
     phase: phase ?? this.phase,
     answer: answer ?? this.answer,
     newRecord: newRecord ?? this.newRecord,
+    timedOut: timedOut ?? this.timedOut,
   );
 }
 
@@ -98,6 +104,24 @@ class GameController extends Notifier<GameState> {
       );
     } else {
       state = state.copyWith(phase: GamePhase.over);
+    }
+  }
+
+  /// Ends the run when the per-round countdown hits zero. Score stays put,
+  /// matching a wrong answer, and the summary screen is shown immediately.
+  Future<void> timeout() async {
+    if (state.phase != GamePhase.deciding) return;
+    state = GameState(
+      challenge: state.challenge,
+      score: state.score,
+      phase: GamePhase.over,
+      timedOut: true,
+    );
+    final record = await ref
+        .read(bestStreakProvider.notifier)
+        .submit(state.score);
+    if (state.phase == GamePhase.over && state.timedOut) {
+      state = state.copyWith(newRecord: record);
     }
   }
 }

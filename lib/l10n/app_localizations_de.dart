@@ -204,6 +204,71 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shareCopied => 'Ergebnis in die Zwischenablage kopiert.';
 
   @override
+  String get shareDownload => 'Bild herunterladen';
+
+  @override
+  String get shareCopy => 'Ergebnis kopieren';
+
+  @override
+  String get shareFacebook => 'Facebook';
+
+  @override
+  String get shareX => 'X';
+
+  @override
+  String get shareDownloaded => 'Ergebnisbild wurde heruntergeladen.';
+
+  @override
+  String get shareCardHeadline => 'Meine Serie in Locardo';
+
+  @override
+  String get timeExpired => 'Zeit abgelaufen';
+
+  @override
+  String roundTimerSemantics(int seconds) {
+    return 'Noch $seconds Sekunden';
+  }
+
+  @override
+  String get emailCaptureHeadline =>
+      'Entdecke die Orte der Challenge – deine erste Wander-Challenge gratis';
+
+  @override
+  String get emailFieldLabel => 'E-Mail eingeben';
+
+  @override
+  String get emailInvalid => 'Bitte gib eine gültige E-Mail-Adresse ein.';
+
+  @override
+  String get emailConsentBeforeLink =>
+      'Ich stimme dem Erhalt der kostenlosen Wander-Challenge und von Marketing-E-Mails der Limitless Dreams s.r.o. (IČO 22512195) zu. Details stehen in den ';
+
+  @override
+  String get emailPrivacyLinkLabel => 'Datenschutzhinweisen';
+
+  @override
+  String get emailConsentAfterLink => '.';
+
+  @override
+  String get emailDoubleOptInNote =>
+      'An die angegebene Adresse kommt eine Bestätigungs-E-Mail (Double-Opt-in). Die Einwilligung kann jederzeit widerrufen werden.';
+
+  @override
+  String get emailSubmit => 'Absenden';
+
+  @override
+  String get emailSuccess =>
+      'Danke. Bitte prüfe dein Postfach und bestätige die E-Mail.';
+
+  @override
+  String get emailErrorGeneric =>
+      'Senden fehlgeschlagen. Bitte versuche es erneut.';
+
+  @override
+  String get emailErrorNotConfigured =>
+      'Die Anmeldung ist noch nicht angebunden. Bitte versuche es später.';
+
+  @override
   String get leaderboardSoon =>
       'Eine Rangliste mit Anmeldung ist in Vorbereitung.';
 
