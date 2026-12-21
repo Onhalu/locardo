@@ -56,6 +56,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultWrong => 'Wrong – the streak ends';
 
   @override
+  String resultWrongLifeLeft(int lives) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lives,
+      locale: localeName,
+      other: '$lives lives left',
+      one: '1 life left',
+    );
+    return 'Wrong – $_temp0';
+  }
+
+  @override
+  String get resultTimeoutLifeLeft => 'Time\'s up – one life left';
+
+  @override
   String get rowWasValid => 'The row was in a correct order.';
 
   @override
@@ -230,6 +244,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String livesSemantics(int lives, int maxLives) {
+    return '$lives of $maxLives lives left';
+  }
+
+  @override
   String get emailCaptureHeadline =>
       'Discover the challenge places – your first hiking challenge free';
 
@@ -304,7 +323,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howToScoring =>
-      'Each correct decision earns a point. The first mistake ends the streak. From 10 points on, three-card rows appear as well.';
+      'Each correct decision earns a point. You start with 2 lives. A wrong answer or a 15-second timeout costs 1 life. Losing the second life ends the streak. From a streak of 5, each round lasts 15 seconds. From 10 points on, three-card rows appear as well.';
 
   @override
   String get howToMapTitle => 'Map';

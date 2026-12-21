@@ -56,6 +56,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get resultWrong => 'Fehler – die Serie endet';
 
   @override
+  String resultWrongLifeLeft(int lives) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lives,
+      locale: localeName,
+      other: '$lives Leben',
+      one: '1 Leben',
+    );
+    return 'Fehler – noch $_temp0';
+  }
+
+  @override
+  String get resultTimeoutLifeLeft => 'Zeit abgelaufen – noch ein Leben';
+
+  @override
   String get rowWasValid => 'Die Reihe war richtig angeordnet.';
 
   @override
@@ -230,6 +244,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String livesSemantics(int lives, int maxLives) {
+    return 'Noch $lives von $maxLives Leben';
+  }
+
+  @override
   String get emailCaptureHeadline =>
       'Entdecke die Orte der Challenge – deine erste Wander-Challenge gratis';
 
@@ -307,7 +326,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get howToScoring =>
-      'Für jede richtige Entscheidung gibt es einen Punkt. Der erste Fehler beendet die Serie. Ab 10 Punkten erscheinen auch Reihen mit drei Karten.';
+      'Für jede richtige Entscheidung gibt es einen Punkt. Du startest mit 2 Leben. Ein Fehler oder das Ablaufen der 15 Sekunden kostet 1 Leben. Der zweite Lebensverlust beendet die Serie. Ab Serie 5 dauert jede Runde 15 Sekunden. Ab 10 Punkten erscheinen auch Reihen mit drei Karten.';
 
   @override
   String get howToMapTitle => 'Karte';

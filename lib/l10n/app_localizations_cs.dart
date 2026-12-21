@@ -56,6 +56,21 @@ class AppLocalizationsCs extends AppLocalizations {
   String get resultWrong => 'Chyba – série končí';
 
   @override
+  String resultWrongLifeLeft(int lives) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lives,
+      locale: localeName,
+      other: '$lives životů',
+      few: '$lives životy',
+      one: '1 život',
+    );
+    return 'Chyba – zbývá $_temp0';
+  }
+
+  @override
+  String get resultTimeoutLifeLeft => 'Vypršel čas – zbývá ještě život';
+
+  @override
   String get rowWasValid => 'Řada byla seřazená správně.';
 
   @override
@@ -230,6 +245,11 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String livesSemantics(int lives, int maxLives) {
+    return 'Zbývá $lives z $maxLives životů';
+  }
+
+  @override
   String get emailCaptureHeadline =>
       'Poznej místa na výzvě – tvoje první turistická výzva zdarma';
 
@@ -305,7 +325,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get howToScoring =>
-      'Za každé správné rozhodnutí získáš bod. První chyba sérii ukončí. Od 10 bodů se začnou objevovat i trojice karet.';
+      'Za každé správné rozhodnutí získáš bod. Máš 2 životy. Chyba nebo vypršení 15 sekund stojí 1 život. Druhá ztráta života sérii ukončí. Od série 5 běží na každé kolo 15 sekund. Od 10 bodů se začnou objevovat i trojice karet.';
 
   @override
   String get howToMapTitle => 'Mapa';

@@ -20,6 +20,7 @@ import 'confetti_overlay.dart';
 import 'game_controller.dart';
 import 'game_over_view.dart';
 import 'game_shortcuts.dart';
+import 'lives_hearts.dart';
 import 'round_timer.dart';
 
 class GameScreen extends ConsumerStatefulWidget {
@@ -93,11 +94,14 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(gameControllerProvider);
     final controller = ref.read(gameControllerProvider.notifier);
+    final config = ref.watch(gameConfigProvider);
     _syncConfetti(state);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _syncTimer(ref.read(gameControllerProvider));
     });
+
+    final footerReserve = 44.0 + MediaQuery.paddingOf(context).bottom;
 
     return GameShortcuts(
       phase: state.phase,
@@ -138,6 +142,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         child: RoundTimerChip(
                           remainingSeconds: _timer.remainingSeconds,
                           paused: _timer.isPaused,
+                          warningSeconds: config.timerWarningSeconds,
                         ),
                       ),
                     );
@@ -171,6 +176,12 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             ),
             bottomNavigationBar: const SiteFooter(),
           ),
+          if (state.phase != GamePhase.over)
+            Positioned(
+              right: 12,
+              bottom: footerReserve,
+              child: LivesHearts(lives: state.lives, maxLives: config.maxLives),
+            ),
           Positioned.fill(child: ConfettiOverlay(burstId: _confettiBurst)),
         ],
       ),
@@ -205,6 +216,7 @@ class _RoundViewState extends ConsumerState<_RoundView> {
         : l10n.questionPromptTwo;
     final viewport = MediaQuery.sizeOf(context);
     final textScaler = MediaQuery.textScalerOf(context);
+    final wideReveal = viewport.width >= 1100;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -222,28 +234,25 @@ class _RoundViewState extends ConsumerState<_RoundView> {
           maxWidth: innerWidth,
           textScaler: textScaler,
         );
-        final metrics = CardMetrics.forBody(
+        final decidingMetrics = CardMetrics.forBody(
           viewportWidth: viewport.width,
           bodyWidth: constraints.maxWidth,
           bodyHeight: constraints.maxHeight,
           questionHeight: questionHeight,
           cardCount: challenge.cards.length,
         );
-        final cards = CardRow(
+        CardRow cardsFor(CardMetrics metrics) => CardRow(
           key: _cardsKey,
           challenge: challenge,
           revealed: revealed,
           duration: duration,
           metrics: metrics,
         );
+        final continueRun = state.canContinue;
         final answers = revealed
             ? LocardoButton(
-                label: state.answeredCorrectly
-                    ? l10n.nextChallenge
-                    : l10n.showGameOver,
-                icon: state.answeredCorrectly
-                    ? Icons.arrow_forward
-                    : Icons.flag_outlined,
+                label: continueRun ? l10n.nextChallenge : l10n.showGameOver,
+                icon: continueRun ? Icons.arrow_forward : Icons.flag_outlined,
                 onPressed: controller.next,
               )
             : Row(
@@ -265,7 +274,7 @@ class _RoundViewState extends ConsumerState<_RoundView> {
                 ],
               );
         final header = revealed
-            ? _ResultBanner(correct: state.answeredCorrectly)
+            ? _ResultBanner(state: state)
             : Text(
                 prompt,
                 textAlign: TextAlign.center,
@@ -274,10 +283,45 @@ class _RoundViewState extends ConsumerState<_RoundView> {
                 style: questionTextStyle,
               );
 
+        if (revealed && wideReveal) {
+          return Padding(
+            padding: EdgeInsets.fromLTRB(pad, topPad, pad, bottomPad + 36),
+            child: Column(
+              children: [
+                Align(alignment: Alignment.center, child: header),
+                SizedBox(height: questionGap),
+                Expanded(
+                  flex: 4,
+                  child: LayoutBuilder(
+                    builder: (context, slot) {
+                      final revealMetrics = CardMetrics.forReveal(
+                        viewportWidth: viewport.width,
+                        bodyWidth: constraints.maxWidth,
+                        areaHeight: slot.maxHeight,
+                        cardCount: challenge.cards.length,
+                      );
+                      return Center(child: cardsFor(revealMetrics));
+                    },
+                  ),
+                ),
+                SizedBox(height: answerGap),
+                Center(child: answers),
+                const SizedBox(height: 10),
+                Expanded(
+                  flex: 6,
+                  child: _RevealDetails(challenge: challenge, fillHeight: true),
+                ),
+              ],
+            ),
+          );
+        }
+
+        final cards = cardsFor(decidingMetrics);
+
         if (revealed) {
           return SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsets.fromLTRB(pad, topPad, pad, bottomPad),
+              padding: EdgeInsets.fromLTRB(pad, topPad, pad, bottomPad + 44),
               child: Column(
                 children: [
                   Align(alignment: Alignment.center, child: header),
@@ -312,15 +356,17 @@ class _RoundViewState extends ConsumerState<_RoundView> {
 }
 
 class _ResultBanner extends StatelessWidget {
-  const _ResultBanner({required this.correct});
+  const _ResultBanner({required this.state});
 
-  final bool correct;
+  final GameState state;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = context.colors;
+    final correct = state.answeredCorrectly;
     final color = correct ? BrandColors.forest : BrandColors.error;
+    final label = _label(l10n);
     return Semantics(
       liveRegion: true,
       child: DecoratedBox(
@@ -343,7 +389,7 @@ class _ResultBanner extends StatelessWidget {
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
-                  correct ? l10n.resultRight : l10n.resultWrong,
+                  label,
                   style: Theme.of(context).textTheme.titleLarge
                       ?.copyWith(color: color, fontWeight: FontWeight.w700),
                 ),
@@ -354,12 +400,22 @@ class _ResultBanner extends StatelessWidget {
       ),
     );
   }
+
+  String _label(AppLocalizations l10n) {
+    if (state.answeredCorrectly) return l10n.resultRight;
+    if (state.timedOut) {
+      return state.lives > 0 ? l10n.resultTimeoutLifeLeft : l10n.timeExpired;
+    }
+    if (state.lives > 0) return l10n.resultWrongLifeLeft(state.lives);
+    return l10n.resultWrong;
+  }
 }
 
 class _RevealDetails extends ConsumerStatefulWidget {
-  const _RevealDetails({required this.challenge});
+  const _RevealDetails({required this.challenge, this.fillHeight = false});
 
   final Challenge challenge;
+  final bool fillHeight;
 
   @override
   ConsumerState<_RevealDetails> createState() => _RevealDetailsState();
@@ -396,59 +452,103 @@ class _RevealDetailsState extends ConsumerState<_RevealDetails> {
     final data = ref.watch(gameDataProvider);
     final challenge = widget.challenge;
     final transitions = challenge.transitions;
+    final fillHeight = widget.fillHeight;
+
+    final explanationBody = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          challenge.isValid ? l10n.rowWasValid : l10n.rowWasInvalid,
+          style: theme.textTheme.titleMedium,
+        ),
+        const SizedBox(height: 12),
+        for (var i = 0; i < transitions.length; i++)
+          _TransitionExplanation(
+            key: _keys[i],
+            index: i,
+            transition: transitions[i],
+          ),
+      ],
+    );
 
     final explanation = Card(
+      key: const Key('reveal-summary'),
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              challenge.isValid ? l10n.rowWasValid : l10n.rowWasInvalid,
-              style: theme.textTheme.titleMedium,
-            ),
-            const SizedBox(height: 12),
-            for (var i = 0; i < transitions.length; i++)
-              _TransitionExplanation(
-                key: _keys[i],
-                index: i,
-                transition: transitions[i],
-              ),
-          ],
-        ),
+        child: fillHeight
+            ? SingleChildScrollView(child: explanationBody)
+            : explanationBody,
       ),
+    );
+
+    final mapPlaces = [
+      for (var i = 0; i < challenge.cards.length; i++)
+        MapPlace(
+          number: i + 1,
+          location: data.coordinates[challenge.cards[i].id]!,
+          region: challenge.cards[i].region,
+        ),
+    ];
+    final placeLines = [
+      for (var i = 0; i < challenge.cards.length; i++)
+        Text(
+          '${i + 1}. ${challenge.cards[i].name} – ${l10n.cardRegion(challenge.cards[i].region)}',
+          style: theme.textTheme.bodySmall,
+        ),
+    ];
+
+    final mapContent = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.mapTitle, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 4),
+        if (fillHeight)
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return FittedBox(
+                  fit: BoxFit.contain,
+                  alignment: Alignment.topCenter,
+                  child: SizedBox(
+                    width: constraints.maxWidth,
+                    child: CzMap(
+                      regions: data.regions,
+                      places: mapPlaces,
+                      transitionsValid: [
+                        for (final t in transitions) t.isValid,
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          )
+        else
+          CzMap(
+            regions: data.regions,
+            places: mapPlaces,
+            transitionsValid: [for (final t in transitions) t.isValid],
+          ),
+        const SizedBox(height: 8),
+        ...placeLines,
+      ],
     );
 
     final map = Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(l10n.mapTitle, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 4),
-            CzMap(
-              regions: data.regions,
-              places: [
-                for (var i = 0; i < challenge.cards.length; i++)
-                  MapPlace(
-                    number: i + 1,
-                    location: data.coordinates[challenge.cards[i].id]!,
-                    region: challenge.cards[i].region,
-                  ),
-              ],
-              transitionsValid: [for (final t in transitions) t.isValid],
-            ),
-            const SizedBox(height: 8),
-            for (var i = 0; i < challenge.cards.length; i++)
-              Text(
-                '${i + 1}. ${challenge.cards[i].name} – ${l10n.cardRegion(challenge.cards[i].region)}',
-                style: theme.textTheme.bodySmall,
-              ),
-          ],
-        ),
-      ),
+      key: const Key('reveal-map'),
+      child: Padding(padding: const EdgeInsets.all(16), child: mapContent),
     );
+
+    if (fillHeight) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(flex: 2, child: SizedBox.expand(child: explanation)),
+          const SizedBox(width: 12),
+          Expanded(flex: 3, child: SizedBox.expand(child: map)),
+        ],
+      );
+    }
 
     return LayoutBuilder(
       builder: (context, constraints) {

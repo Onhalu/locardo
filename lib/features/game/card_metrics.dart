@@ -94,12 +94,33 @@ class CardMetrics {
     );
   }
 
+  /// Smaller cards for the desktop reveal so the summary and map stay on
+  /// screen under the flipped row.
+  static CardMetrics forReveal({
+    required double viewportWidth,
+    required double bodyWidth,
+    required double areaHeight,
+    required int cardCount,
+  }) {
+    final horizontalPadding = paddingFor(viewportWidth);
+    final innerWidth = math.max(80.0, bodyWidth - horizontalPadding * 2);
+    return _fit(
+      viewportWidth: viewportWidth,
+      areaWidth: innerWidth,
+      areaHeight: math.max(72.0, areaHeight),
+      horizontalPadding: horizontalPadding,
+      cardCount: cardCount,
+      reveal: true,
+    );
+  }
+
   static CardMetrics _fit({
     required double viewportWidth,
     required double areaWidth,
     required double areaHeight,
     required double horizontalPadding,
     required int cardCount,
+    bool reveal = false,
   }) {
     final pyramid = cardCount >= 3;
     final desktop = isDesktop(viewportWidth);
@@ -121,7 +142,9 @@ class CardMetrics {
     // from filling the whole deciding area. Phones stay width-limited.
     // 1280×800 leaves just under 520 px of card area after chrome, so the
     // short-window cap must not fire on a full desktop monitor.
-    final cap = pyramid
+    final cap = reveal
+        ? (pyramid ? (desktop ? 108.0 : 88.0) : (desktop ? 148.0 : 120.0))
+        : pyramid
         ? (desktop ? 340.0 : 260.0)
         : viewportWidth >= 600 && viewportWidth < 1100 && areaHeight < 520
         ? 112.0

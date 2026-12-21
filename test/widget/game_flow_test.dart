@@ -66,6 +66,7 @@ void main() {
     await tester.pumpAndSettle();
 
     var rounds = 0;
+    var score = 0;
     while (true) {
       rounds++;
       expect(rounds, lessThan(60), reason: 'game never ended');
@@ -82,18 +83,20 @@ void main() {
       expect(find.byType(CzMap), findsOneWidget);
       expect(find.text('Mapa posuzovaných míst'), findsOneWidget);
 
-      if (find.text('Další').evaluate().isNotEmpty) {
-        expect(find.text('Trefa! +1 bod'), findsOneWidget);
-        expect(find.text('Série: $rounds'), findsOneWidget);
-        await tester.tap(find.text('Další'));
+      if (find.text('Zobrazit výsledek').evaluate().isNotEmpty) {
+        expect(find.text('Chyba – série končí'), findsOneWidget);
+        await tester.tap(find.text('Zobrazit výsledek'));
         await tester.pumpAndSettle();
-        continue;
+        break;
       }
 
-      expect(find.text('Chyba – série končí'), findsOneWidget);
-      await tester.tap(find.text('Zobrazit výsledek'));
+      expect(find.text('Další'), findsOneWidget);
+      if (find.text('Trefa! +1 bod').evaluate().isNotEmpty) {
+        score++;
+        expect(find.text('Série: $score'), findsOneWidget);
+      }
+      await tester.tap(find.text('Další'));
       await tester.pumpAndSettle();
-      break;
     }
 
     expect(find.text('Konec hry'), findsOneWidget);

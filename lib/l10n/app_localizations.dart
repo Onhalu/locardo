@@ -181,6 +181,18 @@ abstract class AppLocalizations {
   /// **'Chyba – série končí'**
   String get resultWrong;
 
+  /// No description provided for @resultWrongLifeLeft.
+  ///
+  /// In cs, this message translates to:
+  /// **'Chyba – zbývá {lives, plural, =1{1 život} few{{lives} životy} other{{lives} životů}}'**
+  String resultWrongLifeLeft(int lives);
+
+  /// No description provided for @resultTimeoutLifeLeft.
+  ///
+  /// In cs, this message translates to:
+  /// **'Vypršel čas – zbývá ještě život'**
+  String get resultTimeoutLifeLeft;
+
   /// No description provided for @rowWasValid.
   ///
   /// In cs, this message translates to:
@@ -462,6 +474,12 @@ abstract class AppLocalizations {
   /// **'Zbývá {seconds} sekund'**
   String roundTimerSemantics(int seconds);
 
+  /// No description provided for @livesSemantics.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zbývá {lives} z {maxLives} životů'**
+  String livesSemantics(int lives, int maxLives);
+
   /// No description provided for @emailCaptureHeadline.
   ///
   /// In cs, this message translates to:
@@ -597,7 +615,7 @@ abstract class AppLocalizations {
   /// No description provided for @howToScoring.
   ///
   /// In cs, this message translates to:
-  /// **'Za každé správné rozhodnutí získáš bod. První chyba sérii ukončí. Od 10 bodů se začnou objevovat i trojice karet.'**
+  /// **'Za každé správné rozhodnutí získáš bod. Máš 2 životy. Chyba nebo vypršení 15 sekund stojí 1 život. Druhá ztráta života sérii ukončí. Od série 5 běží na každé kolo 15 sekund. Od 10 bodů se začnou objevovat i trojice karet.'**
   String get howToScoring;
 
   /// No description provided for @howToMapTitle.

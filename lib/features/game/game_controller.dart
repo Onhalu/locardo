@@ -19,6 +19,7 @@ class GameState {
     required this.challenge,
     required this.score,
     required this.phase,
+    required this.lives,
     this.answer,
     this.newRecord = false,
     this.timedOut = false,
@@ -28,19 +29,27 @@ class GameState {
   final int score;
   final GamePhase phase;
 
-  /// What the player answered: true = "correct order".
+  /// Remaining lives in this run. Starts at [GameConfig.maxLives].
+  final int lives;
+
+  /// What the player answered: true = "correct order". Null after a timeout.
   final bool? answer;
   final bool newRecord;
 
-  /// True when the round ended because the 60-second timer reached zero.
+  /// True when the round ended because the 15-second timer reached zero.
   final bool timedOut;
 
   bool get answeredCorrectly => answer == challenge.isValid;
+
+  /// After a reveal the player may continue while a life remains, even if
+  /// the last answer was wrong or the round timed out.
+  bool get canContinue => answeredCorrectly || lives > 0;
 
   GameState copyWith({
     Challenge? challenge,
     int? score,
     GamePhase? phase,
+    int? lives,
     bool? answer,
     bool? newRecord,
     bool? timedOut,
@@ -48,6 +57,7 @@ class GameState {
     challenge: challenge ?? this.challenge,
     score: score ?? this.score,
     phase: phase ?? this.phase,
+    lives: lives ?? this.lives,
     answer: answer ?? this.answer,
     newRecord: newRecord ?? this.newRecord,
     timedOut: timedOut ?? this.timedOut,
@@ -69,6 +79,7 @@ class GameController extends Notifier<GameState> {
   GameState _fresh() => GameState(
     challenge: _generator.next(0),
     score: 0,
+    lives: ref.read(gameConfigProvider).maxLives,
     phase: GamePhase.deciding,
   );
 
@@ -80,26 +91,26 @@ class GameController extends Notifier<GameState> {
   Future<void> answer(bool saysValid) async {
     if (state.phase != GamePhase.deciding) return;
     final correct = saysValid == state.challenge.isValid;
+    final lives = correct ? state.lives : state.lives - 1;
     state = GameState(
       challenge: state.challenge,
       score: correct ? state.score + 1 : state.score,
+      lives: lives,
       phase: GamePhase.revealed,
       answer: saysValid,
     );
-    if (!correct) {
-      final record = await ref
-          .read(bestStreakProvider.notifier)
-          .submit(state.score);
-      state = state.copyWith(newRecord: record);
+    if (!correct && lives <= 0) {
+      await _submitRecordIfRunEnded();
     }
   }
 
   void next() {
     if (state.phase != GamePhase.revealed) return;
-    if (state.answeredCorrectly) {
+    if (state.canContinue) {
       state = GameState(
         challenge: _generator.next(state.score),
         score: state.score,
+        lives: state.lives,
         phase: GamePhase.deciding,
       );
     } else {
@@ -107,20 +118,37 @@ class GameController extends Notifier<GameState> {
     }
   }
 
-  /// Ends the run when the per-round countdown hits zero. Score stays put,
-  /// matching a wrong answer, and the summary screen is shown immediately.
+  /// Costs one life when the per-round countdown hits zero. Score stays put.
+  /// With a life remaining the cards, explanation and map are revealed so the
+  /// player can continue; the last life ends the run on Game Over.
   Future<void> timeout() async {
     if (state.phase != GamePhase.deciding) return;
+    final lives = state.lives - 1;
+    if (lives > 0) {
+      state = GameState(
+        challenge: state.challenge,
+        score: state.score,
+        lives: lives,
+        phase: GamePhase.revealed,
+        timedOut: true,
+      );
+      return;
+    }
     state = GameState(
       challenge: state.challenge,
       score: state.score,
+      lives: 0,
       phase: GamePhase.over,
       timedOut: true,
     );
+    await _submitRecordIfRunEnded();
+  }
+
+  Future<void> _submitRecordIfRunEnded() async {
     final record = await ref
         .read(bestStreakProvider.notifier)
         .submit(state.score);
-    if (state.phase == GamePhase.over && state.timedOut) {
+    if (state.lives <= 0) {
       state = state.copyWith(newRecord: record);
     }
   }

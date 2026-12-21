@@ -17,7 +17,7 @@ The relevant geographic and elevation codes remain hidden until the player submi
 
 After submitting an answer, the cards are animated and reveal their hidden attributes (the back side of each card). The game then explains why the sequence is correct or incorrect and shows a map of the Czech Republic with all evaluated places of the round.
 
-Players earn one point for each correct answer. The first incorrect answer ends the current game session.
+Players earn one point for each correct answer. Each run starts with 2 lives. A wrong answer or a 15-second timeout (once the streak reaches 5) costs one life. The second lost life ends the current game session.
 
 ## 1.2 Project objectives
 
@@ -862,7 +862,7 @@ The game must remain playable without horizontal scrolling.
 7. The application evaluates the answer.
 8. The player sees visual feedback, an explanation and a map with all evaluated places of the round (section 15.2).
 9. Correct answer: add one point and continue with the "Next" button.
-10. Incorrect answer: end the streak. The reveal, explanation and map stay visible until the player opens Game Over.
+10. Incorrect answer or timeout: lose one life. If a life remains, the reveal, explanation and map stay visible and the player continues with "Next". If no lives remain, the streak ends and the player opens Game Over.
 
 ## 14.2 Hidden information
 
