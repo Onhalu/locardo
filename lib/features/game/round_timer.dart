@@ -6,7 +6,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../l10n/app_localizations.dart';
 
-/// Formats remaining seconds as `0:60` … `0:00` with a two-digit seconds field.
+/// Formats remaining seconds as `0:15` … `0:00` with a two-digit seconds field.
 String formatRoundTimer(int remainingSeconds) {
   final clamped = remainingSeconds.clamp(0, 99);
   return '0:${clamped.toString().padLeft(2, '0')}';
@@ -18,15 +18,17 @@ class RoundTimerChip extends StatelessWidget {
     super.key,
     required this.remainingSeconds,
     required this.paused,
+    this.warningSeconds = 5,
   });
 
   final int remainingSeconds;
   final bool paused;
+  final int warningSeconds;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final warning = remainingSeconds <= 10;
+    final warning = remainingSeconds <= warningSeconds;
     final color = warning ? BrandColors.gold : BrandColors.cream;
     final label = formatRoundTimer(remainingSeconds);
     return Semantics(
@@ -45,10 +47,7 @@ class RoundTimerChip extends StatelessWidget {
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            child: Text(
-              label,
-              style: onestFigures(fontSize: 18, color: color),
-            ),
+            child: Text(label, style: onestFigures(fontSize: 18, color: color)),
           ),
         ),
       ),
@@ -56,13 +55,10 @@ class RoundTimerChip extends StatelessWidget {
   }
 }
 
-/// Owns the 60-second per-round countdown. Pause, reset and dispose are
+/// Owns the 15-second per-round countdown. Pause, reset and dispose are
 /// driven by the game screen from [GamePhase] and the current streak.
 class RoundTimerController extends ChangeNotifier {
-  RoundTimerController({
-    required this.limit,
-    required this.onTimeout,
-  });
+  RoundTimerController({required this.limit, required this.onTimeout});
 
   final Duration limit;
   final VoidCallback onTimeout;

@@ -9,7 +9,9 @@ class GameConfig {
     this.maxSameAnswerRun = 4,
     this.flipDuration = const Duration(milliseconds: 420),
     this.timerFromStreak = 5,
-    this.roundTimeLimit = const Duration(seconds: 60),
+    this.roundTimeLimit = const Duration(seconds: 15),
+    this.timerWarningSeconds = 5,
+    this.maxLives = 2,
   });
 
   /// Below this score every challenge has two cards.
@@ -38,4 +40,11 @@ class GameConfig {
 
   /// Time allowed for each timed round.
   final Duration roundTimeLimit;
+
+  /// Remaining seconds at which the countdown turns to the warning color.
+  final int timerWarningSeconds;
+
+  /// Lives granted at the start of each run. A wrong answer or a timeout
+  /// costs one life; the run ends when the last life is lost.
+  final int maxLives;
 }

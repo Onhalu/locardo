@@ -35,7 +35,7 @@ void main() {
     expect(find.byKey(const Key('round-timer')), findsNothing);
   });
 
-  testWidgets('streak of 5 starts a 60-second timer that pauses on answer', (
+  testWidgets('streak of 5 starts a 15-second timer that pauses on answer', (
     tester,
   ) async {
     await pumpLocardo(tester, openGame: true);
@@ -43,30 +43,60 @@ void main() {
 
     expect(find.text('Série: 5'), findsOneWidget);
     expect(find.byKey(const Key('round-timer')), findsOneWidget);
-    expect(find.text('0:60'), findsOneWidget);
+    expect(find.text('0:15'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 3));
-    expect(find.text('0:57'), findsOneWidget);
+    expect(find.text('0:12'), findsOneWidget);
 
     await _answerCorrectly(tester);
-    expect(find.text('0:57'), findsOneWidget);
+    expect(find.text('0:12'), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
-    expect(find.text('0:57'), findsOneWidget);
+    expect(find.text('0:12'), findsOneWidget);
 
     await tester.tap(find.text('Další'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('round-timer')), findsOneWidget);
-    expect(find.text('0:60'), findsOneWidget);
+    expect(find.text('0:15'), findsOneWidget);
   });
 
-  testWidgets('timeout ends the run with a localized time-up message', (
+  testWidgets('first timeout costs one life and keeps the run going', (
     tester,
   ) async {
     await pumpLocardo(tester, openGame: true);
     await _reachStreak(tester, 5);
     expect(find.byKey(const Key('round-timer')), findsOneWidget);
+    expect(find.byKey(const Key('life-heart-filled-0')), findsOneWidget);
+    expect(find.byKey(const Key('life-heart-filled-1')), findsOneWidget);
 
-    await tester.pump(const Duration(seconds: 60));
+    await tester.pump(const Duration(seconds: 15));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Konec hry'), findsNothing);
+    expect(find.text('Vypršel čas – zbývá ještě život'), findsOneWidget);
+    expect(find.text('Další'), findsOneWidget);
+    expect(find.byKey(const Key('life-heart-filled-0')), findsOneWidget);
+    expect(find.byKey(const Key('life-heart-empty-1')), findsOneWidget);
+    expect(find.text('Mapa posuzovaných míst'), findsOneWidget);
+
+    await tester.tap(find.text('Další'));
+    await tester.pumpAndSettle();
+    expect(find.text('Série: 5'), findsOneWidget);
+    expect(find.byKey(const Key('round-timer')), findsOneWidget);
+    expect(find.text('0:15'), findsOneWidget);
+  });
+
+  testWidgets('second timeout ends the run with a localized time-up message', (
+    tester,
+  ) async {
+    await pumpLocardo(tester, openGame: true);
+    await _reachStreak(tester, 5);
+
+    await tester.pump(const Duration(seconds: 15));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Další'));
+    await tester.pumpAndSettle();
+
+    await tester.pump(const Duration(seconds: 15));
     await tester.pumpAndSettle();
 
     expect(find.text('Konec hry'), findsOneWidget);
@@ -83,7 +113,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Hrát'), findsOneWidget);
 
-    await tester.pump(const Duration(seconds: 60));
+    await tester.pump(const Duration(seconds: 15));
     await tester.pumpAndSettle();
     expect(find.text('Hrát'), findsOneWidget);
     expect(find.text('Konec hry'), findsNothing);

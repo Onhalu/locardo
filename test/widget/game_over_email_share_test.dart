@@ -8,7 +8,7 @@ import 'package:locardo/shared/widgets/locardo_button.dart';
 
 import '../support/pump_app.dart';
 
-Future<void> _loseFirstRound(WidgetTester tester) async {
+Future<void> _loseRound(WidgetTester tester) async {
   final container = ProviderScope.containerOf(
     tester.element(find.byType(GameScreen)),
   );
@@ -16,6 +16,13 @@ Future<void> _loseFirstRound(WidgetTester tester) async {
   final wrong = state.challenge.isValid ? 'answer-no' : 'answer-yes';
   await tester.tap(find.byKey(Key(wrong)));
   await tester.pumpAndSettle();
+}
+
+Future<void> _loseFirstRound(WidgetTester tester) async {
+  await _loseRound(tester);
+  await tester.tap(find.text('Další'));
+  await tester.pumpAndSettle();
+  await _loseRound(tester);
   await tester.tap(find.text('Zobrazit výsledek'));
   await tester.pumpAndSettle();
 }
@@ -102,7 +109,9 @@ void main() {
     await tester.pump();
     expect(
       tester
-          .widget<LocardoButton>(find.byKey(const Key('email-subscribe-submit')))
+          .widget<LocardoButton>(
+            find.byKey(const Key('email-subscribe-submit')),
+          )
           .onPressed,
       isNull,
     );
@@ -111,7 +120,9 @@ void main() {
     await tester.pump();
     expect(
       tester
-          .widget<LocardoButton>(find.byKey(const Key('email-subscribe-submit')))
+          .widget<LocardoButton>(
+            find.byKey(const Key('email-subscribe-submit')),
+          )
           .onPressed,
       isNotNull,
     );
@@ -161,7 +172,9 @@ void main() {
     await tester.pump();
     expect(
       tester
-          .widget<LocardoButton>(find.byKey(const Key('email-subscribe-submit')))
+          .widget<LocardoButton>(
+            find.byKey(const Key('email-subscribe-submit')),
+          )
           .onPressed,
       isNull,
     );
