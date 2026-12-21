@@ -101,6 +101,12 @@ void main() {
 
     await tester.tap(find.text('Hrát znovu'));
     await tester.pumpAndSettle();
+    expect(
+      find.text('Poznej místa na výzvě – tvoje první turistická výzva zdarma'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Přeskočit a hrát znovu'));
+    await tester.pumpAndSettle();
     expect(find.text('Série: 0'), findsOneWidget);
     expect(find.textContaining(_hiddenCode), findsNothing);
   });

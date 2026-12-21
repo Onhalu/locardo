@@ -11,6 +11,9 @@ abstract final class BrandColors {
   static const shellFill = Color(0xFF7D8B6A);
   static const error = Color(0xFFBA1A1A);
   static const answerYes = Color(0xFF2E6B46);
+  static const gold = Color(0xFFD9A441);
+  static const terracotta = Color(0xFFC85A3A);
+  static const timerWarning = Color(0xFFC85A3A);
 
   static const mapZ1 = Color(0xFFE3E6D2);
   static const mapZ2 = Color(0xFFC3CDAA);

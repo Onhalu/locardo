@@ -16,6 +16,7 @@ class LocardoButton extends StatefulWidget {
     this.icon,
     this.loading = false,
     this.autofocus = false,
+    this.lockAfterPress = true,
   });
 
   final String label;
@@ -24,6 +25,10 @@ class LocardoButton extends StatefulWidget {
   final IconData? icon;
   final bool loading;
   final bool autofocus;
+
+  /// When true (the default), a successful tap disables further taps so a
+  /// round cannot be answered twice. Share and form actions set this false.
+  final bool lockAfterPress;
 
   @override
   State<LocardoButton> createState() => _LocardoButtonState();
@@ -39,7 +44,7 @@ class _LocardoButtonState extends State<LocardoButton> {
 
   void _activate() {
     if (!_enabled) return;
-    _locked = true;
+    if (widget.lockAfterPress) _locked = true;
     widget.onPressed!();
     if (mounted) setState(() {});
   }

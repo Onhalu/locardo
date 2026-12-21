@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,64 +16,163 @@ import '../../shared/widgets/streak_chip.dart';
 import '../map/cz_map.dart';
 import 'card_metrics.dart';
 import 'card_row.dart';
+import 'confetti_overlay.dart';
 import 'game_controller.dart';
+import 'game_over_view.dart';
 import 'game_shortcuts.dart';
+import 'round_timer.dart';
 
-class GameScreen extends ConsumerWidget {
+class GameScreen extends ConsumerStatefulWidget {
   const GameScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<GameScreen> createState() => _GameScreenState();
+}
+
+class _GameScreenState extends ConsumerState<GameScreen> {
+  late final RoundTimerController _timer;
+  final GlobalKey<GameOverViewState> _gameOverKey =
+      GlobalKey<GameOverViewState>();
+  int _confettiBurst = 0;
+  int _seenScore = 0;
+  GamePhase? _seenPhase;
+  String? _seenRoundKey;
+
+  @override
+  void initState() {
+    super.initState();
+    final config = ref.read(gameConfigProvider);
+    _timer = RoundTimerController(
+      limit: config.roundTimeLimit,
+      onTimeout: () {
+        ref.read(gameControllerProvider.notifier).timeout();
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _timer.dispose();
+    super.dispose();
+  }
+
+  void _syncTimer(GameState state) {
+    final config = ref.read(gameConfigProvider);
+    final timed = state.score >= config.timerFromStreak;
+    final roundKey = state.challenge.key;
+    final phaseChanged = _seenPhase != state.phase;
+    final roundChanged = _seenRoundKey != roundKey;
+    _seenPhase = state.phase;
+    _seenRoundKey = roundKey;
+
+    if (state.phase == GamePhase.deciding && timed) {
+      if (!_timer.isActive || roundChanged || phaseChanged) {
+        _timer.start();
+      }
+    } else if (state.phase == GamePhase.revealed && _timer.isRunning) {
+      _timer.pause();
+    } else if (state.phase != GamePhase.deciding &&
+        state.phase != GamePhase.revealed) {
+      _timer.stop();
+    } else if (!timed && _timer.isActive) {
+      _timer.stop();
+    }
+  }
+
+  void _syncConfetti(GameState state) {
+    if (state.score > _seenScore &&
+        state.phase == GamePhase.revealed &&
+        state.answeredCorrectly) {
+      _confettiBurst += 1;
+    }
+    _seenScore = state.score;
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(gameControllerProvider);
     final controller = ref.read(gameControllerProvider.notifier);
+    _syncConfetti(state);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _syncTimer(ref.read(gameControllerProvider));
+    });
+
     return GameShortcuts(
       phase: state.phase,
       onYes: () => controller.answer(true),
       onNo: () => controller.answer(false),
       onAdvance: controller.next,
-      onReplay: controller.newGame,
-      child: Scaffold(
-        appBar: AppBar(
-          automaticallyImplyLeading: false,
-          leading: IconButton(
-            key: const Key('game-home'),
-            tooltip: l10n.homeTooltip,
-            onPressed: () => context.go('/'),
-            icon: const Icon(Icons.home_outlined),
-            iconSize: 26,
-            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-          ),
-          titleSpacing: 0,
-          title: Text(l10n.appTitle),
-          actions: [
-            Padding(
-              padding: const EdgeInsets.only(right: 16),
-              child: Center(
-                child: StreakChip(
-                  score: state.score,
-                  label: l10n.streakLabel(state.score),
-                ),
+      onReplay: () {
+        final gameOver = _gameOverKey.currentState;
+        if (gameOver != null) {
+          gameOver.requestPlayAgain();
+        } else {
+          controller.newGame();
+        }
+      },
+      child: Stack(
+        children: [
+          Scaffold(
+            appBar: AppBar(
+              automaticallyImplyLeading: false,
+              leading: IconButton(
+                key: const Key('game-home'),
+                tooltip: l10n.homeTooltip,
+                onPressed: () => context.go('/'),
+                icon: const Icon(Icons.home_outlined),
+                iconSize: 26,
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
               ),
-            ),
-          ],
-        ),
-        body: SafeArea(
-          top: false,
-          bottom: false,
-          child: state.phase == GamePhase.over
-              ? SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+              titleSpacing: 0,
+              title: Text(l10n.appTitle),
+              actions: [
+                ListenableBuilder(
+                  listenable: _timer,
+                  builder: (context, _) {
+                    if (!_timer.isActive) return const SizedBox.shrink();
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: Center(
+                        child: RoundTimerChip(
+                          remainingSeconds: _timer.remainingSeconds,
+                          paused: _timer.isPaused,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 16),
                   child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 1120),
-                      child: _GameOverView(state: state),
+                    child: StreakChip(
+                      score: state.score,
+                      label: l10n.streakLabel(state.score),
                     ),
                   ),
-                )
-              : _RoundView(state: state),
-        ),
-        bottomNavigationBar: const SiteFooter(),
+                ),
+              ],
+            ),
+            body: SafeArea(
+              top: false,
+              bottom: false,
+              child: state.phase == GamePhase.over
+                  ? SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 1120),
+                          child: GameOverView(key: _gameOverKey, state: state),
+                        ),
+                      ),
+                    )
+                  : _RoundView(state: state),
+            ),
+            bottomNavigationBar: const SiteFooter(),
+          ),
+          Positioned.fill(child: ConfettiOverlay(burstId: _confettiBurst)),
+        ],
       ),
     );
   }
@@ -111,6 +209,10 @@ class _RoundViewState extends ConsumerState<_RoundView> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final pad = CardMetrics.paddingFor(viewport.width);
+        final topPad = CardMetrics.topPaddingFor(viewport.width);
+        final bottomPad = CardMetrics.bottomPaddingFor(viewport.width);
+        final questionGap = CardMetrics.questionGapFor(viewport.width);
+        final answerGap = CardMetrics.answerGapFor(viewport.width);
         final innerWidth = (constraints.maxWidth - pad * 2).clamp(
           80.0,
           double.infinity,
@@ -175,18 +277,13 @@ class _RoundViewState extends ConsumerState<_RoundView> {
         if (revealed) {
           return SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsets.fromLTRB(
-                pad,
-                CardMetrics.topPadding,
-                pad,
-                CardMetrics.bottomPadding,
-              ),
+              padding: EdgeInsets.fromLTRB(pad, topPad, pad, bottomPad),
               child: Column(
                 children: [
                   Align(alignment: Alignment.center, child: header),
-                  const SizedBox(height: CardMetrics.questionGap),
+                  SizedBox(height: questionGap),
                   cards,
-                  const SizedBox(height: CardMetrics.answerGap),
+                  SizedBox(height: answerGap),
                   Center(child: answers),
                   const SizedBox(height: 24),
                   _RevealDetails(challenge: challenge),
@@ -197,19 +294,14 @@ class _RoundViewState extends ConsumerState<_RoundView> {
         }
 
         return Padding(
-          padding: EdgeInsets.fromLTRB(
-            pad,
-            CardMetrics.topPadding,
-            pad,
-            CardMetrics.bottomPadding,
-          ),
+          padding: EdgeInsets.fromLTRB(pad, topPad, pad, bottomPad),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Align(alignment: Alignment.topCenter, child: header),
-              const SizedBox(height: CardMetrics.questionGap),
+              SizedBox(height: questionGap),
               Expanded(child: Center(child: cards)),
-              const SizedBox(height: CardMetrics.answerGap),
+              SizedBox(height: answerGap),
               Center(child: answers),
             ],
           ),
@@ -448,113 +540,6 @@ class _TransitionExplanation extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _GameOverView extends ConsumerWidget {
-  const _GameOverView({required this.state});
-
-  final GameState state;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final best = ref.watch(bestStreakProvider);
-
-    Future<void> share() async {
-      final text = state.newRecord
-          ? l10n.shareRecordText(state.score, gameUrl)
-          : l10n.shareText(state.score, gameUrl);
-      try {
-        await Clipboard.setData(ClipboardData(text: text));
-      } on Object {
-        if (context.mounted) {
-          await showDialog<void>(
-            context: context,
-            builder: (context) => AlertDialog(
-              title: Text(l10n.share),
-              content: SelectableText(text),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(
-                    MaterialLocalizations.of(context).closeButtonLabel,
-                  ),
-                ),
-              ],
-            ),
-          );
-        }
-        return;
-      }
-      if (context.mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l10n.shareCopied)));
-      }
-    }
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            Text(l10n.gameOverTitle, style: theme.textTheme.headlineMedium),
-            const SizedBox(height: 16),
-            Text(
-              l10n.gameOverScore(state.score),
-              style: theme.textTheme.displaySmall?.copyWith(
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
-            ),
-            const SizedBox(height: 8),
-            if (state.newRecord)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.emoji_events, color: BrandColors.forest),
-                  const SizedBox(width: 6),
-                  Text(l10n.newRecord, style: theme.textTheme.titleMedium),
-                ],
-              )
-            else
-              Text(
-                l10n.bestScore(best),
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
-              ),
-            const SizedBox(height: 24),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              alignment: WrapAlignment.center,
-              children: [
-                LocardoButton(
-                  label: l10n.playAgain,
-                  icon: Icons.replay,
-                  onPressed: ref.read(gameControllerProvider.notifier).newGame,
-                ),
-                LocardoButton(
-                  variant: LocardoButtonVariant.secondary,
-                  label: l10n.share,
-                  icon: Icons.share,
-                  onPressed: share,
-                ),
-                LocardoButton(
-                  variant: LocardoButtonVariant.tertiary,
-                  label: l10n.backToMenu,
-                  icon: Icons.home_outlined,
-                  onPressed: () => context.go('/'),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Text(l10n.leaderboardSoon, style: theme.textTheme.bodySmall),
-          ],
         ),
       ),
     );

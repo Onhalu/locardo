@@ -204,6 +204,79 @@ class AppLocalizationsCs extends AppLocalizations {
   String get shareCopied => 'Výsledek je zkopírovaný ve schránce.';
 
   @override
+  String get shareDownload => 'Stáhnout obrázek';
+
+  @override
+  String get shareCopy => 'Kopírovat výsledek';
+
+  @override
+  String get shareFacebook => 'Facebook';
+
+  @override
+  String get shareX => 'X';
+
+  @override
+  String get shareDownloaded => 'Obrázek výsledku je stažený.';
+
+  @override
+  String get shareCardHeadline => 'Moje série v Locardu';
+
+  @override
+  String get timeExpired => 'Vypršel čas';
+
+  @override
+  String roundTimerSemantics(int seconds) {
+    return 'Zbývá $seconds sekund';
+  }
+
+  @override
+  String get emailCaptureHeadline =>
+      'Poznej místa na výzvě – tvoje první turistická výzva zdarma';
+
+  @override
+  String get emailFieldLabel => 'Zadej e-mail';
+
+  @override
+  String get emailInvalid => 'Zadej platnou e-mailovou adresu.';
+
+  @override
+  String get emailConsentBeforeLink =>
+      'Souhlasím se zasláním turistické výzvy zdarma a marketingových e-mailů od Limitless Dreams s.r.o. (IČO 22512195). Podrobnosti najdeš v dokumentu ';
+
+  @override
+  String get emailPrivacyLinkLabel => 'Zásady ochrany osobních údajů';
+
+  @override
+  String get emailConsentAfterLink => '.';
+
+  @override
+  String get emailDoubleOptInNote =>
+      'Na zadanou adresu přijde potvrzovací e-mail (double opt-in). Souhlas můžeš kdykoli odvolat.';
+
+  @override
+  String get emailSubmit => 'Odeslat';
+
+  @override
+  String get emailSuccess => 'Hotovo! Mrkni do e-mailu a potvrď přihlášení.';
+
+  @override
+  String get emailErrorGeneric =>
+      'Odeslání se nepovedlo. Zkus to prosím znovu.';
+
+  @override
+  String get emailErrorNotConfigured =>
+      'Odběr zatím není napojený. Zkus to prosím později.';
+
+  @override
+  String get emailSkipPlayAgain => 'Přeskočit a hrát znovu';
+
+  @override
+  String get emailSkipMenu => 'Přeskočit a jít do menu';
+
+  @override
+  String get emailContinueMenu => 'Do menu';
+
+  @override
   String get leaderboardSoon => 'Žebříček s přihlášením připravujeme.';
 
   @override

@@ -57,7 +57,7 @@ class CardIllustration extends StatelessWidget {
       fit: BoxFit.contain,
       color: BrandColors.forest,
       colorBlendMode: BlendMode.srcIn,
-      filterQuality: FilterQuality.medium,
+      filterQuality: FilterQuality.high,
       errorBuilder: (context, error, stackTrace) => Semantics(
         label: l10n.imageMissing,
         child: Center(child: CardTypeIcon(type: card.type, size: 48)),
@@ -95,11 +95,14 @@ class CardFrontFace extends StatelessWidget {
           final width = constraints.maxWidth;
           final showCaption =
               forceCaption == true && (card.caption?.isNotEmpty ?? false);
+          final large = width >= 220;
           final nameSize = detail
               ? 16.0
-              : (width * 0.072).clamp(12.0, 15.0);
-          final idSize = (width * 0.068).clamp(12.0, 14.0);
-          final iconSize = detail ? 30.0 : (width * 0.14).clamp(20.0, 24.0);
+              : (width * 0.072).clamp(12.0, large ? 22.0 : 15.0);
+          final idSize = (width * 0.068).clamp(12.0, large ? 18.0 : 14.0);
+          final iconSize = detail
+              ? 30.0
+              : (width * 0.14).clamp(20.0, large ? 36.0 : 24.0);
           final artInset = math.max(2.0, width * 0.012);
 
           return Column(

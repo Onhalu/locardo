@@ -414,6 +414,138 @@ abstract class AppLocalizations {
   /// **'Výsledek je zkopírovaný ve schránce.'**
   String get shareCopied;
 
+  /// No description provided for @shareDownload.
+  ///
+  /// In cs, this message translates to:
+  /// **'Stáhnout obrázek'**
+  String get shareDownload;
+
+  /// No description provided for @shareCopy.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kopírovat výsledek'**
+  String get shareCopy;
+
+  /// No description provided for @shareFacebook.
+  ///
+  /// In cs, this message translates to:
+  /// **'Facebook'**
+  String get shareFacebook;
+
+  /// No description provided for @shareX.
+  ///
+  /// In cs, this message translates to:
+  /// **'X'**
+  String get shareX;
+
+  /// No description provided for @shareDownloaded.
+  ///
+  /// In cs, this message translates to:
+  /// **'Obrázek výsledku je stažený.'**
+  String get shareDownloaded;
+
+  /// No description provided for @shareCardHeadline.
+  ///
+  /// In cs, this message translates to:
+  /// **'Moje série v Locardu'**
+  String get shareCardHeadline;
+
+  /// No description provided for @timeExpired.
+  ///
+  /// In cs, this message translates to:
+  /// **'Vypršel čas'**
+  String get timeExpired;
+
+  /// No description provided for @roundTimerSemantics.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zbývá {seconds} sekund'**
+  String roundTimerSemantics(int seconds);
+
+  /// No description provided for @emailCaptureHeadline.
+  ///
+  /// In cs, this message translates to:
+  /// **'Poznej místa na výzvě – tvoje první turistická výzva zdarma'**
+  String get emailCaptureHeadline;
+
+  /// No description provided for @emailFieldLabel.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zadej e-mail'**
+  String get emailFieldLabel;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zadej platnou e-mailovou adresu.'**
+  String get emailInvalid;
+
+  /// No description provided for @emailConsentBeforeLink.
+  ///
+  /// In cs, this message translates to:
+  /// **'Souhlasím se zasláním turistické výzvy zdarma a marketingových e-mailů od Limitless Dreams s.r.o. (IČO 22512195). Podrobnosti najdeš v dokumentu '**
+  String get emailConsentBeforeLink;
+
+  /// No description provided for @emailPrivacyLinkLabel.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zásady ochrany osobních údajů'**
+  String get emailPrivacyLinkLabel;
+
+  /// No description provided for @emailConsentAfterLink.
+  ///
+  /// In cs, this message translates to:
+  /// **'.'**
+  String get emailConsentAfterLink;
+
+  /// No description provided for @emailDoubleOptInNote.
+  ///
+  /// In cs, this message translates to:
+  /// **'Na zadanou adresu přijde potvrzovací e-mail (double opt-in). Souhlas můžeš kdykoli odvolat.'**
+  String get emailDoubleOptInNote;
+
+  /// No description provided for @emailSubmit.
+  ///
+  /// In cs, this message translates to:
+  /// **'Odeslat'**
+  String get emailSubmit;
+
+  /// No description provided for @emailSuccess.
+  ///
+  /// In cs, this message translates to:
+  /// **'Hotovo! Mrkni do e-mailu a potvrď přihlášení.'**
+  String get emailSuccess;
+
+  /// No description provided for @emailErrorGeneric.
+  ///
+  /// In cs, this message translates to:
+  /// **'Odeslání se nepovedlo. Zkus to prosím znovu.'**
+  String get emailErrorGeneric;
+
+  /// No description provided for @emailErrorNotConfigured.
+  ///
+  /// In cs, this message translates to:
+  /// **'Odběr zatím není napojený. Zkus to prosím později.'**
+  String get emailErrorNotConfigured;
+
+  /// No description provided for @emailSkipPlayAgain.
+  ///
+  /// In cs, this message translates to:
+  /// **'Přeskočit a hrát znovu'**
+  String get emailSkipPlayAgain;
+
+  /// No description provided for @emailSkipMenu.
+  ///
+  /// In cs, this message translates to:
+  /// **'Přeskočit a jít do menu'**
+  String get emailSkipMenu;
+
+  /// No description provided for @emailContinueMenu.
+  ///
+  /// In cs, this message translates to:
+  /// **'Do menu'**
+  String get emailContinueMenu;
+
   /// No description provided for @leaderboardSoon.
   ///
   /// In cs, this message translates to:

@@ -43,8 +43,22 @@ class CardMetrics {
   /// Padding under the answer buttons, above the footer.
   static const bottomPadding = 12.0;
 
+  static bool isDesktop(double viewportWidth) => viewportWidth >= 800;
+
   static double paddingFor(double viewportWidth) =>
-      viewportWidth < 600 ? 8.0 : 16.0;
+      viewportWidth < 600 ? 8.0 : (isDesktop(viewportWidth) ? 12.0 : 16.0);
+
+  static double topPaddingFor(double viewportWidth) =>
+      isDesktop(viewportWidth) ? 8.0 : topPadding;
+
+  static double bottomPaddingFor(double viewportWidth) =>
+      isDesktop(viewportWidth) ? 8.0 : bottomPadding;
+
+  static double questionGapFor(double viewportWidth) =>
+      isDesktop(viewportWidth) ? 8.0 : questionGap;
+
+  static double answerGapFor(double viewportWidth) =>
+      isDesktop(viewportWidth) ? 10.0 : answerGap;
 
   /// [questionHeight] is the laid-out question.
   /// [bodyHeight] is the scaffold body, already below the app bar and above
@@ -60,8 +74,13 @@ class CardMetrics {
     final innerWidth = math.max(80.0, bodyWidth - horizontalPadding * 2);
     // Question + the padding and gaps around the centered cards and the
     // 64 px answers, plus 4 px so a one-pixel measurement miss cannot overflow.
-    const verticalChrome =
-        topPadding + questionGap + answerGap + answerSize + bottomPadding + 4;
+    final verticalChrome =
+        topPaddingFor(viewportWidth) +
+        questionGapFor(viewportWidth) +
+        answerGapFor(viewportWidth) +
+        answerSize +
+        bottomPaddingFor(viewportWidth) +
+        4;
     final areaHeight = math.max(
       72.0,
       bodyHeight - questionHeight - verticalChrome,
@@ -83,7 +102,10 @@ class CardMetrics {
     required int cardCount,
   }) {
     final pyramid = cardCount >= 3;
-    final pairGap = pyramid ? 10.0 : (viewportWidth < 600 ? 28.0 : 56.0);
+    final desktop = isDesktop(viewportWidth);
+    final pairGap = pyramid
+        ? (desktop ? 16.0 : 10.0)
+        : (viewportWidth < 600 ? 28.0 : (desktop ? 48.0 : 56.0));
     final byWidth = (areaWidth - pairGap) / 2;
     final double byHeight;
     if (pyramid) {
@@ -94,15 +116,16 @@ class CardMetrics {
     }
     var cardWidth = math.min(byWidth, byHeight);
     if (!cardWidth.isFinite || cardWidth <= 0) cardWidth = 64;
-    // Tall windows stop growing once the cards are already generous.
-    // A short desktop (the 800×700 reveal) must still leave the map's
-    // center on screen, so a pair cannot fill the whole deciding area.
-    // Phones stay width-limited and ignore that cap.
+    // Desktop monitors get a higher ceiling so line-art stays large and
+    // readable. A short window (the 800×700 reveal) still keeps a pair
+    // from filling the whole deciding area. Phones stay width-limited.
+    // 1280×800 leaves just under 520 px of card area after chrome, so the
+    // short-window cap must not fire on a full desktop monitor.
     final cap = pyramid
-        ? 260.0
-        : viewportWidth >= 600 && areaHeight < 520
+        ? (desktop ? 340.0 : 260.0)
+        : viewportWidth >= 600 && viewportWidth < 1100 && areaHeight < 520
         ? 112.0
-        : 360.0;
+        : (desktop ? 520.0 : 360.0);
     cardWidth = math.min(cardWidth, cap);
     return CardMetrics(
       cardWidth: cardWidth,

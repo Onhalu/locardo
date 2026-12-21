@@ -204,6 +204,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareCopied => 'Result copied to the clipboard.';
 
   @override
+  String get shareDownload => 'Download image';
+
+  @override
+  String get shareCopy => 'Copy result';
+
+  @override
+  String get shareFacebook => 'Facebook';
+
+  @override
+  String get shareX => 'X';
+
+  @override
+  String get shareDownloaded => 'Result image downloaded.';
+
+  @override
+  String get shareCardHeadline => 'My Locardo streak';
+
+  @override
+  String get timeExpired => 'Time\'s up';
+
+  @override
+  String roundTimerSemantics(int seconds) {
+    return '$seconds seconds left';
+  }
+
+  @override
+  String get emailCaptureHeadline =>
+      'Discover the challenge places – your first hiking challenge free';
+
+  @override
+  String get emailFieldLabel => 'Enter e-mail';
+
+  @override
+  String get emailInvalid => 'Enter a valid e-mail address.';
+
+  @override
+  String get emailConsentBeforeLink =>
+      'I agree to receive the free hiking challenge and marketing emails from Limitless Dreams s.r.o. (Company ID 22512195). Details are in the ';
+
+  @override
+  String get emailPrivacyLinkLabel => 'Privacy Policy';
+
+  @override
+  String get emailConsentAfterLink => '.';
+
+  @override
+  String get emailDoubleOptInNote =>
+      'A confirmation e-mail (double opt-in) will arrive at the address you entered. You can withdraw consent at any time.';
+
+  @override
+  String get emailSubmit => 'Submit';
+
+  @override
+  String get emailSuccess => 'Done! Check your inbox and confirm the sign-up.';
+
+  @override
+  String get emailErrorGeneric => 'Sending failed. Please try again.';
+
+  @override
+  String get emailErrorNotConfigured =>
+      'Sign-up is not connected yet. Please try again later.';
+
+  @override
+  String get emailSkipPlayAgain => 'Skip and play again';
+
+  @override
+  String get emailSkipMenu => 'Skip and go to menu';
+
+  @override
+  String get emailContinueMenu => 'Go to menu';
+
+  @override
   String get leaderboardSoon => 'A leaderboard with sign-in is coming soon.';
 
   @override
