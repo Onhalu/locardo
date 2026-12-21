@@ -251,7 +251,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get emailCaptureHeadline =>
-      'Poznej místa na výzvě – tvoje první turistická výzva zdarma';
+      'Navštiv tato místa osobně – přijmi první turistickou výzvu!';
 
   @override
   String get emailFieldLabel => 'Zadej e-mail';

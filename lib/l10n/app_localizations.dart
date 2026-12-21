@@ -483,7 +483,7 @@ abstract class AppLocalizations {
   /// No description provided for @emailCaptureHeadline.
   ///
   /// In cs, this message translates to:
-  /// **'Poznej místa na výzvě – tvoje první turistická výzva zdarma'**
+  /// **'Navštiv tato místa osobně – přijmi první turistickou výzvu!'**
   String get emailCaptureHeadline;
 
   /// No description provided for @emailFieldLabel.

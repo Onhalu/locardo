@@ -79,7 +79,7 @@
   "@roundTimerSemantics": {"placeholders": {"seconds": {"type": "int"}}},
   "livesSemantics": "Zbývá {lives} z {maxLives} životů",
   "@livesSemantics": {"placeholders": {"lives": {"type": "int"}, "maxLives": {"type": "int"}}},
-  "emailCaptureHeadline": "Poznej místa na výzvě – tvoje první turistická výzva zdarma",
+  "emailCaptureHeadline": "Navštiv tato místa osobně – přijmi první turistickou výzvu!",
   "emailFieldLabel": "Zadej e-mail",
   "emailInvalid": "Zadej platnou e-mailovou adresu.",
   "emailConsentBeforeLink": "Souhlasím se zasláním turistické výzvy zdarma a marketingových e-mailů od Limitless Dreams s.r.o. (IČO 22512195). Podrobnosti najdeš v dokumentu ",

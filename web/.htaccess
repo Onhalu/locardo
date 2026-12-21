@@ -1,5 +1,11 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Serve Open Graph endpoints and the default share image as real files.
+  # Existing-file checks already skip them; these rules keep share.php and
+  # og-image.php reachable even if a later rewrite is added. WEDOS rejects
+  # Options in .htaccess, so this file must not set Options.
+  RewriteRule ^(share\.php|og-image\.php|og\.php|og-default\.png|og-logo\.png|og-logo-card\.png)$ - [L]
+  RewriteRule ^fonts/ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]

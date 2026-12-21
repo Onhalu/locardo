@@ -250,7 +250,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get emailCaptureHeadline =>
-      'Entdecke die Orte der Challenge – deine erste Wander-Challenge gratis';
+      'Besuche diese Orte persönlich – nimm die erste Wander-Challenge an!';
 
   @override
   String get emailFieldLabel => 'E-Mail eingeben';
