@@ -94,7 +94,7 @@
   "howToExampleInvalid2": "Z2 V1 → Z2 V3: incorrect (jump of two elevation categories).",
   "howToPlaceholder": "The illustrated version of these instructions will be provided by the author.",
   "aboutTitle": "About",
-  "aboutOrigin": "Locardo was built with Grok Bot, Flutter, and Nano Banana 3 as a test of an upcoming board game.",
+  "aboutOrigin": "Locardo was built with Grok Bot (Grok 4.7), Flutter, and Nano Banana 3 as a test of an upcoming board game.",
   "aboutAuthor": "The author is Ondřej Haluza (Limitless Dreams s.r.o.).",
   "aboutGraphics": "The card illustrations were adapted from original photographs and from photographs on Wikipedia / Wikimedia Commons. Authors and licenses are listed on the Sources and licenses page.",
   "aboutVyslapni": "The Locardo card game supports Vyšlápni.cz – a modern outdoor project that encourages hiking and cycling and brings inspiration for discovering new places.",

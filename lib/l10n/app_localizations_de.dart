@@ -359,7 +359,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aboutOrigin =>
-      'Locardo entstand mit Grok Bot, Flutter und Nano Banana 3 als Test eines geplanten Brettspiels.';
+      'Locardo entstand mit Grok Bot (Grok 4.7), Flutter und Nano Banana 3 als Test eines geplanten Brettspiels.';
 
   @override
   String get aboutAuthor =>

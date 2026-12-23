@@ -356,7 +356,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get aboutOrigin =>
-      'Locardo vzniklo pomocí nástrojů Grok Bot, Flutter a Nano Banana 3 jako zkouška připravované deskové hry.';
+      'Locardo vzniklo pomocí nástrojů Grok Bot (Grok 4.7), Flutter a Nano Banana 3 jako zkouška připravované deskové hry.';
 
   @override
   String get aboutAuthor =>

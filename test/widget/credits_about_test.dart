@@ -58,7 +58,7 @@ void main() {
     expect(find.textContaining('Ondřej Haluza'), findsOneWidget);
     expect(
       find.text(
-        'Locardo vzniklo pomocí nástrojů Grok Bot, Flutter a Nano Banana 3 jako zkouška připravované deskové hry.',
+        'Locardo vzniklo pomocí nástrojů Grok Bot (Grok 4.7), Flutter a Nano Banana 3 jako zkouška připravované deskové hry.',
       ),
       findsOneWidget,
     );
@@ -85,7 +85,7 @@ void main() {
     expect(find.textContaining('Ondřej Haluza'), findsOneWidget);
     expect(
       find.text(
-        'Locardo was built with Grok Bot, Flutter, and Nano Banana 3 as a test of an upcoming board game.',
+        'Locardo was built with Grok Bot (Grok 4.7), Flutter, and Nano Banana 3 as a test of an upcoming board game.',
       ),
       findsOneWidget,
     );
