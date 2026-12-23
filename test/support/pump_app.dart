@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:locardo/app.dart';
 import 'package:locardo/core/game_config.dart';
 import 'package:locardo/core/providers.dart';
+import 'package:locardo/data/card_attribution.dart';
 import 'package:locardo/data/card_parser.dart';
 import 'package:locardo/data/game_data.dart';
 import 'package:locardo/data/map_parser.dart';
@@ -80,11 +81,15 @@ Future<void> pumpLocardo(
     regions: parseRegions(File(regionsAsset).readAsStringSync()),
     localImages: const {},
   );
+  final attributions = parseCardAttributions(
+    File(cardAttributionsAsset).readAsStringSync(),
+  );
 
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         gameDataProvider.overrideWithValue(data),
+        cardAttributionsProvider.overrideWithValue(attributions),
         preferencesProvider.overrideWithValue(preferences),
         gameConfigProvider.overrideWithValue(config ?? const GameConfig()),
       ],

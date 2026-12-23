@@ -3,6 +3,7 @@ import 'dart:ui' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/card_attribution.dart';
 import '../data/game_data.dart';
 import 'game_config.dart';
 
@@ -14,6 +15,12 @@ final gameDataProvider = Provider<GameData>(
 /// Overridden in `main()`.
 final preferencesProvider = Provider<SharedPreferencesWithCache>(
   (ref) => throw UnimplementedError('preferencesProvider must be overridden'),
+);
+
+/// Overridden in `main()` once attribution data is loaded.
+final cardAttributionsProvider = Provider<List<CardAttribution>>(
+  (ref) =>
+      throw UnimplementedError('cardAttributionsProvider must be overridden'),
 );
 
 /// `?preview=3` forces a three-card pyramid from the first round so the

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/providers.dart';
 import 'core/theme/app_theme.dart';
 import 'features/game/game_screen.dart';
+import 'features/info/credits_screen.dart';
 import 'features/info/info_screens.dart';
 import 'features/menu/menu_screen.dart';
 import 'l10n/app_localizations.dart';
@@ -19,6 +20,10 @@ final routerProvider = Provider<GoRouter>(
         builder: (context, state) => const HowToPlayScreen(),
       ),
       GoRoute(path: '/about', builder: (context, state) => const AboutScreen()),
+      GoRoute(
+        path: '/credits',
+        builder: (context, state) => const CreditsScreen(),
+      ),
     ],
   ),
 );

@@ -1,10 +1,9 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/app_theme.dart';
-import '../../core/theme/brand_colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/site_footer.dart';
+import '../game/open_link.dart';
 import 'how_to_carousel.dart';
 
 class _InfoScaffold extends StatelessWidget {
@@ -38,48 +37,47 @@ class _InfoScaffold extends StatelessWidget {
   );
 }
 
-class _Section extends StatelessWidget {
-  const _Section(this.title, this.body);
+const vyslapniUrl = 'https://www.vyslapni.cz/';
 
-  final String title;
-  final String body;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 20),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title, style: Theme.of(context).textTheme.headlineSmall),
-        const SizedBox(height: 6),
-        Text(body, style: Theme.of(context).textTheme.bodyLarge),
-      ],
-    ),
-  );
-}
-
-class _Placeholder extends StatelessWidget {
-  const _Placeholder(this.text);
+class _VyslapniParagraph extends StatelessWidget {
+  const _VyslapniParagraph({required this.text});
 
   final String text;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    margin: const EdgeInsets.only(bottom: 20),
-    padding: const EdgeInsets.all(12),
-    decoration: BoxDecoration(
-      border: Border.all(color: BrandColors.beige),
-      borderRadius: BorderRadius.circular(8),
-    ),
-    child: Text(
-      text,
-      style: onest(
-        fontSize: 16,
-        color: BrandColors.bark,
-      ).copyWith(fontStyle: FontStyle.italic),
-    ),
-  );
+  Widget build(BuildContext context) {
+    const marker = 'Vyšlápni.cz';
+    final index = text.indexOf(marker);
+    final style = Theme.of(context).textTheme.bodyLarge;
+    if (index < 0) {
+      return Text(text, key: const Key('about-vyslapni'), style: style);
+    }
+    return Text.rich(
+      TextSpan(
+        style: style,
+        children: [
+          TextSpan(text: text.substring(0, index)),
+          WidgetSpan(
+            alignment: PlaceholderAlignment.baseline,
+            baseline: TextBaseline.alphabetic,
+            child: InkWell(
+              key: const Key('about-vyslapni-link'),
+              onTap: () => openExternalLink(vyslapniUrl),
+              child: Text(
+                marker,
+                style: (style ?? const TextStyle()).copyWith(
+                  decoration: TextDecoration.underline,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+          TextSpan(text: text.substring(index + marker.length)),
+        ],
+      ),
+      key: const Key('about-vyslapni'),
+    );
+  }
 }
 
 class HowToPlayScreen extends StatelessWidget {
@@ -117,25 +115,33 @@ class AboutScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        _Placeholder(l10n.aboutPlaceholder),
         Text(
-          l10n.aboutAuthorship,
+          l10n.aboutOrigin,
+          key: const Key('about-origin'),
           style: Theme.of(context).textTheme.bodyLarge,
         ),
+        const SizedBox(height: 16),
+        Text(
+          l10n.aboutAuthor,
+          key: const Key('about-author'),
+          style: Theme.of(context).textTheme.bodyLarge,
+        ),
+        const SizedBox(height: 16),
+        Text(
+          l10n.aboutGraphics,
+          style: Theme.of(context).textTheme.bodyLarge,
+        ),
+        const SizedBox(height: 12),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: OutlinedButton(
+            key: const Key('about-credits-link'),
+            onPressed: () => context.go('/credits'),
+            child: Text(l10n.licensesTitle),
+          ),
+        ),
         const SizedBox(height: 20),
-        _Section(
-          l10n.licensesTitle,
-          [
-            l10n.licenseMap,
-            l10n.licenseCoordinates,
-            l10n.licenseCards,
-          ].map((e) => '• $e').join('\n'),
-        ),
-        OutlinedButton(
-          onPressed: () =>
-              showLicensePage(context: context, applicationName: l10n.appTitle),
-          child: Text(l10n.licenseSoftware),
-        ),
+        _VyslapniParagraph(text: l10n.aboutVyslapni),
       ],
     );
   }

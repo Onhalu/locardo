@@ -358,12 +358,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get aboutTitle => 'Über das Spiel';
 
   @override
-  String get aboutPlaceholder =>
-      '[WIRD VOM AUTOR ERGÄNZT] Warum das Spiel entstanden ist, wie die Idee aufkam und die Beziehung zum Brettspiel Karetní výšlap.';
+  String get aboutOrigin =>
+      'Locardo entstand mit den Werkzeugen Grok Bot, Flutter und Nano Banana 3 als Konzeptnachweis für ein geplantes Brettspiel nach Motiven eines geplanten Wanderspiels.';
 
   @override
-  String get aboutAuthorship =>
-      'Spielmechanik, Regeln und Konzept sind Originalwerke des Projektinhabers.';
+  String get aboutAuthor =>
+      'Autor ist Ondřej Haluza (Limitless Dreams s.r.o.).';
+
+  @override
+  String get aboutGraphics =>
+      'Die Kartenillustrationen wurden aus eigenen Fotos sowie aus Fotos auf Wikipedia / Wikimedia Commons bearbeitet. Autoren und Lizenzen stehen auf der Seite Quellen und Lizenzen.';
+
+  @override
+  String get aboutVyslapni =>
+      'Das Kartenspiel Locardo unterstützt das Projekt Vyšlápni.cz – ein modernes Tourismusprojekt, das zum Wandern und Radfahren motiviert und Inspiration zum Entdecken neuer Orte bietet.';
 
   @override
   String get licensesTitle => 'Quellen und Lizenzen';
@@ -377,8 +385,46 @@ class AppLocalizationsDe extends AppLocalizations {
       'Koordinaten der Orte: Wikipedia (cs.wikipedia.org).';
 
   @override
-  String get licenseCards =>
-      'Kartenillustrationen: Federzeichnungen von Karetní výšlap (limitlessdreams.cz), in der App mit transparentem Hintergrund.';
+  String get creditsIllustrationsTitle => 'Kartenillustrationen';
+
+  @override
+  String get creditsIntro =>
+      'Die Kartenillustrationen basieren auf eigenen Fotos von Limitless Dreams s.r.o. sowie auf Quellfotos von Wikimedia Commons / Wikipedia. Die Quellbilder wurden mit Nano Banana 3 stilisiert und bearbeitet. Die ursprünglichen Urheber unterstützen oder befürworten dieses Spiel nicht. Abgeleitete Illustrationen auf Basis von CC-BY-SA-Werken stehen unter derselben CC-BY-SA-Lizenz wie bei der jeweiligen Karte angegeben.';
+
+  @override
+  String get creditsSearchHint => 'Karte, Ort oder Urheber suchen';
+
+  @override
+  String get creditsSearchEmpty => 'Keine Karte entspricht der Suche.';
+
+  @override
+  String get creditsNoticesLink =>
+      'Drittanbieter-Softwarelizenzen: NOTICES.txt';
+
+  @override
+  String get creditsSourceCommons => 'Wikimedia Commons';
+
+  @override
+  String get creditsOwnPhoto => 'eigenes Foto © Limitless Dreams s.r.o.';
+
+  @override
+  String get creditsPhotoLabel => 'Foto:';
+
+  @override
+  String get creditsLicenseLabel => 'Lizenz';
+
+  @override
+  String get creditsAdapted => 'Bearbeitet (Stilisierung, Nano Banana 3).';
+
+  @override
+  String get creditsAdaptedShareAlike =>
+      'Bearbeitet (Stilisierung, Nano Banana 3), weitergegeben unter';
+
+  @override
+  String get creditsPublicDomain => 'Gemeinfrei';
+
+  @override
+  String get creditsAuthorCommons => 'Beitragender auf Wikimedia Commons';
 
   @override
   String get cardDetailHint => 'Kartendetails anzeigen';
@@ -400,9 +446,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get cardWiki => 'Wikipedia';
-
-  @override
-  String get licenseSoftware => 'Softwarelizenzen';
 
   @override
   String get dataErrorTitle => 'Die Kartendaten sind ungültig';
