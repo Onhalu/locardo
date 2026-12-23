@@ -110,7 +110,7 @@
   "howToExampleInvalid2": "Z2 V1 → Z2 V3: špatně (skok o dvě výšková pásma).",
   "howToPlaceholder": "Grafickou podobu návodu dodá autor později.",
   "aboutTitle": "O hře",
-  "aboutOrigin": "Locardo vzniklo pomocí nástrojů Grok Bot, Flutter a Nano Banana 3 jako zkouška konceptu připravované deskové hry na motivy připravované turistické hry.",
+  "aboutOrigin": "Locardo vzniklo pomocí nástrojů Grok Bot (Grok 4.7), Flutter a Nano Banana 3 jako zkouška připravované deskové hry.",
   "aboutAuthor": "Autorem je Ondřej Haluza (Limitless Dreams s.r.o.).",
   "aboutGraphics": "Ilustrace karet vycházejí z vlastních fotografií a z fotografií na Wikipedii / Wikimedia Commons. Podrobný přehled autorů a licencí najdeš na stránce Zdroje a licence.",
   "aboutVyslapni": "Karetní hra Locardo podporuje projekt Vyšlápni.cz – moderní turistický projekt, který motivuje k pěší turistice i cykloturistice a přináší inspiraci k objevování nových míst.",

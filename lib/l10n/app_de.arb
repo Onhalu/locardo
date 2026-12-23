@@ -94,7 +94,7 @@
   "howToExampleInvalid2": "Z2 V1 → Z2 V3: falsch (Sprung um zwei Höhenstufen).",
   "howToPlaceholder": "Die illustrierte Anleitung liefert der Autor später.",
   "aboutTitle": "Über das Spiel",
-  "aboutOrigin": "Locardo entstand mit den Werkzeugen Grok Bot, Flutter und Nano Banana 3 als Konzeptnachweis für ein geplantes Brettspiel nach Motiven eines geplanten Wanderspiels.",
+  "aboutOrigin": "Locardo entstand mit Grok Bot (Grok 4.7), Flutter und Nano Banana 3 als Test eines geplanten Brettspiels.",
   "aboutAuthor": "Autor ist Ondřej Haluza (Limitless Dreams s.r.o.).",
   "aboutGraphics": "Die Kartenillustrationen wurden aus eigenen Fotos sowie aus Fotos auf Wikipedia / Wikimedia Commons bearbeitet. Autoren und Lizenzen stehen auf der Seite Quellen und Lizenzen.",
   "aboutVyslapni": "Das Kartenspiel Locardo unterstützt das Projekt Vyšlápni.cz – ein modernes Tourismusprojekt, das zum Wandern und Radfahren motiviert und Inspiration zum Entdecken neuer Orte bietet.",
