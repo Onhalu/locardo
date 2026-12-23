@@ -669,7 +669,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutOrigin.
   ///
   /// In cs, this message translates to:
-  /// **'Locardo vzniklo pomocí nástrojů Grok Bot, Flutter a Nano Banana 3 jako zkouška konceptu připravované deskové hry na motivy připravované turistické hry.'**
+  /// **'Locardo vzniklo pomocí nástrojů Grok Bot, Flutter a Nano Banana 3 jako zkouška připravované deskové hry.'**
   String get aboutOrigin;
 
   /// No description provided for @aboutAuthor.

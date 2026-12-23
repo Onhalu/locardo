@@ -56,6 +56,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Ondřej Haluza'), findsOneWidget);
+    expect(
+      find.text(
+        'Locardo vzniklo pomocí nástrojů Grok Bot, Flutter a Nano Banana 3 jako zkouška připravované deskové hry.',
+      ),
+      findsOneWidget,
+    );
     expect(find.textContaining('Grok Bot'), findsOneWidget);
     expect(find.textContaining('Nano Banana 3'), findsOneWidget);
     expect(find.textContaining('Flutter'), findsOneWidget);
@@ -77,6 +83,12 @@ void main() {
     await tester.tap(find.text('About'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Ondřej Haluza'), findsOneWidget);
+    expect(
+      find.text(
+        'Locardo was built with Grok Bot, Flutter, and Nano Banana 3 as a test of an upcoming board game.',
+      ),
+      findsOneWidget,
+    );
     expect(find.textContaining('Grok Bot'), findsOneWidget);
     await tester.tap(find.byKey(const Key('about-credits-link')));
     await tester.pumpAndSettle();

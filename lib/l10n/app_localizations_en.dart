@@ -356,7 +356,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutOrigin =>
-      'Locardo was built with Grok Bot, Flutter and Nano Banana 3 as a proof of concept for an upcoming board game inspired by an upcoming hiking game.';
+      'Locardo was built with Grok Bot, Flutter, and Nano Banana 3 as a test of an upcoming board game.';
 
   @override
   String get aboutAuthor =>
