@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'core/providers.dart';
 import 'core/theme/brand_typography.dart';
+import 'data/card_attribution.dart';
 import 'data/card_parser.dart';
 import 'data/game_data.dart';
 
@@ -14,10 +15,17 @@ Future<void> main() async {
   registerOnestLicense();
 
   final GameData data;
+  final List<CardAttribution> attributions;
   try {
     data = await loadGameData(rootBundle);
+    attributions = parseCardAttributions(
+      await rootBundle.loadString(cardAttributionsAsset),
+    );
   } on CardDataException catch (e) {
     runApp(_DataErrorApp(e.errors));
+    return;
+  } on CardAttributionException catch (e) {
+    runApp(_DataErrorApp([e.message]));
     return;
   }
   final preferences = await SharedPreferencesWithCache.create(
@@ -30,6 +38,7 @@ Future<void> main() async {
     ProviderScope(
       overrides: [
         gameDataProvider.overrideWithValue(data),
+        cardAttributionsProvider.overrideWithValue(attributions),
         preferencesProvider.overrideWithValue(preferences),
       ],
       child: const LocardoApp(),

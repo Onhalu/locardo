@@ -46,7 +46,7 @@ karetni_vyslap_karty.json   data 100 karet (zdroj pravdy, dodává autor)
 assets/data/                souřadnice míst a hranice krajů pro mapu
 lib/domain/                 pravidla (isValidSequence), generátor výzev, modely
 lib/data/                   načtení a validace dat
-lib/features/               obrazovky: menu, hra, mapa, návod, o hře
+lib/features/               obrazovky: menu, hra, mapa, návod, o hře, zdroje a licence
 lib/l10n/                   překlady cs / de / en (ARB)
 tool/                       skripty: stažení obrázků, validace dat
 test/                       unit a widget testy
@@ -58,3 +58,5 @@ Parametry obtížnosti (od kolika bodů trojice, podíl správných výzev apod.
 
 - Hranice krajů: [Natural Earth](https://www.naturalearthdata.com/) 1:10m Admin 1 (public domain), zjednodušeno.
 - Souřadnice míst: Wikipedie (cs.wikipedia.org), u Baťova kanálu ručně zvolený bod.
+- Ilustrace karet: vlastní fotografie Limitless Dreams s.r.o. a zdrojové fotografie z Wikimedia Commons / Wikipedie; atribuce je v `assets/data/card_attributions.json`.
+- Licence Flutteru a balíčků pro web: `web/NOTICES.txt`.

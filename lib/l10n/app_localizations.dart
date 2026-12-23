@@ -666,17 +666,29 @@ abstract class AppLocalizations {
   /// **'O hře'**
   String get aboutTitle;
 
-  /// No description provided for @aboutPlaceholder.
+  /// No description provided for @aboutOrigin.
   ///
   /// In cs, this message translates to:
-  /// **'[DOPLNÍ AUTOR] Proč hra vznikla, jak vznikl nápad a vztah k deskové hře Karetní výšlap.'**
-  String get aboutPlaceholder;
+  /// **'Locardo vzniklo pomocí nástrojů Grok Bot, Flutter a Nano Banana 3 jako zkouška konceptu připravované deskové hry na motivy připravované turistické hry.'**
+  String get aboutOrigin;
 
-  /// No description provided for @aboutAuthorship.
+  /// No description provided for @aboutAuthor.
   ///
   /// In cs, this message translates to:
-  /// **'Herní mechanika, pravidla a koncept jsou autorským dílem vlastníka projektu.'**
-  String get aboutAuthorship;
+  /// **'Autorem je Ondřej Haluza (Limitless Dreams s.r.o.).'**
+  String get aboutAuthor;
+
+  /// No description provided for @aboutGraphics.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ilustrace karet vycházejí z vlastních fotografií a z fotografií na Wikipedii / Wikimedia Commons. Podrobný přehled autorů a licencí najdeš na stránce Zdroje a licence.'**
+  String get aboutGraphics;
+
+  /// No description provided for @aboutVyslapni.
+  ///
+  /// In cs, this message translates to:
+  /// **'Karetní hra Locardo podporuje projekt Vyšlápni.cz – moderní turistický projekt, který motivuje k pěší turistice i cykloturistice a přináší inspiraci k objevování nových míst.'**
+  String get aboutVyslapni;
 
   /// No description provided for @licensesTitle.
   ///
@@ -696,11 +708,83 @@ abstract class AppLocalizations {
   /// **'Souřadnice míst: Wikipedie (cs.wikipedia.org).'**
   String get licenseCoordinates;
 
-  /// No description provided for @licenseCards.
+  /// No description provided for @creditsIllustrationsTitle.
   ///
   /// In cs, this message translates to:
-  /// **'Ilustrace karet: perokresby Karetního výšlapu (limitlessdreams.cz), v aplikaci s průhledným pozadím.'**
-  String get licenseCards;
+  /// **'Ilustrace karet'**
+  String get creditsIllustrationsTitle;
+
+  /// No description provided for @creditsIntro.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ilustrace karet vycházejí z vlastních fotografií Limitless Dreams s.r.o. a ze zdrojových fotografií z Wikimedia Commons / Wikipedie. Zdrojové fotografie byly výtvarně stylizovány a upraveny pomocí nástroje Nano Banana 3. Původní autoři tuto hru neschvalují ani nesponzorují. Upravené ilustrace vytvořené z podkladů pod licencí CC BY-SA jsou dále šířeny pod stejnou licencí CC BY-SA, jak je uvedeno u jednotlivých karet.'**
+  String get creditsIntro;
+
+  /// No description provided for @creditsSearchHint.
+  ///
+  /// In cs, this message translates to:
+  /// **'Hledat kartu, místo nebo autora'**
+  String get creditsSearchHint;
+
+  /// No description provided for @creditsSearchEmpty.
+  ///
+  /// In cs, this message translates to:
+  /// **'Žádná karta neodpovídá hledání.'**
+  String get creditsSearchEmpty;
+
+  /// No description provided for @creditsNoticesLink.
+  ///
+  /// In cs, this message translates to:
+  /// **'Licence softwaru třetích stran: NOTICES.txt'**
+  String get creditsNoticesLink;
+
+  /// No description provided for @creditsSourceCommons.
+  ///
+  /// In cs, this message translates to:
+  /// **'Wikimedia Commons'**
+  String get creditsSourceCommons;
+
+  /// No description provided for @creditsOwnPhoto.
+  ///
+  /// In cs, this message translates to:
+  /// **'vlastní fotografie © Limitless Dreams s.r.o.'**
+  String get creditsOwnPhoto;
+
+  /// No description provided for @creditsPhotoLabel.
+  ///
+  /// In cs, this message translates to:
+  /// **'foto:'**
+  String get creditsPhotoLabel;
+
+  /// No description provided for @creditsLicenseLabel.
+  ///
+  /// In cs, this message translates to:
+  /// **'licence'**
+  String get creditsLicenseLabel;
+
+  /// No description provided for @creditsAdapted.
+  ///
+  /// In cs, this message translates to:
+  /// **'Upraveno (stylizace, Nano Banana 3).'**
+  String get creditsAdapted;
+
+  /// No description provided for @creditsAdaptedShareAlike.
+  ///
+  /// In cs, this message translates to:
+  /// **'Upraveno (stylizace, Nano Banana 3), šířeno pod'**
+  String get creditsAdaptedShareAlike;
+
+  /// No description provided for @creditsPublicDomain.
+  ///
+  /// In cs, this message translates to:
+  /// **'Volné dílo'**
+  String get creditsPublicDomain;
+
+  /// No description provided for @creditsAuthorCommons.
+  ///
+  /// In cs, this message translates to:
+  /// **'autor z Wikimedia Commons'**
+  String get creditsAuthorCommons;
 
   /// No description provided for @cardDetailHint.
   ///
@@ -743,12 +827,6 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Wikipedia'**
   String get cardWiki;
-
-  /// No description provided for @licenseSoftware.
-  ///
-  /// In cs, this message translates to:
-  /// **'Licence použitého softwaru'**
-  String get licenseSoftware;
 
   /// No description provided for @dataErrorTitle.
   ///

@@ -355,12 +355,20 @@ class AppLocalizationsCs extends AppLocalizations {
   String get aboutTitle => 'O hře';
 
   @override
-  String get aboutPlaceholder =>
-      '[DOPLNÍ AUTOR] Proč hra vznikla, jak vznikl nápad a vztah k deskové hře Karetní výšlap.';
+  String get aboutOrigin =>
+      'Locardo vzniklo pomocí nástrojů Grok Bot, Flutter a Nano Banana 3 jako zkouška konceptu připravované deskové hry na motivy připravované turistické hry.';
 
   @override
-  String get aboutAuthorship =>
-      'Herní mechanika, pravidla a koncept jsou autorským dílem vlastníka projektu.';
+  String get aboutAuthor =>
+      'Autorem je Ondřej Haluza (Limitless Dreams s.r.o.).';
+
+  @override
+  String get aboutGraphics =>
+      'Ilustrace karet vycházejí z vlastních fotografií a z fotografií na Wikipedii / Wikimedia Commons. Podrobný přehled autorů a licencí najdeš na stránce Zdroje a licence.';
+
+  @override
+  String get aboutVyslapni =>
+      'Karetní hra Locardo podporuje projekt Vyšlápni.cz – moderní turistický projekt, který motivuje k pěší turistice i cykloturistice a přináší inspiraci k objevování nových míst.';
 
   @override
   String get licensesTitle => 'Zdroje a licence';
@@ -374,8 +382,46 @@ class AppLocalizationsCs extends AppLocalizations {
       'Souřadnice míst: Wikipedie (cs.wikipedia.org).';
 
   @override
-  String get licenseCards =>
-      'Ilustrace karet: perokresby Karetního výšlapu (limitlessdreams.cz), v aplikaci s průhledným pozadím.';
+  String get creditsIllustrationsTitle => 'Ilustrace karet';
+
+  @override
+  String get creditsIntro =>
+      'Ilustrace karet vycházejí z vlastních fotografií Limitless Dreams s.r.o. a ze zdrojových fotografií z Wikimedia Commons / Wikipedie. Zdrojové fotografie byly výtvarně stylizovány a upraveny pomocí nástroje Nano Banana 3. Původní autoři tuto hru neschvalují ani nesponzorují. Upravené ilustrace vytvořené z podkladů pod licencí CC BY-SA jsou dále šířeny pod stejnou licencí CC BY-SA, jak je uvedeno u jednotlivých karet.';
+
+  @override
+  String get creditsSearchHint => 'Hledat kartu, místo nebo autora';
+
+  @override
+  String get creditsSearchEmpty => 'Žádná karta neodpovídá hledání.';
+
+  @override
+  String get creditsNoticesLink =>
+      'Licence softwaru třetích stran: NOTICES.txt';
+
+  @override
+  String get creditsSourceCommons => 'Wikimedia Commons';
+
+  @override
+  String get creditsOwnPhoto => 'vlastní fotografie © Limitless Dreams s.r.o.';
+
+  @override
+  String get creditsPhotoLabel => 'foto:';
+
+  @override
+  String get creditsLicenseLabel => 'licence';
+
+  @override
+  String get creditsAdapted => 'Upraveno (stylizace, Nano Banana 3).';
+
+  @override
+  String get creditsAdaptedShareAlike =>
+      'Upraveno (stylizace, Nano Banana 3), šířeno pod';
+
+  @override
+  String get creditsPublicDomain => 'Volné dílo';
+
+  @override
+  String get creditsAuthorCommons => 'autor z Wikimedia Commons';
 
   @override
   String get cardDetailHint => 'Zobrazit detail karty';
@@ -397,9 +443,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get cardWiki => 'Wikipedia';
-
-  @override
-  String get licenseSoftware => 'Licence použitého softwaru';
 
   @override
   String get dataErrorTitle => 'Data karet nejsou platná';

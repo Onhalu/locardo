@@ -355,12 +355,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutTitle => 'About';
 
   @override
-  String get aboutPlaceholder =>
-      '[TO BE PROVIDED BY THE AUTHOR] Why the game was created, how the idea came about and its relation to the board game Karetní výšlap.';
+  String get aboutOrigin =>
+      'Locardo was built with Grok Bot, Flutter and Nano Banana 3 as a proof of concept for an upcoming board game inspired by an upcoming hiking game.';
 
   @override
-  String get aboutAuthorship =>
-      'The game mechanics, rules and concept are original work of the project owner.';
+  String get aboutAuthor =>
+      'The author is Ondřej Haluza (Limitless Dreams s.r.o.).';
+
+  @override
+  String get aboutGraphics =>
+      'The card illustrations were adapted from original photographs and from photographs on Wikipedia / Wikimedia Commons. Authors and licenses are listed on the Sources and licenses page.';
+
+  @override
+  String get aboutVyslapni =>
+      'The Locardo card game supports Vyšlápni.cz – a modern outdoor project that encourages hiking and cycling and brings inspiration for discovering new places.';
 
   @override
   String get licensesTitle => 'Sources and licenses';
@@ -374,8 +382,45 @@ class AppLocalizationsEn extends AppLocalizations {
       'Place coordinates: Wikipedia (cs.wikipedia.org).';
 
   @override
-  String get licenseCards =>
-      'Card illustrations: pen drawings from Karetní výšlap (limitlessdreams.cz), bundled with a transparent background.';
+  String get creditsIllustrationsTitle => 'Card illustrations';
+
+  @override
+  String get creditsIntro =>
+      'Card illustrations are based on original photographs by Limitless Dreams s.r.o. and source photographs from Wikimedia Commons / Wikipedia. Source images were stylized and adapted using Nano Banana 3. The original authors do not endorse this game. Derivative illustrations based on CC BY-SA works are shared under the same CC BY-SA license as listed for each card.';
+
+  @override
+  String get creditsSearchHint => 'Search card, place or author';
+
+  @override
+  String get creditsSearchEmpty => 'No cards match this search.';
+
+  @override
+  String get creditsNoticesLink => 'Third-party software licenses: NOTICES.txt';
+
+  @override
+  String get creditsSourceCommons => 'Wikimedia Commons';
+
+  @override
+  String get creditsOwnPhoto => 'original photograph © Limitless Dreams s.r.o.';
+
+  @override
+  String get creditsPhotoLabel => 'photo:';
+
+  @override
+  String get creditsLicenseLabel => 'license';
+
+  @override
+  String get creditsAdapted => 'Adapted (stylization, Nano Banana 3).';
+
+  @override
+  String get creditsAdaptedShareAlike =>
+      'Adapted (stylization, Nano Banana 3), shared under';
+
+  @override
+  String get creditsPublicDomain => 'Public domain';
+
+  @override
+  String get creditsAuthorCommons => 'Wikimedia Commons contributor';
 
   @override
   String get cardDetailHint => 'Show card details';
@@ -397,9 +442,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardWiki => 'Wikipedia';
-
-  @override
-  String get licenseSoftware => 'Software licenses';
 
   @override
   String get dataErrorTitle => 'Card data is invalid';
