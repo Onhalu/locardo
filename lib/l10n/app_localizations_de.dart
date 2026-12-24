@@ -519,6 +519,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get howToMeters1000 => '1.000 m';
 
   @override
+  String get howToCard2ExamplesHeading => 'Verbindungsbeispiele';
+
+  @override
+  String get howToCard2CorrectReason => 'Schritt nach Osten';
+
+  @override
+  String get howToCard2IncorrectReason => 'Rückkehr nach Westen';
+
+  @override
   String get howToCard3Title => 'Gültige Verbindung';
 
   @override

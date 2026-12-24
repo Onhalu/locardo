@@ -518,6 +518,15 @@ class AppLocalizationsCs extends AppLocalizations {
   String get howToMeters1000 => '1 000 m';
 
   @override
+  String get howToCard2ExamplesHeading => 'Příklady spojení';
+
+  @override
+  String get howToCard2CorrectReason => 'posun na východ';
+
+  @override
+  String get howToCard2IncorrectReason => 'návrat na západ';
+
+  @override
   String get howToCard3Title => 'Správné spojení';
 
   @override

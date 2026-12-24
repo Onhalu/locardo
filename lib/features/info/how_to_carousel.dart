@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/mark_glyph.dart';
+import 'how_to_link_examples.dart';
 
 /// Three paper cards that teach the game. Neighbours peek in, and the
 /// chevrons, dots, counter and arrow keys all move the same page.
@@ -438,102 +439,136 @@ class _CodesCard extends StatelessWidget {
         fill: BrandColors.mapZ4,
       ),
     ];
-    return _CardScroll(
-      children: [
-        _CardTitle(l10n.howToCard2Title),
-        const SizedBox(height: 14),
-        Text(
-          l10n.howToZonesHeading,
-          style: onestHeading(fontSize: 22, weight: FontWeight.w700),
-        ),
-        const SizedBox(height: 10),
-        SizedBox(
-          height: 196,
-          child: Row(
+    return LayoutBuilder(
+      key: const Key('how-to-card-2'),
+      builder: (context, constraints) {
+        final compact =
+            constraints.maxHeight < 700 || constraints.maxWidth < 420;
+        final pad = compact ? 26.0 : 22.0;
+        return Padding(
+          padding: EdgeInsets.fromLTRB(
+            pad,
+            compact ? 8 : 16,
+            pad,
+            compact ? 8 : 14,
+          ),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (var i = 0; i < zones.length; i++)
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(left: i == 0 ? 0 : 2),
-                    child: _ZonePanel(
-                      code: zones[i].code,
-                      name: zones[i].name,
-                      regions: zones[i].regions,
-                      fill: zones[i].fill,
-                      first: i == 0,
-                      dark: i == 3,
-                    ),
-                  ),
+              _CardTitle(l10n.howToCard2Title),
+              SizedBox(height: compact ? 6 : 12),
+              Text(
+                l10n.howToZonesHeading,
+                style: onestHeading(
+                  fontSize: compact ? 18 : 22,
+                  weight: FontWeight.w700,
                 ),
+              ),
+              SizedBox(height: compact ? 6 : 8),
+              Expanded(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var i = 0; i < zones.length; i++)
+                      Expanded(
+                        child: Padding(
+                          padding: EdgeInsets.only(left: i == 0 ? 0 : 2),
+                          child: _ZonePanel(
+                            code: zones[i].code,
+                            name: zones[i].name,
+                            regions: zones[i].regions,
+                            fill: zones[i].fill,
+                            first: i == 0,
+                            dark: i == 3,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 6),
+              _WestEastBar(west: l10n.howToWest, east: l10n.howToEast),
+              SizedBox(height: compact ? 8 : 12),
+              Text(
+                l10n.howToElevHeading,
+                style: onestHeading(
+                  fontSize: compact ? 18 : 22,
+                  weight: FontWeight.w700,
+                ),
+              ),
+              SizedBox(height: compact ? 6 : 8),
+              SizedBox(
+                height: compact ? 196 : 148,
+                child: LayoutBuilder(
+                  builder: (context, elevConstraints) {
+                    final stacked = elevConstraints.maxWidth < 460;
+                    final bands = Column(
+                      children: [
+                        Expanded(
+                          child: _ElevBand(
+                            code: 'V3',
+                            label: l10n.howToV3,
+                            fill: BrandColors.mapZ4,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Expanded(
+                          child: _ElevBand(
+                            code: 'V2',
+                            label: l10n.howToV2,
+                            fill: BrandColors.mapZ2,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Expanded(
+                          child: _ElevBand(
+                            code: 'V1',
+                            label: l10n.howToV1,
+                            fill: BrandColors.mapZ1,
+                          ),
+                        ),
+                      ],
+                    );
+                    final profile = DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: BrandColors.cream,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: BrandColors.beige),
+                      ),
+                      child: CustomPaint(
+                        painter: _ElevationProfilePainter(
+                          lowLabel: l10n.howToMeters500,
+                          highLabel: l10n.howToMeters1000,
+                        ),
+                        child: const SizedBox.expand(),
+                      ),
+                    );
+                    if (stacked) {
+                      return Column(
+                        children: [
+                          Expanded(flex: 6, child: bands),
+                          const SizedBox(height: 6),
+                          Expanded(flex: 5, child: profile),
+                        ],
+                      );
+                    }
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(flex: 6, child: bands),
+                        const SizedBox(width: 10),
+                        Expanded(flex: 5, child: profile),
+                      ],
+                    );
+                  },
+                ),
+              ),
+              SizedBox(height: compact ? 8 : 12),
+              HowToLinkExamples(l10n: l10n),
             ],
           ),
-        ),
-        const SizedBox(height: 8),
-        _WestEastBar(west: l10n.howToWest, east: l10n.howToEast),
-        const SizedBox(height: 16),
-        Text(
-          l10n.howToElevHeading,
-          style: onestHeading(fontSize: 22, weight: FontWeight.w700),
-        ),
-        const SizedBox(height: 10),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final stacked = constraints.maxWidth < 460;
-            final bands = Column(
-              children: [
-                _ElevBand(
-                  code: 'V3',
-                  label: l10n.howToV3,
-                  fill: BrandColors.mapZ4,
-                ),
-                const SizedBox(height: 6),
-                _ElevBand(
-                  code: 'V2',
-                  label: l10n.howToV2,
-                  fill: BrandColors.mapZ2,
-                ),
-                const SizedBox(height: 6),
-                _ElevBand(
-                  code: 'V1',
-                  label: l10n.howToV1,
-                  fill: BrandColors.mapZ1,
-                ),
-              ],
-            );
-            final profile = DecoratedBox(
-              decoration: BoxDecoration(
-                color: BrandColors.cream,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: BrandColors.beige),
-              ),
-              child: SizedBox(
-                height: stacked ? 176 : 210,
-                child: CustomPaint(
-                  painter: _ElevationProfilePainter(
-                    lowLabel: l10n.howToMeters500,
-                    highLabel: l10n.howToMeters1000,
-                  ),
-                  child: const SizedBox.expand(),
-                ),
-              ),
-            );
-            if (stacked) {
-              return Column(
-                children: [bands, const SizedBox(height: 10), profile],
-              );
-            }
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(flex: 6, child: bands),
-                const SizedBox(width: 10),
-                Expanded(flex: 5, child: profile),
-              ],
-            );
-          },
-        ),
-      ],
+        );
+      },
     );
   }
 }
@@ -563,49 +598,62 @@ class _ZonePanel extends StatelessWidget {
       child: ColoredBox(
         color: fill,
         child: Padding(
-          padding: EdgeInsets.fromLTRB(first ? 6 : 14, 8, 12, 8),
-          child: Column(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
-                  color: BrandColors.forest,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  code,
-                  style: onest(
-                    fontSize: 14,
-                    weight: FontWeight.w800,
-                    color: BrandColors.cream,
-                    height: 1.2,
+          padding: EdgeInsets.fromLTRB(first ? 4 : 10, 6, 8, 6),
+          child: LayoutBuilder(
+            builder: (context, panel) {
+              return FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.topCenter,
+                child: SizedBox(
+                  width: panel.maxWidth,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: BrandColors.forest,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          code,
+                          style: onest(
+                            fontSize: 14,
+                            weight: FontWeight.w800,
+                            color: BrandColors.cream,
+                            height: 1.2,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        name,
+                        textAlign: TextAlign.center,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: onest(
+                          fontSize: 12,
+                          weight: FontWeight.w700,
+                          color: ink,
+                          height: 1.15,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        regions,
+                        textAlign: TextAlign.center,
+                        maxLines: 6,
+                        overflow: TextOverflow.ellipsis,
+                        style: onest(fontSize: 12, color: ink, height: 1.15),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                name,
-                textAlign: TextAlign.center,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: onest(
-                  fontSize: 13,
-                  weight: FontWeight.w700,
-                  color: ink,
-                  height: 1.2,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Expanded(
-                child: Text(
-                  regions,
-                  textAlign: TextAlign.center,
-                  maxLines: 6,
-                  overflow: TextOverflow.ellipsis,
-                  style: onest(fontSize: 12, color: ink, height: 1.2),
-                ),
-              ),
-            ],
+              );
+            },
           ),
         ),
       ),
@@ -714,33 +762,41 @@ class _ElevBand extends StatelessWidget {
         color: fill,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-        child: Row(
-          children: [
-            Container(
-              width: 36,
-              alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              decoration: BoxDecoration(
-                color: BrandColors.forest,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                code,
-                style: onest(
-                  fontSize: 15,
-                  weight: FontWeight.w800,
-                  color: BrandColors.cream,
-                  height: 1.2,
+      child: SizedBox.expand(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 36,
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                decoration: BoxDecoration(
+                  color: BrandColors.forest,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  code,
+                  style: onest(
+                    fontSize: 15,
+                    weight: FontWeight.w800,
+                    color: BrandColors.cream,
+                    height: 1.2,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(label, style: onest(fontSize: 16, height: 1.25)),
-            ),
-          ],
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: onest(fontSize: 12, height: 1.2),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -755,8 +811,8 @@ class _ElevationProfilePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const top = 16.0;
-    const bottom = 18.0;
+    final top = math.min(16.0, size.height * 0.18);
+    final bottom = math.min(18.0, size.height * 0.2);
     double yFor(double meters) {
       final t = (meters / 1400).clamp(0.0, 1.0);
       return size.height - bottom - t * (size.height - top - bottom);
@@ -816,8 +872,9 @@ class _ElevationProfilePainter extends CustomPainter {
 
     _dashed(canvas, size, yFor(500));
     _dashed(canvas, size, yFor(1000));
-    _label(canvas, lowLabel, Offset(8, yFor(500) - 14));
-    _label(canvas, highLabel, Offset(8, yFor(1000) - 14));
+    final labelGap = math.max(12.0, size.height * 0.16);
+    _label(canvas, lowLabel, Offset(8, yFor(500) - labelGap));
+    _label(canvas, highLabel, Offset(8, yFor(1000) - labelGap));
   }
 
   void _dashed(Canvas canvas, Size size, double y) {
