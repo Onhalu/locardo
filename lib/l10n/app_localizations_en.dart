@@ -517,6 +517,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get howToMeters1000 => '1,000 m';
 
   @override
+  String get howToCard2ExamplesHeading => 'Link examples';
+
+  @override
+  String get howToCard2CorrectReason =>
+      'Z1 → Z3: moving east, elevation changes by 1';
+
+  @override
+  String get howToCard2IncorrectReason => 'Z4 → Z2: turning back west';
+
+  @override
   String get howToCard3Title => 'A valid link';
 
   @override

@@ -966,6 +966,24 @@ abstract class AppLocalizations {
   /// **'1 000 m'**
   String get howToMeters1000;
 
+  /// No description provided for @howToCard2ExamplesHeading.
+  ///
+  /// In cs, this message translates to:
+  /// **'Příklady spojení'**
+  String get howToCard2ExamplesHeading;
+
+  /// No description provided for @howToCard2CorrectReason.
+  ///
+  /// In cs, this message translates to:
+  /// **'Z1 → Z3: postup na východ, výška o 1 pásmo'**
+  String get howToCard2CorrectReason;
+
+  /// No description provided for @howToCard2IncorrectReason.
+  ///
+  /// In cs, this message translates to:
+  /// **'Z4 → Z2: vracíš se na západ'**
+  String get howToCard2IncorrectReason;
+
   /// No description provided for @howToCard3Title.
   ///
   /// In cs, this message translates to:
