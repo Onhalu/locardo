@@ -522,10 +522,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get howToCard2ExamplesHeading => 'Verbindungsbeispiele';
 
   @override
-  String get howToCard2CorrectReason => 'Schritt nach Osten';
+  String get howToCard2CorrectReason => 'Z1 → Z3: nach Osten, Höhe +1';
 
   @override
-  String get howToCard2IncorrectReason => 'Rückkehr nach Westen';
+  String get howToCard2IncorrectReason => 'Z4 → Z2: Rückkehr nach Westen';
 
   @override
   String get howToCard3Title => 'Gültige Verbindung';

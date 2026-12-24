@@ -521,10 +521,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get howToCard2ExamplesHeading => 'Příklady spojení';
 
   @override
-  String get howToCard2CorrectReason => 'posun na východ';
+  String get howToCard2CorrectReason =>
+      'Z1 → Z3: postup na východ, výška o 1 pásmo';
 
   @override
-  String get howToCard2IncorrectReason => 'návrat na západ';
+  String get howToCard2IncorrectReason => 'Z4 → Z2: vracíš se na západ';
 
   @override
   String get howToCard3Title => 'Správné spojení';

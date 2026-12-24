@@ -455,8 +455,16 @@ class _CodesCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _CardTitle(l10n.howToCard2Title),
-              SizedBox(height: compact ? 6 : 12),
+              Text(
+                l10n.howToCard2Title,
+                textAlign: TextAlign.center,
+                style: onestHeading(
+                  fontSize: compact ? 24 : 28,
+                  weight: FontWeight.w700,
+                  height: 1.2,
+                ),
+              ),
+              SizedBox(height: compact ? 4 : 12),
               Text(
                 l10n.howToZonesHeading,
                 style: onestHeading(
@@ -498,7 +506,7 @@ class _CodesCard extends StatelessWidget {
               ),
               SizedBox(height: compact ? 6 : 8),
               SizedBox(
-                height: compact ? 196 : 148,
+                height: compact ? 140 : 132,
                 child: LayoutBuilder(
                   builder: (context, elevConstraints) {
                     final stacked = elevConstraints.maxWidth < 460;
@@ -564,7 +572,7 @@ class _CodesCard extends StatelessWidget {
                   },
                 ),
               ),
-              SizedBox(height: compact ? 8 : 12),
+              SizedBox(height: compact ? 6 : 10),
               HowToLinkExamples(l10n: l10n),
             ],
           ),

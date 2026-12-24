@@ -5,10 +5,53 @@ import '../../core/theme/brand_colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/mark_glyph.dart';
 
-/// Side-by-side miniature card pairs that show a legal and an illegal link.
+/// Real Locardo places used by the page-2 connection examples.
 ///
-/// Page 2 teaches the Z and V codes; these diagrams use those codes so a
-/// player can see a west-to-east step versus a return west.
+/// Codes come from `karetni_vyslap_karty.json` and must stay in lockstep with
+/// that catalog. The game accepts a link when `right.Z >= left.Z` and the
+/// elevation bands differ by at most one.
+class HowToExamplePlace {
+  const HowToExamplePlace({
+    required this.id,
+    required this.name,
+    required this.zone,
+    required this.elevation,
+  });
+
+  final int id;
+  final String name;
+  final int zone;
+  final int elevation;
+
+  String get assetPath => 'assets/cards/c${id.toString().padLeft(3, '0')}.webp';
+}
+
+const howToCorrectFrom = HowToExamplePlace(
+  id: 43,
+  name: 'Milešovka',
+  zone: 1,
+  elevation: 2,
+);
+const howToCorrectTo = HowToExamplePlace(
+  id: 74,
+  name: 'Sněžka',
+  zone: 3,
+  elevation: 3,
+);
+const howToIncorrectFrom = HowToExamplePlace(
+  id: 40,
+  name: 'Lysá hora',
+  zone: 4,
+  elevation: 3,
+);
+const howToIncorrectTo = HowToExamplePlace(
+  id: 4,
+  name: 'Bezděz',
+  zone: 2,
+  elevation: 2,
+);
+
+/// Two real-place connections: a legal eastward climb and a return west.
 class HowToLinkExamples extends StatelessWidget {
   const HowToLinkExamples({super.key, required this.l10n});
 
@@ -24,36 +67,23 @@ class HowToLinkExamples extends StatelessWidget {
           l10n.howToCard2ExamplesHeading,
           style: onestHeading(fontSize: 16, weight: FontWeight.w700),
         ),
-        const SizedBox(height: 6),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: _LinkExampleCard(
-                key: const Key('how-to-link-correct'),
-                ok: true,
-                leftZone: 1,
-                leftElevation: 2,
-                rightZone: 3,
-                rightElevation: 3,
-                label: l10n.answerCorrect,
-                reason: l10n.howToCard2CorrectReason,
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: _LinkExampleCard(
-                key: const Key('how-to-link-incorrect'),
-                ok: false,
-                leftZone: 3,
-                leftElevation: 1,
-                rightZone: 2,
-                rightElevation: 1,
-                label: l10n.answerIncorrect,
-                reason: l10n.howToCard2IncorrectReason,
-              ),
-            ),
-          ],
+        const SizedBox(height: 4),
+        _LinkExampleCard(
+          key: const Key('how-to-link-correct'),
+          ok: true,
+          from: howToCorrectFrom,
+          to: howToCorrectTo,
+          label: l10n.answerCorrect,
+          reason: l10n.howToCard2CorrectReason,
+        ),
+        const SizedBox(height: 4),
+        _LinkExampleCard(
+          key: const Key('how-to-link-incorrect'),
+          ok: false,
+          from: howToIncorrectFrom,
+          to: howToIncorrectTo,
+          label: l10n.answerIncorrect,
+          reason: l10n.howToCard2IncorrectReason,
         ),
       ],
     );
@@ -64,19 +94,15 @@ class _LinkExampleCard extends StatelessWidget {
   const _LinkExampleCard({
     super.key,
     required this.ok,
-    required this.leftZone,
-    required this.leftElevation,
-    required this.rightZone,
-    required this.rightElevation,
+    required this.from,
+    required this.to,
     required this.label,
     required this.reason,
   });
 
   final bool ok;
-  final int leftZone;
-  final int leftElevation;
-  final int rightZone;
-  final int rightElevation;
+  final HowToExamplePlace from;
+  final HowToExamplePlace to;
   final String label;
   final String reason;
 
@@ -94,49 +120,36 @@ class _LinkExampleCard extends StatelessWidget {
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
+        padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(
-              height: 64,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 188),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: _MiniCodeCard(
-                          zone: leftZone,
-                          elevation: leftElevation,
-                        ),
-                      ),
-                      SizedBox(
-                        width: 26,
-                        child: CustomPaint(
-                          painter: _LinkArrowPainter(
-                            crossed: !ok,
-                            color: ok
-                                ? BrandColors.forest
-                                : BrandColors.terracotta,
-                          ),
-                          child: const SizedBox.expand(),
-                        ),
-                      ),
-                      Expanded(
-                        child: _MiniCodeCard(
-                          zone: rightZone,
-                          elevation: rightElevation,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 6),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                Flexible(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 210),
+                    child: _MiniPlaceCard(place: from),
+                  ),
+                ),
+                SizedBox(
+                  width: 28,
+                  height: 52,
+                  child: CustomPaint(
+                    painter: _LinkArrowPainter(
+                      crossed: !ok,
+                      color: ok ? BrandColors.forest : BrandColors.terracotta,
+                    ),
+                  ),
+                ),
+                Flexible(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 210),
+                    child: _MiniPlaceCard(place: to),
+                  ),
+                ),
+                const SizedBox(width: 8),
                 Container(
                   width: 22,
                   height: 22,
@@ -153,29 +166,20 @@ class _LinkExampleCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: onest(
-                      fontSize: 14,
-                      weight: FontWeight.w800,
-                      color: markColor,
-                      height: 1.2,
-                    ),
-                  ),
-                ),
               ],
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: 4),
             Text(
-              reason,
+              '$label · $reason',
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: onest(fontSize: 12, height: 1.2, color: BrandColors.bark),
+              style: onest(
+                fontSize: 12,
+                weight: FontWeight.w700,
+                color: markColor,
+                height: 1.2,
+              ),
             ),
           ],
         ),
@@ -184,55 +188,68 @@ class _LinkExampleCard extends StatelessWidget {
   }
 }
 
-class _MiniCodeCard extends StatelessWidget {
-  const _MiniCodeCard({required this.zone, required this.elevation});
+class _MiniPlaceCard extends StatelessWidget {
+  const _MiniPlaceCard({required this.place});
 
-  final int zone;
-  final int elevation;
+  final HowToExamplePlace place;
 
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: BrandColors.neutral,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: BrandColors.forest, width: 1.4),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: Column(
+        padding: const EdgeInsets.fromLTRB(5, 4, 5, 4),
+        child: Row(
           children: [
-            Expanded(
-              child: _CodeBadge(code: 'Z$zone', fill: BrandColors.sage),
+            SizedBox(
+              width: 28,
+              height: 40,
+              child: Image.asset(
+                place.assetPath,
+                fit: BoxFit.contain,
+                color: BrandColors.forest,
+                colorBlendMode: BlendMode.srcIn,
+                filterQuality: FilterQuality.high,
+                errorBuilder: (context, error, stackTrace) =>
+                    const SizedBox.shrink(),
+              ),
             ),
-            const SizedBox(height: 3),
+            const SizedBox(width: 4),
             Expanded(
-              child: _CodeBadge(code: 'V$elevation', fill: BrandColors.beige),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    place.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: onest(
+                      fontSize: 12,
+                      weight: FontWeight.w800,
+                      height: 1.15,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Z${place.zone} · V${place.elevation}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: onest(
+                      fontSize: 12,
+                      weight: FontWeight.w700,
+                      color: BrandColors.bark,
+                      height: 1.1,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _CodeBadge extends StatelessWidget {
-  const _CodeBadge({required this.code, required this.fill});
-
-  final String code;
-  final Color fill;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: fill,
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Center(
-        child: Text(
-          code,
-          style: onest(fontSize: 13, weight: FontWeight.w800, height: 1.1),
         ),
       ),
     );
