@@ -509,6 +509,7 @@ class _CodesCard extends StatelessWidget {
                             code: 'V3',
                             label: l10n.howToV3,
                             fill: BrandColors.mapZ4,
+                            lightText: true,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -749,11 +750,13 @@ class _ElevBand extends StatelessWidget {
     required this.code,
     required this.label,
     required this.fill,
+    this.lightText = false,
   });
 
   final String code;
   final String label;
   final Color fill;
+  final bool lightText;
 
   @override
   Widget build(BuildContext context) {
@@ -792,7 +795,11 @@ class _ElevBand extends StatelessWidget {
                   label,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: onest(fontSize: 12, height: 1.2),
+                  style: onest(
+                    fontSize: 12,
+                    height: 1.2,
+                    color: lightText ? BrandColors.cream : BrandColors.forest,
+                  ),
                 ),
               ),
             ],

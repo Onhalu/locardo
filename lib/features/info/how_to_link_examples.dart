@@ -114,7 +114,7 @@ class _LinkExampleCard extends StatelessWidget {
                         width: 26,
                         child: CustomPaint(
                           painter: _LinkArrowPainter(
-                            forward: ok,
+                            crossed: !ok,
                             color: ok
                                 ? BrandColors.forest
                                 : BrandColors.terracotta,
@@ -240,9 +240,9 @@ class _CodeBadge extends StatelessWidget {
 }
 
 class _LinkArrowPainter extends CustomPainter {
-  const _LinkArrowPainter({required this.forward, required this.color});
+  const _LinkArrowPainter({required this.crossed, required this.color});
 
-  final bool forward;
+  final bool crossed;
   final Color color;
 
   @override
@@ -253,21 +253,27 @@ class _LinkArrowPainter extends CustomPainter {
       ..strokeWidth = 2
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
-    final startX = forward ? 2.0 : size.width - 2;
-    final endX = forward ? size.width - 8 : 8.0;
-    canvas.drawLine(Offset(startX, y), Offset(endX, y), paint);
+    canvas.drawLine(Offset(2, y), Offset(size.width - 8, y), paint);
 
-    final tipX = forward ? size.width - 2 : 2.0;
-    final dir = forward ? -1.0 : 1.0;
+    final tipX = size.width - 2;
     final head = Path()
       ..moveTo(tipX, y)
-      ..lineTo(tipX + dir * 8, y - 5)
-      ..lineTo(tipX + dir * 8, y + 5)
+      ..lineTo(tipX - 8, y - 5)
+      ..lineTo(tipX - 8, y + 5)
       ..close();
     canvas.drawPath(head, Paint()..color = color);
+
+    if (crossed) {
+      final slash = Paint()
+        ..color = color
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round;
+      final cx = size.width / 2;
+      canvas.drawLine(Offset(cx - 4.5, y - 6), Offset(cx + 4.5, y + 6), slash);
+    }
   }
 
   @override
   bool shouldRepaint(_LinkArrowPainter old) =>
-      old.forward != forward || old.color != color;
+      old.crossed != crossed || old.color != color;
 }

@@ -108,6 +108,17 @@ void main() {
           expect(find.text('V2'), findsWidgets);
           expect(find.text('V3'), findsWidgets);
           expect(find.text('V1'), findsWidgets);
+
+          final v3Label = tester.widget<Text>(
+            find.text(
+              locale.code == 'en'
+                  ? 'mountains and ridge routes, above ~1,000 m'
+                  : locale.code == 'de'
+                  ? 'Gebirge und Kammwege, über ~1.000 m'
+                  : 'hornatiny a hřebenové trasy, nad ~1 000 m',
+            ),
+          );
+          expect(v3Label.style?.color, BrandColors.cream);
         },
       );
     }
