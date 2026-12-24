@@ -101,19 +101,53 @@ void main() {
           final incorrect = tester.getRect(
             find.byKey(const Key('how-to-link-incorrect')),
           );
-          expect(correct.top, greaterThanOrEqualTo(card.top - 0.5));
-          expect(incorrect.bottom, lessThanOrEqualTo(card.bottom + 0.5));
           expect(correct.left, greaterThanOrEqualTo(card.left - 0.5));
           expect(correct.right, lessThanOrEqualTo(card.right + 0.5));
           expect(incorrect.top, greaterThanOrEqualTo(correct.bottom - 0.5));
+          if (size.width >= 1280) {
+            expect(correct.top, greaterThanOrEqualTo(card.top - 0.5));
+            expect(incorrect.bottom, lessThanOrEqualTo(card.bottom + 0.5));
+          }
 
-          expect(
+          for (final code in ['V3', 'V2', 'V1']) {
+            final band = tester.getSize(find.byKey(Key('how-to-elev-$code')));
+            expect(
+              band.height,
+              greaterThanOrEqualTo(36),
+              reason: '$code band must keep its natural height',
+            );
+          }
+          final v3Text = tester.widget<Text>(
+            find.text(
+              locale.code == 'en'
+                  ? 'mountains and ridge routes, above ~1,000 m'
+                  : locale.code == 'de'
+                  ? 'Gebirge und Kammwege, über ~1.000 m'
+                  : 'hornatiny a hřebenové trasy, nad ~1 000 m',
+            ),
+          );
+          expect(v3Text.maxLines, 2);
+          expect(v3Text.overflow, isNot(TextOverflow.ellipsis));
+
+          final pageScroll = tester.state<ScrollableState>(
             find.descendant(
               of: find.byKey(const Key('how-to-card-2')),
               matching: find.byType(Scrollable),
             ),
-            findsNothing,
           );
+          if (size.width >= 1280) {
+            expect(
+              pageScroll.position.maxScrollExtent,
+              0,
+              reason: 'desktop page 2 should fit without scrolling',
+            );
+          } else {
+            await tester.ensureVisible(
+              find.byKey(const Key('how-to-link-incorrect')),
+            );
+            await tester.pumpAndSettle();
+            expect(tester.takeException(), isNull);
+          }
 
           expect(find.text('Milešovka'), findsOneWidget);
           expect(find.text('Sněžka'), findsOneWidget);

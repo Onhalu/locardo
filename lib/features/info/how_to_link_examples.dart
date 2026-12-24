@@ -120,7 +120,7 @@ class _LinkExampleCard extends StatelessWidget {
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
+        padding: const EdgeInsets.fromLTRB(8, 5, 8, 5),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

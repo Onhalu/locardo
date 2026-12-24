@@ -444,13 +444,14 @@ class _CodesCard extends StatelessWidget {
       builder: (context, constraints) {
         final compact =
             constraints.maxHeight < 700 || constraints.maxWidth < 420;
-        final pad = compact ? 26.0 : 22.0;
-        return Padding(
+        final pad = compact ? 16.0 : 22.0;
+        return SingleChildScrollView(
+          key: const Key('how-to-card-2-scroll'),
           padding: EdgeInsets.fromLTRB(
             pad,
             compact ? 8 : 16,
             pad,
-            compact ? 8 : 14,
+            compact ? 10 : 14,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -464,7 +465,7 @@ class _CodesCard extends StatelessWidget {
                   height: 1.2,
                 ),
               ),
-              SizedBox(height: compact ? 4 : 12),
+              SizedBox(height: compact ? 6 : 12),
               Text(
                 l10n.howToZonesHeading,
                 style: onestHeading(
@@ -473,7 +474,8 @@ class _CodesCard extends StatelessWidget {
                 ),
               ),
               SizedBox(height: compact ? 6 : 8),
-              Expanded(
+              SizedBox(
+                height: compact ? 118 : 156,
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -505,45 +507,42 @@ class _CodesCard extends StatelessWidget {
                 ),
               ),
               SizedBox(height: compact ? 6 : 8),
-              SizedBox(
-                height: compact ? 140 : 132,
-                child: LayoutBuilder(
-                  builder: (context, elevConstraints) {
-                    final stacked = elevConstraints.maxWidth < 460;
-                    final bands = Column(
-                      children: [
-                        Expanded(
-                          child: _ElevBand(
-                            code: 'V3',
-                            label: l10n.howToV3,
-                            fill: BrandColors.mapZ4,
-                            lightText: true,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Expanded(
-                          child: _ElevBand(
-                            code: 'V2',
-                            label: l10n.howToV2,
-                            fill: BrandColors.mapZ2,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Expanded(
-                          child: _ElevBand(
-                            code: 'V1',
-                            label: l10n.howToV1,
-                            fill: BrandColors.mapZ1,
-                          ),
-                        ),
-                      ],
-                    );
-                    final profile = DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: BrandColors.cream,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: BrandColors.beige),
+              LayoutBuilder(
+                builder: (context, elevConstraints) {
+                  final stacked = elevConstraints.maxWidth < 460;
+                  final bands = Column(
+                    children: [
+                      _ElevBand(
+                        key: const Key('how-to-elev-V3'),
+                        code: 'V3',
+                        label: l10n.howToV3,
+                        fill: BrandColors.mapZ4,
+                        lightText: true,
                       ),
+                      const SizedBox(height: 4),
+                      _ElevBand(
+                        key: const Key('how-to-elev-V2'),
+                        code: 'V2',
+                        label: l10n.howToV2,
+                        fill: BrandColors.mapZ2,
+                      ),
+                      const SizedBox(height: 4),
+                      _ElevBand(
+                        key: const Key('how-to-elev-V1'),
+                        code: 'V1',
+                        label: l10n.howToV1,
+                        fill: BrandColors.mapZ1,
+                      ),
+                    ],
+                  );
+                  final profile = DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: BrandColors.cream,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: BrandColors.beige),
+                    ),
+                    child: SizedBox(
+                      height: stacked ? 88 : 132,
                       child: CustomPaint(
                         painter: _ElevationProfilePainter(
                           lowLabel: l10n.howToMeters500,
@@ -551,28 +550,24 @@ class _CodesCard extends StatelessWidget {
                         ),
                         child: const SizedBox.expand(),
                       ),
+                    ),
+                  );
+                  if (stacked) {
+                    return Column(
+                      children: [bands, const SizedBox(height: 6), profile],
                     );
-                    if (stacked) {
-                      return Column(
-                        children: [
-                          Expanded(flex: 6, child: bands),
-                          const SizedBox(height: 6),
-                          Expanded(flex: 5, child: profile),
-                        ],
-                      );
-                    }
-                    return Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(flex: 6, child: bands),
-                        const SizedBox(width: 10),
-                        Expanded(flex: 5, child: profile),
-                      ],
-                    );
-                  },
-                ),
+                  }
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(flex: 6, child: bands),
+                      const SizedBox(width: 10),
+                      Expanded(flex: 5, child: profile),
+                    ],
+                  );
+                },
               ),
-              SizedBox(height: compact ? 6 : 10),
+              SizedBox(height: compact ? 8 : 10),
               HowToLinkExamples(l10n: l10n),
             ],
           ),
@@ -755,6 +750,7 @@ class _ArrowRulePainter extends CustomPainter {
 
 class _ElevBand extends StatelessWidget {
   const _ElevBand({
+    super.key,
     required this.code,
     required this.label,
     required this.fill,
@@ -773,16 +769,17 @@ class _ElevBand extends StatelessWidget {
         color: fill,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: SizedBox.expand(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 36),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
                 width: 36,
+                height: 28,
                 alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(vertical: 4),
                 decoration: BoxDecoration(
                   color: BrandColors.forest,
                   borderRadius: BorderRadius.circular(8),
@@ -802,7 +799,7 @@ class _ElevBand extends StatelessWidget {
                 child: Text(
                   label,
                   maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
                   style: onest(
                     fontSize: 12,
                     height: 1.2,
