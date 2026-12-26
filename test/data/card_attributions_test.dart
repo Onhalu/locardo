@@ -75,8 +75,20 @@ void main() {
     expect(byId(53).author, 'Karel Beneš (karelbenes.cz)');
     expect(byId(53).license, 'CC BY 2.5');
     expect(byId(76).author, 'Vlach Pavel');
-    expect(byId(77).author, 'Ralf Roletschek');
-    expect(byId(77).license, 'FAL');
+    expect(byId(77).isOwn, isTrue);
+    expect(byId(77).author, 'Ondřej Haluza');
+    expect(byId(77).license, 'own');
+    expect(byId(77).sourceUrl, isNull);
+    expect(byId(77).licenseUrl, isNull);
+    expect(
+      formatCardAttribution(
+        byId(77),
+        languageCode: 'cs',
+        commonsContributor: 'autor z Wikimedia Commons',
+      ),
+      '#77 · Špindlerův Mlýn — vlastní fotografie © Ondřej Haluza',
+    );
+    expect(byId(5).ownAuthor, 'Limitless Dreams s.r.o.');
     expect(byId(5).isOwn, isTrue);
     expect(byId(5).title, 'Blaník');
     expect(byId(99).title, 'Zvonička Pustevny');

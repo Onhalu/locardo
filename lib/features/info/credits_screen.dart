@@ -228,7 +228,8 @@ class _AttributionText extends StatelessWidget {
     final style = onest(fontSize: 14, height: 1.35);
     if (card.isOwn) {
       return Text(
-        '#${card.id} · ${card.title} — ${l10n.creditsOwnPhoto}',
+        '#${card.id} · ${card.title} — '
+        '${l10n.creditsOwnPhoto.replaceFirst(defaultOwnAuthor, card.ownAuthor)}',
         style: style,
       );
     }
