@@ -65,8 +65,12 @@ void main() {
     expect(byId(19).title, 'Hrad Hasištejn');
     expect(byId(20).sourceUrl, contains('Bečvou15.JPG'));
     expect(byId(36).license, 'CC BY-SA 3.0');
-    expect(byId(36).authorUnconfirmed, isTrue);
-    expect(byId(36).author, isNull);
+    expect(byId(36).authorUnconfirmed, isFalse);
+    expect(byId(36).author, 'Tuten');
+    expect(
+      byId(36).sourceUrl,
+      'https://commons.wikimedia.org/wiki/File:Statue_of_elephant_on_the_top_of_mountain_Kralicky_Sneznik.jpg',
+    );
     expect(byId(53).title, 'Přečerpávací elektrárna Dlouhé stráně');
     expect(byId(53).author, 'Karel Beneš (karelbenes.cz)');
     expect(byId(53).license, 'CC BY 2.5');
