@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/card_attribution.dart';
 import '../data/game_data.dart';
+import '../services/analytics_service.dart';
 import 'game_config.dart';
 
 /// Overridden in `main()` once assets are loaded.
@@ -53,8 +54,12 @@ class LocaleController extends Notifier<Locale> {
   }
 
   Future<void> select(String languageCode) async {
+    final previous = state.languageCode;
     state = Locale(languageCode);
     await ref.read(preferencesProvider).setString(localeKey, languageCode);
+    ref
+        .read(analyticsProvider.notifier)
+        .trackLanguageChange(from: previous, to: languageCode);
   }
 }
 

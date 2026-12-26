@@ -169,5 +169,10 @@
     }
   },
   "howToPrev": "Previous card",
-  "howToNext": "Next card"
+  "howToNext": "Next card",
+  "cookieBannerText": "We use analytics cookies (Google Analytics) to improve the game.",
+  "cookieBannerPrivacyLink": "Privacy policy",
+  "cookieBannerAccept": "Accept",
+  "cookieBannerReject": "Reject",
+  "creditsCookieSettingsLink": "Cookie settings"
 }

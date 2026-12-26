@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
 import '../../domain/challenge_generator.dart';
+import '../../services/analytics_service.dart';
 
 enum GamePhase {
   /// Cards face up, hidden attributes not revealed, waiting for an answer.
@@ -86,6 +87,9 @@ class GameController extends Notifier<GameState> {
   void newGame() {
     _generator.reset();
     state = _fresh();
+    ref
+        .read(analyticsProvider.notifier)
+        .trackGameStart(language: ref.read(localeProvider).languageCode);
   }
 
   Future<void> answer(bool saysValid) async {
@@ -115,6 +119,11 @@ class GameController extends Notifier<GameState> {
       );
     } else {
       state = state.copyWith(phase: GamePhase.over);
+      ref.read(analyticsProvider.notifier).trackGameOver(
+        score: state.score,
+        language: ref.read(localeProvider).languageCode,
+        timedOut: state.timedOut,
+      );
     }
   }
 
@@ -139,6 +148,11 @@ class GameController extends Notifier<GameState> {
       score: state.score,
       lives: 0,
       phase: GamePhase.over,
+      timedOut: true,
+    );
+    ref.read(analyticsProvider.notifier).trackGameOver(
+      score: state.score,
+      language: ref.read(localeProvider).languageCode,
       timedOut: true,
     );
     await _submitRecordIfRunEnded();

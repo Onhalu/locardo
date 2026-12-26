@@ -583,4 +583,20 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get howToNext => 'Další karta';
+
+  @override
+  String get cookieBannerText =>
+      'Ke zlepšování hry používáme analytické cookies (Google Analytics).';
+
+  @override
+  String get cookieBannerPrivacyLink => 'Ochrana osobních údajů';
+
+  @override
+  String get cookieBannerAccept => 'Přijmout';
+
+  @override
+  String get cookieBannerReject => 'Odmítnout';
+
+  @override
+  String get creditsCookieSettingsLink => 'Nastavení cookies';
 }

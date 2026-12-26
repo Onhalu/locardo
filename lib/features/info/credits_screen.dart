@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../data/card_attribution.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/analytics_service.dart';
 import '../../shared/widgets/site_footer.dart';
 import '../game/open_link.dart';
 
@@ -55,7 +56,26 @@ class _CreditsScreenState extends ConsumerState<CreditsScreen> {
                 alignment: Alignment.centerLeft,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 880),
-                  child: _NoticesLink(label: l10n.creditsNoticesLink),
+                  child: Wrap(
+                    spacing: 16,
+                    runSpacing: 6,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      _FooterActionLink(
+                        key: const Key('credits-notices-link'),
+                        label: l10n.creditsNoticesLink,
+                        isExternalLink: true,
+                        onTap: () => openExternalLink(noticesFileName),
+                      ),
+                      _FooterActionLink(
+                        key: const Key('credits-cookie-settings-link'),
+                        label: l10n.creditsCookieSettingsLink,
+                        isExternalLink: false,
+                        onTap: () =>
+                            ref.read(analyticsProvider.notifier).openSettings(),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -255,10 +275,17 @@ class _AttributionText extends StatelessWidget {
   }
 }
 
-class _NoticesLink extends StatelessWidget {
-  const _NoticesLink({required this.label});
+class _FooterActionLink extends StatelessWidget {
+  const _FooterActionLink({
+    super.key,
+    required this.label,
+    required this.isExternalLink,
+    required this.onTap,
+  });
 
   final String label;
+  final bool isExternalLink;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -267,21 +294,17 @@ class _NoticesLink extends StatelessWidget {
       weight: FontWeight.w500,
       color: BrandColors.bark,
     );
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: Semantics(
-        link: true,
-        button: true,
-        label: label,
-        child: InkWell(
-          key: const Key('credits-notices-link'),
-          onTap: () => openExternalLink(noticesFileName),
-          child: Text(
-            label,
-            style: quiet.copyWith(
-              decoration: TextDecoration.underline,
-              decorationColor: BrandColors.bark,
-            ),
+    return Semantics(
+      link: isExternalLink,
+      button: true,
+      label: label,
+      child: InkWell(
+        onTap: onTap,
+        child: Text(
+          label,
+          style: quiet.copyWith(
+            decoration: TextDecoration.underline,
+            decorationColor: BrandColors.bark,
           ),
         ),
       ),

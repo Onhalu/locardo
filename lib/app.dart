@@ -9,9 +9,11 @@ import 'features/info/credits_screen.dart';
 import 'features/info/info_screens.dart';
 import 'features/menu/menu_screen.dart';
 import 'l10n/app_localizations.dart';
+import 'services/analytics_service.dart';
+import 'shared/widgets/cookie_consent_banner.dart';
 
-final routerProvider = Provider<GoRouter>(
-  (ref) => GoRouter(
+final routerProvider = Provider<GoRouter>((ref) {
+  final router = GoRouter(
     routes: [
       GoRoute(path: '/', builder: (context, state) => const MenuScreen()),
       GoRoute(path: '/play', builder: (context, state) => const GameScreen()),
@@ -25,8 +27,24 @@ final routerProvider = Provider<GoRouter>(
         builder: (context, state) => const CreditsScreen(),
       ),
     ],
-  ),
-);
+  );
+
+  void reportRoute() {
+    final path = router.routerDelegate.currentConfiguration.uri.path;
+    ref.read(analyticsProvider.notifier).trackPageView(path);
+  }
+
+  router.routerDelegate.addListener(reportRoute);
+  ref.onDispose(() {
+    router.routerDelegate.removeListener(reportRoute);
+    router.dispose();
+  });
+
+  // Record the initial route once the provider graph has settled.
+  Future.microtask(reportRoute);
+
+  return router;
+});
 
 class LocardoApp extends ConsumerWidget {
   const LocardoApp({super.key});
@@ -43,6 +61,12 @@ class LocardoApp extends ConsumerWidget {
       ...GlobalMaterialLocalizations.delegates,
     ],
     routerConfig: ref.watch(routerProvider),
+    builder: (context, child) => Column(
+      children: [
+        if (child != null) Expanded(child: child),
+        const CookieConsentBanner(),
+      ],
+    ),
     debugShowCheckedModeBanner: false,
   );
 }

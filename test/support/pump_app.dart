@@ -10,11 +10,47 @@ import 'package:locardo/data/card_attribution.dart';
 import 'package:locardo/data/card_parser.dart';
 import 'package:locardo/data/game_data.dart';
 import 'package:locardo/data/map_parser.dart';
+import 'package:locardo/services/analytics_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 const threeCardConfig = GameConfig(threeCardsFromScore: 0, threeCardShare: 1);
+
+class RecordedAnalyticsEvent {
+  const RecordedAnalyticsEvent(this.name, this.params);
+  final String name;
+  final Map<String, Object?> params;
+}
+
+class FakeAnalyticsBridge extends AnalyticsBridge {
+  FakeAnalyticsBridge({this.stored = CookieConsentChoice.denied});
+
+  CookieConsentChoice stored;
+  final List<String> grantedIds = [];
+  final List<String> deniedIds = [];
+  final List<RecordedAnalyticsEvent> events = [];
+
+  @override
+  CookieConsentChoice readConsent() => stored;
+
+  @override
+  void grant(String measurementId) {
+    stored = CookieConsentChoice.granted;
+    grantedIds.add(measurementId);
+  }
+
+  @override
+  void deny(String measurementId) {
+    stored = CookieConsentChoice.denied;
+    deniedIds.add(measurementId);
+  }
+
+  @override
+  void track(String eventName, Map<String, Object?> params) {
+    events.add(RecordedAnalyticsEvent(eventName, Map.of(params)));
+  }
+}
 
 Future<void> pumpLocardo(
   WidgetTester tester, {
@@ -24,6 +60,7 @@ Future<void> pumpLocardo(
   double textScale = 1,
   bool openGame = false,
   bool disableAnimations = false,
+  AnalyticsBridge? analyticsBridge,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -92,6 +129,9 @@ Future<void> pumpLocardo(
         cardAttributionsProvider.overrideWithValue(attributions),
         preferencesProvider.overrideWithValue(preferences),
         gameConfigProvider.overrideWithValue(config ?? const GameConfig()),
+        analyticsBridgeProvider.overrideWithValue(
+          analyticsBridge ?? FakeAnalyticsBridge(),
+        ),
       ],
       child: const LocardoApp(),
     ),
