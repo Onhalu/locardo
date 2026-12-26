@@ -4,7 +4,8 @@
   # terminated upstream, so also accept X-Forwarded-Proto: https to avoid a loop.
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # WEDOS rewrites REQUEST_URI to /domains/<host>/..., so use the per-directory path.
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
   # Serve Open Graph endpoints and the default share image as real files.
   # Existing-file checks already skip them; these rules keep share.php and
   # og-image.php reachable even if a later rewrite is added. WEDOS rejects
