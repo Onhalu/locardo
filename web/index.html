@@ -36,6 +36,132 @@
 
   <link rel="preload" href="assets/assets/fonts/Onest%255Bwght%255D.ttf" as="font" type="font/ttf" crossorigin>
 
+  <!-- Google Consent Mode v2 (all analytics/ad storage denied by default).
+       gtag.js is never requested and no GA cookies are set until the user
+       explicitly grants consent via window.locardoConsent.grant(id). -->
+  <script>
+    (function () {
+      var STORAGE_KEY = 'locardo_cookie_consent';
+      var SCRIPT_ID = 'locardo-gtag-script';
+      var loadedId = null;
+      var consented = false;
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'denied',
+        personalization_storage: 'denied',
+        security_storage: 'granted'
+      });
+
+      function readStored() {
+        try {
+          var v = window.localStorage.getItem(STORAGE_KEY);
+          return v === 'granted' || v === 'denied' ? v : '';
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function writeStored(value) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, value);
+        } catch (_) {}
+      }
+
+      function clearGaCookies() {
+        try {
+          var cookies = document.cookie ? document.cookie.split(';') : [];
+          var host = window.location.hostname || '';
+          var parts = host.split('.');
+          var domains = [''];
+          for (var i = 0; i < parts.length - 1; i++) {
+            domains.push('.' + parts.slice(i).join('.'));
+          }
+          if (host) domains.push(host);
+
+          for (var c = 0; c < cookies.length; c++) {
+            var name = cookies[c].split('=')[0].trim();
+            if (!name) continue;
+            if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid' || name === '_gat') {
+              for (var d = 0; d < domains.length; d++) {
+                var dom = domains[d] ? '; domain=' + domains[d] : '';
+                document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + dom + '; SameSite=Lax';
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
+      function ensureGtagLoaded(measurementId) {
+        if (!measurementId) return;
+        window['ga-disable-' + measurementId] = false;
+        if (loadedId === measurementId) return;
+        loadedId = measurementId;
+
+        if (!document.getElementById(SCRIPT_ID)) {
+          var s = document.createElement('script');
+          s.id = SCRIPT_ID;
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+          document.head.appendChild(s);
+        }
+
+        window.gtag('js', new Date());
+        window.gtag('config', measurementId, {
+          send_page_view: false,
+          anonymize_ip: true
+        });
+      }
+
+      window.locardoConsent = {
+        get: function () {
+          return readStored();
+        },
+        grant: function (measurementId) {
+          consented = true;
+          writeStored('granted');
+          window.gtag('consent', 'update', {
+            analytics_storage: 'granted'
+          });
+          ensureGtagLoaded(measurementId);
+        },
+        deny: function (measurementId) {
+          consented = false;
+          writeStored('denied');
+          var id = measurementId || loadedId;
+          if (id) {
+            window['ga-disable-' + id] = true;
+          }
+          window.gtag('consent', 'update', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied'
+          });
+          clearGaCookies();
+        }
+      };
+
+      window.locardoTrack = function (eventName, paramsJson) {
+        if (!consented || !loadedId || !eventName) return;
+        var params = {};
+        if (paramsJson) {
+          try {
+            params = JSON.parse(paramsJson) || {};
+          } catch (_) {
+            params = {};
+          }
+        }
+        window.gtag('event', eventName, params);
+      };
+    })();
+  </script>
+
   <style>
     html, body {
       margin: 0;

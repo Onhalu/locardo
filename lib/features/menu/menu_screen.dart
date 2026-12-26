@@ -8,6 +8,7 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/analytics_service.dart';
 import '../../shared/widgets/locardo_button.dart';
 import '../../shared/widgets/site_footer.dart';
 import '../game/game_controller.dart';
@@ -121,13 +122,13 @@ class MenuScreen extends ConsumerWidget {
   }
 }
 
-class _SupportPill extends StatelessWidget {
+class _SupportPill extends ConsumerWidget {
   const _SupportPill();
 
   static const _url = 'https://buymeacoffee.com/limitlessdreams';
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final label = AppLocalizations.of(context).menuSupport;
     return Semantics(
       link: true,
@@ -140,7 +141,12 @@ class _SupportPill extends StatelessWidget {
         ),
         child: InkWell(
           key: const Key('support-link'),
-          onTap: () => openExternalLink(_url),
+          onTap: () {
+            ref.read(analyticsProvider.notifier).trackSupportClick(
+              language: ref.read(localeProvider).languageCode,
+            );
+            openExternalLink(_url);
+          },
           customBorder: const StadiumBorder(),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),

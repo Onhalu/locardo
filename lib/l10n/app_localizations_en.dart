@@ -582,4 +582,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howToNext => 'Next card';
+
+  @override
+  String get cookieBannerText =>
+      'We use analytics cookies (Google Analytics) to improve the game.';
+
+  @override
+  String get cookieBannerPrivacyLink => 'Privacy policy';
+
+  @override
+  String get cookieBannerAccept => 'Accept';
+
+  @override
+  String get cookieBannerReject => 'Reject';
+
+  @override
+  String get creditsCookieSettingsLink => 'Cookie settings';
 }

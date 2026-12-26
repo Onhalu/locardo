@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/providers.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/analytics_service.dart';
 import '../../services/result_share_service.dart';
 import '../../shared/widgets/locardo_button.dart';
 import 'email_subscribe_card.dart';
@@ -56,6 +57,11 @@ class GameOverViewState extends ConsumerState<GameOverView> {
     final png = await _pngBytes();
     if (png == null) return;
     await downloadResultPng(png);
+    ref.read(analyticsProvider.notifier).trackShare(
+      method: 'download',
+      score: widget.state.score,
+      language: ref.read(localeProvider).languageCode,
+    );
     if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(l10n.shareDownloaded)));
@@ -64,6 +70,11 @@ class GameOverViewState extends ConsumerState<GameOverView> {
   Future<void> _copy() async {
     final l10n = AppLocalizations.of(context);
     await copyResultText(_shareText(l10n));
+    ref.read(analyticsProvider.notifier).trackShare(
+      method: 'copy',
+      score: widget.state.score,
+      language: ref.read(localeProvider).languageCode,
+    );
     if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(l10n.shareCopied)));
@@ -237,14 +248,25 @@ class GameOverViewState extends ConsumerState<GameOverView> {
                                                 LocardoButtonVariant.secondary,
                                             label: l10n.shareFacebook,
                                             lockAfterPress: false,
-                                            onPressed: () => openShareUrl(
-                                              const ResultShareService()
-                                                  .facebookSharerUrl(
-                                                score: state.score,
-                                                best: best,
-                                                lang: lang,
-                                              ),
-                                            ),
+                                            onPressed: () {
+                                              ref
+                                                  .read(
+                                                    analyticsProvider.notifier,
+                                                  )
+                                                  .trackShare(
+                                                    method: 'facebook',
+                                                    score: state.score,
+                                                    language: lang,
+                                                  );
+                                              openShareUrl(
+                                                const ResultShareService()
+                                                    .facebookSharerUrl(
+                                                  score: state.score,
+                                                  best: best,
+                                                  lang: lang,
+                                                ),
+                                              );
+                                            },
                                           ),
                                           LocardoButton(
                                             key: const Key('share-download'),

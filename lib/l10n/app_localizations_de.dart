@@ -583,4 +583,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get howToNext => 'Nächste Karte';
+
+  @override
+  String get cookieBannerText =>
+      'Wir verwenden Analyse-Cookies (Google Analytics), um das Spiel zu verbessern.';
+
+  @override
+  String get cookieBannerPrivacyLink => 'Datenschutz';
+
+  @override
+  String get cookieBannerAccept => 'Akzeptieren';
+
+  @override
+  String get cookieBannerReject => 'Ablehnen';
+
+  @override
+  String get creditsCookieSettingsLink => 'Cookie-Einstellungen';
 }

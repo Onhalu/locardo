@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/providers.dart';
+import '../../services/analytics_service.dart';
 import '../../services/email_subscribe_service.dart';
 import '../../shared/widgets/locardo_button.dart';
 import 'open_link.dart';
@@ -68,6 +70,9 @@ class _EmailSubscribeCardState extends ConsumerState<EmailSubscribeCard> {
     setState(() {
       if (result.isSuccess) {
         _phase = _SubmitPhase.success;
+        ref.read(analyticsProvider.notifier).trackSignUp(
+          language: ref.read(localeProvider).languageCode,
+        );
       } else {
         _phase = _SubmitPhase.error;
         _errorText = switch (result.status) {

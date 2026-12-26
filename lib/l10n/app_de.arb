@@ -169,5 +169,10 @@
     }
   },
   "howToPrev": "Vorherige Karte",
-  "howToNext": "Nächste Karte"
+  "howToNext": "Nächste Karte",
+  "cookieBannerText": "Wir verwenden Analyse-Cookies (Google Analytics), um das Spiel zu verbessern.",
+  "cookieBannerPrivacyLink": "Datenschutz",
+  "cookieBannerAccept": "Akzeptieren",
+  "cookieBannerReject": "Ablehnen",
+  "creditsCookieSettingsLink": "Cookie-Einstellungen"
 }

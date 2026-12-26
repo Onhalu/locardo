@@ -185,5 +185,10 @@
     }
   },
   "howToPrev": "Předchozí karta",
-  "howToNext": "Další karta"
+  "howToNext": "Další karta",
+  "cookieBannerText": "Ke zlepšování hry používáme analytické cookies (Google Analytics).",
+  "cookieBannerPrivacyLink": "Ochrana osobních údajů",
+  "cookieBannerAccept": "Přijmout",
+  "cookieBannerReject": "Odmítnout",
+  "creditsCookieSettingsLink": "Nastavení cookies"
 }

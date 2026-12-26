@@ -1085,6 +1085,36 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Další karta'**
   String get howToNext;
+
+  /// No description provided for @cookieBannerText.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ke zlepšování hry používáme analytické cookies (Google Analytics).'**
+  String get cookieBannerText;
+
+  /// No description provided for @cookieBannerPrivacyLink.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ochrana osobních údajů'**
+  String get cookieBannerPrivacyLink;
+
+  /// No description provided for @cookieBannerAccept.
+  ///
+  /// In cs, this message translates to:
+  /// **'Přijmout'**
+  String get cookieBannerAccept;
+
+  /// No description provided for @cookieBannerReject.
+  ///
+  /// In cs, this message translates to:
+  /// **'Odmítnout'**
+  String get cookieBannerReject;
+
+  /// No description provided for @creditsCookieSettingsLink.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nastavení cookies'**
+  String get creditsCookieSettingsLink;
 }
 
 class _AppLocalizationsDelegate
