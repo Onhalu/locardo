@@ -15,6 +15,8 @@ const licenseDeedUrls = <String, String>{
   'FAL': 'https://artlibre.org/licence/lal/en/',
 };
 
+const defaultOwnAuthor = 'Limitless Dreams s.r.o.';
+
 const cardAttributionsAsset = 'assets/data/card_attributions.json';
 
 enum AttributionKind { own, thirdParty }
@@ -41,6 +43,13 @@ class CardAttribution {
   final String? licenseUrl;
 
   bool get isOwn => kind == AttributionKind.own;
+
+  /// Holder shown after © for an own-work card. Most own photographs are by
+  /// Limitless Dreams s.r.o.; a card may name a different author (e.g. #77).
+  String get ownAuthor {
+    final name = (author ?? '').trim();
+    return name.isEmpty ? defaultOwnAuthor : name;
+  }
 
   bool get isShareAlike =>
       license.startsWith('CC BY-SA') || license == 'FAL';
@@ -163,12 +172,11 @@ String formatCardAttribution(
 }) {
   final id = '#${card.id}';
   if (card.isOwn) {
+    final owner = card.ownAuthor;
     return switch (languageCode) {
-      'en' =>
-        '$id · ${card.title} — original photograph © Limitless Dreams s.r.o.',
-      'de' => '$id · ${card.title} — eigenes Foto © Limitless Dreams s.r.o.',
-      _ =>
-        '$id · ${card.title} — vlastní fotografie © Limitless Dreams s.r.o.',
+      'en' => '$id · ${card.title} — original photograph © $owner',
+      'de' => '$id · ${card.title} — eigenes Foto © $owner',
+      _ => '$id · ${card.title} — vlastní fotografie © $owner',
     };
   }
 

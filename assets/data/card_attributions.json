@@ -660,11 +660,9 @@
     {
       "id": 77,
       "title": "Špindlerův Mlýn",
-      "kind": "thirdParty",
-      "author": "Ralf Roletschek",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:13-04-01-Spindlerův_Mlýn_v_noci_(RalfR)-17.jpg",
-      "license": "FAL",
-      "licenseUrl": "https://artlibre.org/licence/lal/en/"
+      "kind": "own",
+      "author": "Ondřej Haluza",
+      "license": "own"
     },
     {
       "id": 78,

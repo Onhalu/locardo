@@ -16,7 +16,7 @@ Licensed under the SIL Open Font License, Version 1.1. The full license is in `a
 
 ## Card illustrations
 
-The one hundred card illustrations in `assets/cards/c001.webp` … `c100.webp` are stylized drawings based on original photographs by Limitless Dreams s.r.o. and source photographs from Wikimedia Commons / Wikipedia. Per-card authors, source files and licenses are listed in `assets/data/card_attributions.json` and on the in-app **Zdroje a licence** screen. Derivative illustrations based on CC BY-SA works are shared under the same CC BY-SA license as listed for each card.
+The one hundred card illustrations in `assets/cards/c001.webp` … `c100.webp` are stylized drawings based on original photographs by Limitless Dreams s.r.o. and Ondřej Haluza (card 77) and source photographs from Wikimedia Commons / Wikipedia. Per-card authors, source files and licenses are listed in `assets/data/card_attributions.json` and on the in-app **Zdroje a licence** screen. Derivative illustrations based on CC BY-SA works are shared under the same CC BY-SA license as listed for each card.
 
 The opaque white paper was removed and the ink recoloured to Forest `#35483C` for display on the neutral card surface. Width is 512 px.
 
