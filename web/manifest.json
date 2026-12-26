@@ -5,7 +5,8 @@
     "display": "standalone",
     "background_color": "#F3EFE5",
     "theme_color": "#35483C",
-    "description": "Locardo – karetní hra",
+    "description": "Seřaď česká místa podle polohy a nadmořské výšky. Kolik tras zvládneš v řadě?",
+    "lang": "cs",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
