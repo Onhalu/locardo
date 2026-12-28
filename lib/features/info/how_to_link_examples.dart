@@ -1,4 +1,7 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../core/providers.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/brand_colors.dart';
@@ -188,13 +191,20 @@ class _LinkExampleCard extends StatelessWidget {
   }
 }
 
-class _MiniPlaceCard extends StatelessWidget {
+class _MiniPlaceCard extends ConsumerWidget {
   const _MiniPlaceCard({required this.place});
 
   final HowToExamplePlace place;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final cards = ref.watch(gameDataProvider).cards;
+    final match = cards.where((c) => c.id == place.id);
+    final name = match.isEmpty
+        ? place.name
+        : match.first.localizedName(
+            Localizations.localeOf(context).languageCode,
+          );
     return DecoratedBox(
       decoration: BoxDecoration(
         color: BrandColors.neutral,
@@ -225,7 +235,7 @@ class _MiniPlaceCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    place.name,
+                    name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: onest(

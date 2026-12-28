@@ -149,10 +149,32 @@ void main() {
             expect(tester.takeException(), isNull);
           }
 
-          expect(find.text('Milešovka'), findsOneWidget);
-          expect(find.text('Sněžka'), findsOneWidget);
-          expect(find.text('Lysá hora'), findsOneWidget);
-          expect(find.text('Bezděz'), findsOneWidget);
+          // Example places show the card name in the UI language.
+          final names = {
+            for (final place in [
+              howToCorrectFrom,
+              howToCorrectTo,
+              howToIncorrectFrom,
+              howToIncorrectTo,
+            ])
+              place.id: place.name,
+          };
+          final translations = jsonDecode(
+            File('assets/data/card_translations.json').readAsStringSync(),
+          ) as Map<String, dynamic>;
+          for (final entry in names.entries) {
+            final expected = locale.code == 'cs'
+                ? entry.value
+                : ((translations['${entry.key}']
+                              as Map<String, dynamic>)[locale.code]
+                          as Map<String, dynamic>)['nazev']
+                      as String;
+            expect(
+              find.text(expected),
+              findsOneWidget,
+              reason: 'card ${entry.key} in ${locale.code}',
+            );
+          }
           expect(find.text('Z1 · V2'), findsOneWidget);
           expect(find.text('Z3 · V3'), findsOneWidget);
           expect(find.text('Z4 · V3'), findsOneWidget);

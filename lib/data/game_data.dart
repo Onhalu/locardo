@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 
 import '../domain/game_card.dart';
 import 'card_parser.dart';
+import 'card_translation_parser.dart';
 import 'map_parser.dart';
 
 class GameData {
@@ -24,6 +25,15 @@ const cardsAsset = 'karetni_vyslap_karty.json';
 const coordinatesAsset = 'assets/data/card_coordinates.json';
 const regionsAsset = 'assets/data/cz_regions.json';
 
+/// Returns [cards] with EN/DE texts from [translations] attached.
+List<GameCard> attachCardTranslations(
+  List<GameCard> cards,
+  Map<int, Map<String, CardText>> translations,
+) => List.unmodifiable([
+  for (final card in cards)
+    card.withTranslations(translations[card.id] ?? const {}),
+]);
+
 /// Loads and validates everything the game needs. Throws [CardDataException]
 /// when the card data is invalid.
 Future<GameData> loadGameData(AssetBundle bundle) async {
@@ -32,6 +42,11 @@ Future<GameData> loadGameData(AssetBundle bundle) async {
     await bundle.loadString(coordinatesAsset),
   );
   final regions = parseRegions(await bundle.loadString(regionsAsset));
+  final translations = parseCardTranslations(
+    await bundle.loadString(cardTranslationsAsset),
+    cardIds: parsed.cards.map((c) => c.id),
+  );
+  final cards = attachCardTranslations(parsed.cards, translations);
 
   final missingCoordinates = parsed.cards
       .where((c) => !coordinates.containsKey(c.id))
@@ -50,7 +65,7 @@ Future<GameData> loadGameData(AssetBundle bundle) async {
       .toSet();
 
   return GameData(
-    cards: parsed.cards,
+    cards: cards,
     coordinates: coordinates,
     regions: regions,
     localImages: localImages,

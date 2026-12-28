@@ -492,7 +492,8 @@ class _RevealDetailsState extends ConsumerState<_RevealDetails> {
     final placeLines = [
       for (var i = 0; i < challenge.cards.length; i++)
         Text(
-          '${i + 1}. ${challenge.cards[i].name} – ${l10n.cardRegion(challenge.cards[i].region)}',
+          '${i + 1}. ${challenge.cards[i].localizedName(Localizations.localeOf(context).languageCode)} – '
+          '${l10n.cardRegion(challenge.cards[i].localizedRegion(Localizations.localeOf(context).languageCode))}',
           style: theme.textTheme.bodySmall,
         ),
     ];

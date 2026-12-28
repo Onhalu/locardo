@@ -816,12 +816,6 @@ abstract class AppLocalizations {
   /// **'Zajímavost'**
   String get cardFactTitle;
 
-  /// No description provided for @cardFactLanguage.
-  ///
-  /// In cs, this message translates to:
-  /// **'česky'**
-  String get cardFactLanguage;
-
   /// No description provided for @cardWiki.
   ///
   /// In cs, this message translates to:

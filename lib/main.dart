@@ -8,6 +8,7 @@ import 'core/providers.dart';
 import 'core/theme/brand_typography.dart';
 import 'data/card_attribution.dart';
 import 'data/card_parser.dart';
+import 'data/card_translation_parser.dart';
 import 'data/game_data.dart';
 
 Future<void> main() async {
@@ -26,6 +27,9 @@ Future<void> main() async {
     return;
   } on CardAttributionException catch (e) {
     runApp(_DataErrorApp([e.message]));
+    return;
+  } on CardTranslationException catch (e) {
+    runApp(_DataErrorApp(e.errors));
     return;
   }
   final preferences = await SharedPreferencesWithCache.create(
