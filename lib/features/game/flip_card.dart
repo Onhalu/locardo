@@ -108,7 +108,7 @@ class _FlipCardState extends State<FlipCard>
     return Semantics(
       button: true,
       label:
-          '${l10n.cardSemantics(widget.position, widget.card.name)}, ${l10n.typeName(widget.card.type)}',
+          '${l10n.cardSemantics(widget.position, widget.card.localizedName(Localizations.localeOf(context).languageCode))}, ${l10n.typeName(widget.card.type)}',
       hint: l10n.cardDetailHint,
       child: MouseRegion(
         cursor: SystemMouseCursors.click,

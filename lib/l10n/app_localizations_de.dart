@@ -442,9 +442,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cardFactTitle => 'Wissenswertes';
 
   @override
-  String get cardFactLanguage => 'Tschechisch';
-
-  @override
   String get cardWiki => 'Wikipedia';
 
   @override

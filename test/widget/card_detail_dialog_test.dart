@@ -57,13 +57,40 @@ void main() {
     expect(find.byKey(const Key('card-detail-dialog')), findsNothing);
   });
 
-  testWidgets('German detail marks the Czech fact', (tester) async {
+  testWidgets('German detail shows the translated fact without a Czech note', (
+    tester,
+  ) async {
     await pumpLocardo(tester, languageCode: 'de', openGame: true);
     await tester.tap(find.byKey(const Key('answer-yes')));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(FlipCard).first);
     await tester.pumpAndSettle();
-    expect(find.text('Tschechisch'), findsOneWidget);
+    final card = tester.widget<FlipCard>(find.byType(FlipCard).first).card;
+    expect(find.text('Tschechisch'), findsNothing);
     expect(find.text('Wissenswertes'), findsOneWidget);
+    expect(find.text(card.localizedFact('de')!), findsOneWidget);
+    expect(find.text(card.localizedName('de')), findsWidgets);
+    if (card.localizedFact('de') != card.fact) {
+      expect(find.text(card.fact!), findsNothing);
+    }
+  });
+
+  testWidgets('English detail shows the translated name, region and fact', (
+    tester,
+  ) async {
+    await pumpLocardo(
+      tester,
+      size: const Size(1280, 800),
+      languageCode: 'en',
+      openGame: true,
+    );
+    await tester.tap(find.byKey(const Key('answer-yes')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('game-card-1')));
+    await tester.pumpAndSettle();
+    final card = tester.widget<FlipCard>(find.byType(FlipCard).first).card;
+    expect(find.text('Czech'), findsNothing);
+    expect(find.text(card.localizedFact('en')!), findsOneWidget);
+    expect(find.textContaining(card.localizedRegion('en')), findsWidgets);
   });
 }

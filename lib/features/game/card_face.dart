@@ -94,7 +94,13 @@ class CardFrontFace extends StatelessWidget {
         builder: (context, constraints) {
           final width = constraints.maxWidth;
           final showCaption =
-              forceCaption == true && (card.caption?.isNotEmpty ?? false);
+              forceCaption == true &&
+              (card
+                      .localizedSubtitle(
+                        Localizations.localeOf(context).languageCode,
+                      )
+                      ?.isNotEmpty ??
+                  false);
           final large = width >= 220;
           final nameSize = detail
               ? 16.0
@@ -168,7 +174,9 @@ class CardFrontFace extends StatelessWidget {
                         const SizedBox(width: 7),
                         Flexible(
                           child: Text(
-                            card.name,
+                            card.localizedName(
+                              Localizations.localeOf(context).languageCode,
+                            ),
                             textAlign: TextAlign.start,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -184,7 +192,9 @@ class CardFrontFace extends StatelessWidget {
                     if (showCaption) ...[
                       const SizedBox(height: 2),
                       Text(
-                        card.caption!,
+                        card.localizedSubtitle(
+                          Localizations.localeOf(context).languageCode,
+                        )!,
                         textAlign: TextAlign.center,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -249,7 +259,9 @@ class CardBackFace extends StatelessWidget {
                   children: [
                     if (width >= 180) ...[
                       Text(
-                        card.name,
+                        card.localizedName(
+                          Localizations.localeOf(context).languageCode,
+                        ),
                         textAlign: TextAlign.center,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -271,7 +283,9 @@ class CardBackFace extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      card.region,
+                      card.localizedRegion(
+                        Localizations.localeOf(context).languageCode,
+                      ),
                       textAlign: TextAlign.center,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,

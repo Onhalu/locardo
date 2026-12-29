@@ -438,9 +438,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardFactTitle => 'Did you know';
 
   @override
-  String get cardFactLanguage => 'Czech';
-
-  @override
   String get cardWiki => 'Wikipedia';
 
   @override

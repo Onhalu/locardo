@@ -12,7 +12,7 @@ import 'game_controller.dart';
 import 'open_link.dart';
 
 /// Enlarged card. Before the answer only the front is shown. After the
-/// answer the zone, elevation, region, metres and the Czech fact appear.
+/// answer the zone, elevation, region, metres and the fact appear.
 class CardDetailDialog extends ConsumerStatefulWidget {
   const CardDetailDialog({
     super.key,
@@ -42,7 +42,6 @@ class _CardDetailDialogState extends ConsumerState<CardDetailDialog> {
       });
     }
     final media = MediaQuery.sizeOf(context);
-    final czechFact = Localizations.localeOf(context).languageCode != 'cs';
     final dialogWidth = math.min(520.0, media.width - 32);
     final verticalChrome = revealed ? 220.0 : 88.0;
     final cardWidth = [
@@ -119,7 +118,11 @@ class _CardDetailDialogState extends ConsumerState<CardDetailDialog> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          l10n.cardRegion(widget.card.region),
+                          l10n.cardRegion(
+                            widget.card.localizedRegion(
+                              Localizations.localeOf(context).languageCode,
+                            ),
+                          ),
                           textAlign: TextAlign.center,
                           style: onest(fontSize: 15),
                         ),
@@ -141,33 +144,13 @@ class _CardDetailDialogState extends ConsumerState<CardDetailDialog> {
                                   weight: FontWeight.w600,
                                 ),
                               ),
-                              if (czechFact) ...[
-                                const SizedBox(width: 8),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 2,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: BrandColors.beige,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Text(
-                                    l10n.cardFactLanguage,
-                                    style: onest(
-                                      fontSize: 12,
-                                      weight: FontWeight.w600,
-                                      height: 1.2,
-                                    ),
-                                  ),
-                                ),
-                              ],
                             ],
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            widget.card.fact!,
-                            locale: const Locale('cs'),
+                            widget.card.localizedFact(
+                              Localizations.localeOf(context).languageCode,
+                            )!,
                             style: onest(fontSize: 15, height: 1.4),
                           ),
                         ],

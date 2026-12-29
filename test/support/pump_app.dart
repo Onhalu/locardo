@@ -8,6 +8,7 @@ import 'package:locardo/core/game_config.dart';
 import 'package:locardo/core/providers.dart';
 import 'package:locardo/data/card_attribution.dart';
 import 'package:locardo/data/card_parser.dart';
+import 'package:locardo/data/card_translation_parser.dart';
 import 'package:locardo/data/game_data.dart';
 import 'package:locardo/data/map_parser.dart';
 import 'package:locardo/services/analytics_service.dart';
@@ -111,9 +112,17 @@ Future<void> pumpLocardo(
   if (languageCode != null) {
     await preferences.setString(localeKey, languageCode);
   }
+  final parsedCards = parseCards(
+    File('karetni_vyslap_karty.json').readAsStringSync(),
+  ).cards;
   final data = GameData(
-    cards: parseCards(File('karetni_vyslap_karty.json').readAsStringSync())
-        .cards,
+    cards: attachCardTranslations(
+      parsedCards,
+      parseCardTranslations(
+        File(cardTranslationsAsset).readAsStringSync(),
+        cardIds: parsedCards.map((c) => c.id),
+      ),
+    ),
     coordinates: parseCoordinates(File(coordinatesAsset).readAsStringSync()),
     regions: parseRegions(File(regionsAsset).readAsStringSync()),
     localImages: const {},

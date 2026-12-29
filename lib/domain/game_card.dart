@@ -43,6 +43,24 @@ enum CardType {
   }
 }
 
+/// Translated card texts for one language (assets/data/card_translations.json).
+class CardText {
+  const CardText({
+    required this.name,
+    required this.region,
+    this.caption,
+    this.fact,
+  });
+
+  final String name;
+  final String region;
+  final String? caption;
+  final String? fact;
+}
+
+/// Language codes that have card translations besides Czech.
+const translatedCardLanguages = ['en', 'de'];
+
 class GameCard implements Profiled {
   const GameCard({
     required this.id,
@@ -56,15 +74,20 @@ class GameCard implements Profiled {
     this.fact,
     this.wikiUrl,
     this.imageUrl,
+    this.translations = const {},
   });
 
   final int id;
+
+  /// Czech name from karetni_vyslap_karty.json.
   final String name;
   final CardType type;
   @override
   final int zone;
   @override
   final int elevation;
+
+  /// Czech region name; also the key used to match map shapes.
   final String region;
   final String? caption;
   final int? elevationMeters;
@@ -72,10 +95,57 @@ class GameCard implements Profiled {
   final String? wikiUrl;
   final String? imageUrl;
 
+  /// Card texts by language code (en, de). Empty when not loaded.
+  final Map<String, CardText> translations;
+
   Profile get profile => Profile(zone, elevation);
 
   /// Locally bundled illustration (downloaded by `tool/fetch_card_images.dart`).
   String get assetPath => 'assets/cards/c${id.toString().padLeft(3, '0')}.webp';
+
+  CardText? _text(String languageCode) =>
+      languageCode == 'cs' ? null : translations[languageCode];
+
+  String _pick(String? translated, String czech) =>
+      translated != null && translated.trim().isNotEmpty ? translated : czech;
+
+  /// Card title in [languageCode], falling back to Czech.
+  String localizedName(String languageCode) =>
+      _pick(_text(languageCode)?.name, name);
+
+  /// Short subtitle in [languageCode], falling back to Czech.
+  String? localizedSubtitle(String languageCode) {
+    final translated = _text(languageCode)?.caption;
+    if (translated != null && translated.trim().isNotEmpty) return translated;
+    return caption;
+  }
+
+  /// Region name in [languageCode], falling back to Czech.
+  String localizedRegion(String languageCode) =>
+      _pick(_text(languageCode)?.region, region);
+
+  /// Fact text in [languageCode], falling back to Czech.
+  String? localizedFact(String languageCode) {
+    final translated = _text(languageCode)?.fact;
+    if (translated != null && translated.trim().isNotEmpty) return translated;
+    return fact;
+  }
+
+  /// Copy of this card with [translations] attached.
+  GameCard withTranslations(Map<String, CardText> translations) => GameCard(
+    id: id,
+    name: name,
+    type: type,
+    zone: zone,
+    elevation: elevation,
+    region: region,
+    caption: caption,
+    elevationMeters: elevationMeters,
+    fact: fact,
+    wikiUrl: wikiUrl,
+    imageUrl: imageUrl,
+    translations: translations,
+  );
 
   @override
   bool operator ==(Object other) => other is GameCard && other.id == id;

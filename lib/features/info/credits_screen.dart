@@ -6,6 +6,7 @@ import '../../core/providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../data/card_attribution.dart';
+import '../../domain/game_card.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/analytics_service.dart';
 import '../../shared/widgets/site_footer.dart';
@@ -49,7 +50,13 @@ class _CreditsScreenState extends ConsumerState<CreditsScreen> {
         bottom: false,
         child: Column(
           children: [
-            Expanded(child: _CreditsBody(cards: cards, search: _search)),
+            Expanded(
+              child: _CreditsBody(
+                cards: cards,
+                gameCards: ref.watch(gameDataProvider).cards,
+                search: _search,
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 10),
               child: Align(
@@ -88,14 +95,23 @@ class _CreditsScreenState extends ConsumerState<CreditsScreen> {
 }
 
 class _CreditsBody extends StatelessWidget {
-  const _CreditsBody({required this.cards, required this.search});
+  const _CreditsBody({
+    required this.cards,
+    required this.gameCards,
+    required this.search,
+  });
 
   final List<CardAttribution> cards;
+  final List<GameCard> gameCards;
   final TextEditingController search;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final language = Localizations.localeOf(context).languageCode;
+    final titles = {
+      for (final card in gameCards) card.id: card.localizedName(language),
+    };
     final query = search.text.trim().toLowerCase();
     final visible = query.isEmpty
         ? cards
@@ -104,6 +120,7 @@ class _CreditsBody extends StatelessWidget {
               '${card.id}',
               '#${card.id}',
               card.title,
+              titles[card.id] ?? '',
               card.author ?? '',
               card.license,
             ].join(' ').toLowerCase();
@@ -158,7 +175,8 @@ class _CreditsBody extends StatelessWidget {
                   child: Text(l10n.creditsSearchEmpty),
                 )
               else
-                for (final card in visible) _CreditTile(card: card),
+                for (final card in visible)
+                  _CreditTile(card: card, title: titles[card.id] ?? card.title),
             ],
           ),
         ),
@@ -195,9 +213,12 @@ class _IntroParagraph extends StatelessWidget {
 }
 
 class _CreditTile extends StatelessWidget {
-  const _CreditTile({required this.card});
+  const _CreditTile({required this.card, required this.title});
 
   final CardAttribution card;
+
+  /// Card name in the current UI language.
+  final String title;
 
   @override
   Widget build(BuildContext context) {
@@ -212,15 +233,20 @@ class _CreditTile extends StatelessWidget {
         border: Border.all(color: BrandColors.beige),
         borderRadius: BorderRadius.circular(10),
       ),
-      child: _AttributionText(card: card, l10n: l10n),
+      child: _AttributionText(card: card, title: title, l10n: l10n),
     );
   }
 }
 
 class _AttributionText extends StatelessWidget {
-  const _AttributionText({required this.card, required this.l10n});
+  const _AttributionText({
+    required this.card,
+    required this.title,
+    required this.l10n,
+  });
 
   final CardAttribution card;
+  final String title;
   final AppLocalizations l10n;
 
   @override
@@ -228,7 +254,7 @@ class _AttributionText extends StatelessWidget {
     final style = onest(fontSize: 14, height: 1.35);
     if (card.isOwn) {
       return Text(
-        '#${card.id} · ${card.title} — '
+        '#${card.id} · $title — '
         '${l10n.creditsOwnPhoto.replaceFirst(defaultOwnAuthor, card.ownAuthor)}',
         style: style,
       );
@@ -242,7 +268,7 @@ class _AttributionText extends StatelessWidget {
       wikipedia: l10n.cardWiki,
     );
     final children = <InlineSpan>[
-      TextSpan(text: '#${card.id} · ${card.title} — ${l10n.creditsPhotoLabel} '),
+      TextSpan(text: '#${card.id} · $title — ${l10n.creditsPhotoLabel} '),
       TextSpan(text: '$author, '),
       _linkSpan(source, card.sourceUrl!),
       const TextSpan(text: ', '),
