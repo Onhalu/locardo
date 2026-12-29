@@ -154,7 +154,7 @@ abstract class AppLocalizations {
   /// No description provided for @questionHint.
   ///
   /// In cs, this message translates to:
-  /// **'Od západu na východ, bez skoku mezi nížinou a horami.'**
+  /// **'Od západu na východ,\nbez skoku mezi nížinou a horami.'**
   String get questionHint;
 
   /// No description provided for @gameHowToPlayOpen.

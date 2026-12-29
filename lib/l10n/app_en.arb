@@ -9,7 +9,7 @@
   "bestScore": "Personal best: {score}",
   "streakLabel": "Streak: {score}",
   "questionPromptTwo": "Is the route heading east correctly?",
-  "questionHint": "From west to east, without jumping between lowlands and mountains.",
+  "questionHint": "From west to east,\nwithout jumping between lowlands and mountains.",
   "gameHowToPlayOpen": "Open How to play",
   "questionPromptThree": "Is the middle location correct?",
   "answerCorrect": "Correct",

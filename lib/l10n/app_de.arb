@@ -9,7 +9,7 @@
   "bestScore": "Persönlicher Rekord: {score}",
   "streakLabel": "Serie: {score}",
   "questionPromptTwo": "Führt die Route richtig nach Osten?",
-  "questionHint": "Von Westen nach Osten, ohne Sprung zwischen Tiefland und Gebirge.",
+  "questionHint": "Von Westen nach Osten,\nohne Sprung zwischen Tiefland und Gebirge.",
   "gameHowToPlayOpen": "Spielanleitung öffnen",
   "questionPromptThree": "Ist der mittlere Ort richtig?",
   "answerCorrect": "Richtig",

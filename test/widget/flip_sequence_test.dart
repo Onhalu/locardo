@@ -1,12 +1,13 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:locardo/features/map/cz_map.dart';
 
 import '../support/pump_app.dart';
 
 bool _rotated(Matrix4 matrix) => (matrix.storage[0] - 1).abs() > 0.05;
 
 void main() {
-  testWidgets('cards turn in order and markers wait for the second card', (
+  testWidgets('cards turn in order and no markers appear after the reveal', (
     tester,
   ) async {
     await pumpLocardo(
@@ -37,7 +38,13 @@ void main() {
     final settled =
         find.bySemanticsLabel('v pořádku').evaluate().length +
         find.bySemanticsLabel('porušení pravidla').evaluate().length;
-    expect(settled, greaterThanOrEqualTo(1));
+    expect(settled, 0);
+    expect(find.byKey(const Key('transition-1-2')), findsNothing);
+    expect(find.byKey(const Key('transition-2-3')), findsNothing);
+    expect(find.byType(CzMap), findsOneWidget);
+    for (var i = 1; i <= 3; i++) {
+      expect(find.byKey(Key('order-badge-$i')), findsOneWidget);
+    }
   });
 
   testWidgets('reduce motion fades without a 3D turn', (tester) async {

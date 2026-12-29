@@ -225,13 +225,13 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
+                  LivesHearts(lives: state.lives, maxLives: config.maxLives),
+                  const SizedBox(width: 4),
                   GameHelpButton(
                     key: const Key('game-how-to-play'),
                     label: l10n.gameHowToPlayOpen,
                     onPressed: _openHelp,
                   ),
-                  const SizedBox(width: 4),
-                  LivesHearts(lives: state.lives, maxLives: config.maxLives),
                 ],
               ),
             ),
@@ -341,11 +341,7 @@ class _RoundViewState extends ConsumerState<_RoundView> {
                   ),
                   const SizedBox(height: questionHintGap),
                   Text(
-                    displayQuestionHint(
-                      hint: l10n.questionHint,
-                      maxWidth: innerWidth,
-                      textScaler: textScaler,
-                    ),
+                    l10n.questionHint,
                     key: const Key('question-hint'),
                     textAlign: TextAlign.center,
                     style: questionHintStyle,

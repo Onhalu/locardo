@@ -42,7 +42,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get questionHint =>
-      'From west to east, without jumping between lowlands and mountains.';
+      'From west to east,\nwithout jumping between lowlands and mountains.';
 
   @override
   String get gameHowToPlayOpen => 'Open How to play';

@@ -11,7 +11,7 @@
   "streakLabel": "Série: {score}",
   "@streakLabel": {"placeholders": {"score": {"type": "int"}}},
   "questionPromptTwo": "Vede trasa správně na východ?",
-  "questionHint": "Od západu na východ, bez skoku mezi nížinou a horami.",
+  "questionHint": "Od západu na východ,\nbez skoku mezi nížinou a horami.",
   "gameHowToPlayOpen": "Otevřít Jak hrát",
   "questionPromptThree": "Je prostřední lokace správně?",
   "answerCorrect": "Správně",

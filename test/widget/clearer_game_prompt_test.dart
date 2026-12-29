@@ -95,8 +95,8 @@ void main() {
               expect(question, findsOneWidget);
               expect(hint, findsOneWidget);
               expect(
-                tester.widget<Text>(hint).data!.replaceAll('\n', ' '),
-                entry.value[2],
+                tester.widget<Text>(hint).data,
+                entry.value[2].replaceFirst(', ', ',\n'),
               );
               final qRect = tester.getRect(question);
               final hRect = tester.getRect(hint);
@@ -121,9 +121,11 @@ void main() {
               expect(helpRect.width, greaterThanOrEqualTo(44));
               expect(helpRect.height, greaterThanOrEqualTo(44));
               expect(helpRect.left, greaterThanOrEqualTo(0));
-              expect(hearts.right, lessThanOrEqualTo(size.width));
+              expect(hearts.left, greaterThanOrEqualTo(0));
+              expect(helpRect.right, lessThanOrEqualTo(size.width));
               expect(helpRect.bottom, lessThanOrEqualTo(footer.top));
-              expect(hearts.left - helpRect.right, inInclusiveRange(0, 12));
+              expect(helpRect.left - hearts.right, inInclusiveRange(0, 12));
+              expect(size.width - helpRect.right, closeTo(12, 0.5));
               expect(find.byTooltip(entry.value[3]), findsOneWidget);
               final node = tester.getSemantics(
                 find.byWidgetPredicate(
@@ -136,6 +138,8 @@ void main() {
               final count = three ? 3 : 2;
               for (var i = 1; i <= count; i++) {
                 final card = tester.getRect(find.byKey(Key('game-card-$i')));
+                expect(find.byKey(Key('order-badge-$i')), findsOneWidget);
+                expect(find.byKey(Key('transition-$i-${i + 1}')), findsNothing);
                 expect(card.top, greaterThanOrEqualTo(hRect.bottom - 0.5));
                 expect(card.overlaps(helpRect), isFalse);
               }

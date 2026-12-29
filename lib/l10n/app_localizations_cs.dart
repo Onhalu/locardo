@@ -42,7 +42,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get questionHint =>
-      'Od západu na východ, bez skoku mezi nížinou a horami.';
+      'Od západu na východ,\nbez skoku mezi nížinou a horami.';
 
   @override
   String get gameHowToPlayOpen => 'Otevřít Jak hrát';

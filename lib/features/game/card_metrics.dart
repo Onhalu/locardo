@@ -195,13 +195,8 @@ double measureQuestionHeight({
     ellipsis: '…',
   )..layout(maxWidth: maxWidth);
   if (hint != null) {
-    final displayed = displayQuestionHint(
-      hint: hint,
-      maxWidth: maxWidth,
-      textScaler: textScaler,
-    );
     final hintPainter = TextPainter(
-      text: TextSpan(text: displayed, style: questionHintStyle),
+      text: TextSpan(text: hint, style: questionHintStyle),
       textAlign: TextAlign.center,
       textDirection: TextDirection.ltr,
       textScaler: textScaler,
@@ -218,25 +213,6 @@ double measureQuestionHeight({
 
 TextStyle get questionTextStyle =>
     onest(fontSize: 20, weight: FontWeight.w700, height: 1.2);
-
-/// Breaks a wrapped hint at the comma between its two rules.
-String displayQuestionHint({
-  required String hint,
-  required double maxWidth,
-  required TextScaler textScaler,
-}) {
-  final painter = TextPainter(
-    text: TextSpan(text: hint, style: questionHintStyle),
-    textDirection: TextDirection.ltr,
-    textScaler: textScaler,
-    maxLines: 1,
-  )..layout(maxWidth: maxWidth);
-  final wraps = painter.didExceedMaxLines;
-  painter.dispose();
-  final comma = hint.indexOf(', ');
-  if (!wraps || comma < 0) return hint;
-  return hint.replaceFirst(', ', ',\n');
-}
 
 TextStyle get questionHintStyle =>
     onest(fontSize: 14, color: BrandColors.bark, height: 1.25);
