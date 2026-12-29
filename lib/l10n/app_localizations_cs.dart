@@ -38,7 +38,14 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get questionPromptTwo => 'Jsou lokace seřazené správně?';
+  String get questionPromptTwo => 'Vede trasa správně na východ?';
+
+  @override
+  String get questionHint =>
+      'Od západu na východ, bez skoku mezi nížinou a horami.';
+
+  @override
+  String get gameHowToPlayOpen => 'Otevřít Jak hrát';
 
   @override
   String get questionPromptThree => 'Je prostřední lokace správně?';
@@ -468,7 +475,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get howToCard1Flow =>
-      'Začínáš dvojicí karet a otázkou „Jsou lokace seřazené správně?“. Od série 10 přichází pyramida tří karet a otázka „Je prostřední lokace správně?“. Klepnutím libovolnou kartu přiblížíš. Po odhalení se na rubu dozvíš zónu, výšku a krátkou zajímavost.';
+      'Začínáš dvojicí karet a otázkou „Vede trasa správně na východ?“. Od série 10 přichází pyramida tří karet a otázka „Je prostřední lokace správně?“. Klepnutím libovolnou kartu přiblížíš. Po odhalení se na rubu dozvíš zónu, výšku a krátkou zajímavost.';
 
   @override
   String get howToCard2Title => 'Kódy na rubu karty';

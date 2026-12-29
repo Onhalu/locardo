@@ -14,6 +14,8 @@ class GameShortcuts extends StatelessWidget {
     required this.onAdvance,
     required this.onReplay,
     required this.child,
+    this.enabled = true,
+    this.focusNode,
   });
 
   final GamePhase phase;
@@ -22,6 +24,8 @@ class GameShortcuts extends StatelessWidget {
   final VoidCallback onAdvance;
   final VoidCallback onReplay;
   final Widget child;
+  final bool enabled;
+  final FocusNode? focusNode;
 
   Map<ShortcutActivator, VoidCallback> get _bindings => switch (phase) {
     GamePhase.deciding => {
@@ -44,8 +48,14 @@ class GameShortcuts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CallbackShortcuts(
-      bindings: _bindings,
-      child: Focus(key: const Key('game-focus'), autofocus: true, child: child),
+      bindings: enabled ? _bindings : const <ShortcutActivator, VoidCallback>{},
+      child: Focus(
+        key: const Key('game-focus'),
+        focusNode: focusNode,
+        autofocus: true,
+        canRequestFocus: enabled,
+        child: child,
+      ),
     );
   }
 }

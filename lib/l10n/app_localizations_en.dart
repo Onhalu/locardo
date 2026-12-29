@@ -38,7 +38,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get questionPromptTwo => 'Are the locations ordered correctly?';
+  String get questionPromptTwo => 'Is the route heading east correctly?';
+
+  @override
+  String get questionHint =>
+      'From west to east, without jumping between lowlands and mountains.';
+
+  @override
+  String get gameHowToPlayOpen => 'Open How to play';
 
   @override
   String get questionPromptThree => 'Is the middle location correct?';
@@ -467,7 +474,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howToCard1Flow =>
-      'You start with a pair of cards and the question “Are the locations ordered correctly?”. From a streak of 10, a three-card pyramid appears and the question becomes “Is the middle location correct?”. Tap any card to zoom in. After the reveal, the back shows the zone, the elevation and a short fun fact.';
+      'You start with a pair of cards and the question “Is the route heading east correctly?”. From a streak of 10, a three-card pyramid appears and the question becomes “Is the middle location correct?”. Tap any card to zoom in. After the reveal, the back shows the zone, the elevation and a short fun fact.';
 
   @override
   String get howToCard2Title => 'Codes on the back of a card';

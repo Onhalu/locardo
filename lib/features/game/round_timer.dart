@@ -92,6 +92,15 @@ class RoundTimerController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void resume() {
+    if (_disposed || !_paused) return;
+    _cancelTicker();
+    _running = true;
+    _paused = false;
+    _armTicker();
+    notifyListeners();
+  }
+
   void resetAndStart() => start();
 
   void stop() {
