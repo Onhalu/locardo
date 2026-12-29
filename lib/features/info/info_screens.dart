@@ -81,7 +81,10 @@ class _VyslapniParagraph extends StatelessWidget {
 }
 
 class HowToPlayScreen extends StatelessWidget {
-  const HowToPlayScreen({super.key});
+  const HowToPlayScreen({super.key, this.onBack});
+
+  /// Set when opened from a running game, to return to that same game.
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
@@ -89,7 +92,7 @@ class HowToPlayScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.howToPlayTitle),
-        leading: BackButton(onPressed: () => context.go('/')),
+        leading: BackButton(onPressed: onBack ?? () => context.go('/')),
       ),
       body: const SafeArea(bottom: false, child: HowToCarousel()),
       bottomNavigationBar: const SiteFooter(),

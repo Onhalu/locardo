@@ -20,8 +20,11 @@ void main() {
 
       expect(find.byType(FlipCard), findsNWidgets(3));
       expect(find.text('Je prostřední lokace správně?'), findsOneWidget);
-      expect(find.text('1 → 2'), findsOneWidget);
-      expect(find.text('2 → 3'), findsOneWidget);
+      expect(find.textContaining('1 → 2'), findsNothing);
+      expect(find.textContaining('2 → 3'), findsNothing);
+      for (var i = 1; i <= 3; i++) {
+        expect(find.byKey(Key('order-badge-$i')), findsOneWidget);
+      }
 
       final first = tester.getRect(find.byKey(const Key('game-card-1')));
       final second = tester.getRect(find.byKey(const Key('game-card-2')));
@@ -39,8 +42,11 @@ void main() {
   ) async {
     await pumpLocardo(tester, openGame: true);
     expect(find.byType(FlipCard), findsNWidgets(2));
-    expect(find.text('Jsou lokace seřazené správně?'), findsOneWidget);
-    expect(find.text('1 → 2'), findsOneWidget);
+    expect(find.text('Vede trasa správně na východ?'), findsOneWidget);
+    expect(find.textContaining('1 → 2'), findsNothing);
+    for (var i = 1; i <= 2; i++) {
+      expect(find.byKey(Key('order-badge-$i')), findsOneWidget);
+    }
     final first = tester.getRect(find.byKey(const Key('game-card-1')));
     final second = tester.getRect(find.byKey(const Key('game-card-2')));
     expect(second.center.dx, greaterThan(first.center.dx));
@@ -59,6 +65,6 @@ void main() {
 
   testWidgets('English two-card question', (tester) async {
     await pumpLocardo(tester, languageCode: 'en', openGame: true);
-    expect(find.text('Are the locations ordered correctly?'), findsOneWidget);
+    expect(find.text('Is the route heading east correctly?'), findsOneWidget);
   });
 }

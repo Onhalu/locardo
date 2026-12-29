@@ -148,8 +148,20 @@ abstract class AppLocalizations {
   /// No description provided for @questionPromptTwo.
   ///
   /// In cs, this message translates to:
-  /// **'Jsou lokace seřazené správně?'**
+  /// **'Vede trasa správně na východ?'**
   String get questionPromptTwo;
+
+  /// No description provided for @questionHint.
+  ///
+  /// In cs, this message translates to:
+  /// **'Od západu na východ,\nbez skoku mezi nížinou a horami.'**
+  String get questionHint;
+
+  /// No description provided for @gameHowToPlayOpen.
+  ///
+  /// In cs, this message translates to:
+  /// **'Otevřít Jak hrát'**
+  String get gameHowToPlayOpen;
 
   /// No description provided for @questionPromptThree.
   ///
@@ -873,7 +885,7 @@ abstract class AppLocalizations {
   /// No description provided for @howToCard1Flow.
   ///
   /// In cs, this message translates to:
-  /// **'Začínáš dvojicí karet a otázkou „Jsou lokace seřazené správně?“. Od série 10 přichází pyramida tří karet a otázka „Je prostřední lokace správně?“. Klepnutím libovolnou kartu přiblížíš. Po odhalení se na rubu dozvíš zónu, výšku a krátkou zajímavost.'**
+  /// **'Začínáš dvojicí karet a otázkou „Vede trasa správně na východ?“. Od série 10 přichází pyramida tří karet a otázka „Je prostřední lokace správně?“. Klepnutím libovolnou kartu přiblížíš. Po odhalení se na rubu dozvíš zónu, výšku a krátkou zajímavost.'**
   String get howToCard1Flow;
 
   /// No description provided for @howToCard2Title.

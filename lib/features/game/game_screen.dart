@@ -13,11 +13,13 @@ import '../../shared/widgets/locardo_button.dart';
 import '../../shared/widgets/mark_glyph.dart';
 import '../../shared/widgets/site_footer.dart';
 import '../../shared/widgets/streak_chip.dart';
+import '../info/info_screens.dart';
 import '../map/cz_map.dart';
 import 'card_metrics.dart';
 import 'card_row.dart';
 import 'confetti_overlay.dart';
 import 'game_controller.dart';
+import 'game_help_button.dart';
 import 'game_over_view.dart';
 import 'game_shortcuts.dart';
 import 'lives_hearts.dart';
@@ -38,6 +40,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   int _seenScore = 0;
   GamePhase? _seenPhase;
   String? _seenRoundKey;
+  bool _helpOpen = false;
+  final FocusNode _gameFocus = FocusNode(debugLabel: 'game');
 
   @override
   void initState() {
@@ -54,6 +58,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   @override
   void dispose() {
     _timer.dispose();
+    _gameFocus.dispose();
     super.dispose();
   }
 
@@ -70,6 +75,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       if (!_timer.isActive || roundChanged || phaseChanged) {
         _timer.start();
       }
+      if (_helpOpen) _timer.pause();
     } else if (state.phase == GamePhase.revealed && _timer.isRunning) {
       _timer.pause();
     } else if (state.phase != GamePhase.deciding &&
@@ -78,6 +84,33 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     } else if (!timed && _timer.isActive) {
       _timer.stop();
     }
+  }
+
+  Future<void> _openHelp() async {
+    if (_helpOpen) return;
+    setState(() => _helpOpen = true);
+    _timer.pause();
+    await Navigator.of(context, rootNavigator: true).push<void>(
+      MaterialPageRoute<void>(
+        builder: (routeContext) => HowToPlayScreen(
+          onBack: () {
+            if (ModalRoute.of(routeContext)?.isCurrent ?? false) {
+              Navigator.of(routeContext).pop();
+            }
+          },
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(() => _helpOpen = false);
+    final state = ref.read(gameControllerProvider);
+    _syncTimer(state);
+    if (state.phase == GamePhase.deciding && _timer.isPaused) {
+      _timer.resume();
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_helpOpen) _gameFocus.requestFocus();
+    });
   }
 
   void _syncConfetti(GameState state) {
@@ -105,9 +138,17 @@ class _GameScreenState extends ConsumerState<GameScreen> {
 
     return GameShortcuts(
       phase: state.phase,
-      onYes: () => controller.answer(true),
-      onNo: () => controller.answer(false),
-      onAdvance: controller.next,
+      enabled: !_helpOpen,
+      focusNode: _gameFocus,
+      onYes: () {
+        if (!_helpOpen) controller.answer(true);
+      },
+      onNo: () {
+        if (!_helpOpen) controller.answer(false);
+      },
+      onAdvance: () {
+        if (!_helpOpen) controller.next();
+      },
       onReplay: () {
         final gameOver = _gameOverKey.currentState;
         if (gameOver != null) {
@@ -180,7 +221,19 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             Positioned(
               right: 12,
               bottom: footerReserve,
-              child: LivesHearts(lives: state.lives, maxLives: config.maxLives),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  LivesHearts(lives: state.lives, maxLives: config.maxLives),
+                  const SizedBox(width: 4),
+                  GameHelpButton(
+                    key: const Key('game-how-to-play'),
+                    label: l10n.gameHowToPlayOpen,
+                    onPressed: _openHelp,
+                  ),
+                ],
+              ),
             ),
           Positioned.fill(child: ConfettiOverlay(burstId: _confettiBurst)),
         ],
@@ -231,6 +284,7 @@ class _RoundViewState extends ConsumerState<_RoundView> {
         );
         final questionHeight = measureQuestionHeight(
           question: prompt,
+          hint: revealed ? null : l10n.questionHint,
           maxWidth: innerWidth,
           textScaler: textScaler,
         );
@@ -275,12 +329,24 @@ class _RoundViewState extends ConsumerState<_RoundView> {
               );
         final header = revealed
             ? _ResultBanner(state: state)
-            : Text(
-                prompt,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: questionTextStyle,
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    prompt,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: questionTextStyle,
+                  ),
+                  const SizedBox(height: questionHintGap),
+                  Text(
+                    l10n.questionHint,
+                    key: const Key('question-hint'),
+                    textAlign: TextAlign.center,
+                    style: questionHintStyle,
+                  ),
+                ],
               );
 
         if (revealed && wideReveal) {
@@ -337,8 +403,33 @@ class _RoundViewState extends ConsumerState<_RoundView> {
           );
         }
 
+        final lives = ref.watch(gameConfigProvider).maxLives;
+        // Right margin + help button + gap + hearts, with a small allowance
+        // for the hearts' border.
+        final controlsWidth =
+            12 +
+            GameHelpButton.touchSize +
+            4 +
+            lives * LivesHearts.heartSize +
+            (lives > 0 ? (lives - 1) * LivesHearts.gap : 0) +
+            22;
+        final shiftAnswers =
+            CardMetrics.narrowBottomControls(viewport.width) &&
+            !CardMetrics.stackedBottomControls(
+              viewport.width,
+              constraints.maxHeight,
+            );
+
         return Padding(
-          padding: EdgeInsets.fromLTRB(pad, topPad, pad, bottomPad),
+          padding: EdgeInsets.fromLTRB(
+            pad,
+            topPad,
+            pad,
+            CardMetrics.decidingBottomPaddingFor(
+              viewport.width,
+              constraints.maxHeight,
+            ),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -346,7 +437,14 @@ class _RoundViewState extends ConsumerState<_RoundView> {
               SizedBox(height: questionGap),
               Expanded(child: Center(child: cards)),
               SizedBox(height: answerGap),
-              Center(child: answers),
+              shiftAnswers
+                  ? Padding(
+                      padding: EdgeInsets.only(
+                        right: (controlsWidth - pad).clamp(0.0, double.infinity),
+                      ),
+                      child: Center(child: answers),
+                    )
+                  : Center(child: answers),
             ],
           ),
         );

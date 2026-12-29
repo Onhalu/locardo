@@ -38,7 +38,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get questionPromptTwo => 'Sind die Orte richtig geordnet?';
+  String get questionPromptTwo => 'Führt die Route richtig nach Osten?';
+
+  @override
+  String get questionHint =>
+      'Von Westen nach Osten,\nohne Sprung zwischen Tiefland und Gebirge.';
+
+  @override
+  String get gameHowToPlayOpen => 'Spielanleitung öffnen';
 
   @override
   String get questionPromptThree => 'Ist der mittlere Ort richtig?';
@@ -471,7 +478,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get howToCard1Flow =>
-      'Du beginnst mit einem Kartenpaar und der Frage „Sind die Orte richtig geordnet?“. Ab Serie 10 kommt eine Pyramide aus drei Karten und die Frage „Ist der mittlere Ort richtig?“. Tippe eine Karte an, um sie zu vergrößern. Nach dem Aufdecken zeigen die Rückseite Zone, Höhe und eine kurze Wissenswertes-Notiz.';
+      'Du beginnst mit einem Kartenpaar und der Frage „Führt die Route richtig nach Osten?“. Ab Serie 10 kommt eine Pyramide aus drei Karten und die Frage „Ist der mittlere Ort richtig?“. Tippe eine Karte an, um sie zu vergrößern. Nach dem Aufdecken zeigen die Rückseite Zone, Höhe und eine kurze Wissenswertes-Notiz.';
 
   @override
   String get howToCard2Title => 'Codes auf der Kartenrückseite';
