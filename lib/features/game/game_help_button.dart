@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/brand_colors.dart';
 
-/// Vector info button beside the lives that opens How to play.
+/// Vector info button in the top bar that opens How to play.
 class GameHelpButton extends StatelessWidget {
   const GameHelpButton({
     super.key,
@@ -13,7 +13,7 @@ class GameHelpButton extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
 
-  static const touchSize = 48.0;
+  static const touchSize = 44.0;
 
   @override
   Widget build(BuildContext context) {
@@ -35,8 +35,9 @@ class GameHelpButton extends StatelessWidget {
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
         icon: const SizedBox(
-          width: 40,
-          height: 40,
+          key: Key('game-how-to-play-icon'),
+          width: 24,
+          height: 24,
           child: CustomPaint(painter: _InfoPainter()),
         ),
       ),
@@ -51,28 +52,23 @@ class _InfoPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final side = size.shortestSide;
     final center = size.center(Offset.zero);
-    final fill = Paint()
-      ..color = BrandColors.cream.withValues(alpha: 0.92)
-      ..isAntiAlias = true;
-    canvas.drawCircle(center, side / 2, fill);
-
     final stroke = Paint()
-      ..color = BrandColors.forest
+      ..color = BrandColors.cream
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.8
       ..strokeCap = StrokeCap.round
       ..isAntiAlias = true;
-    canvas.drawCircle(center, side / 2 - 1, stroke);
+    canvas.drawCircle(center, side / 2 - 0.9, stroke);
     canvas.drawLine(
       Offset(center.dx, size.height * 0.45),
       Offset(center.dx, size.height * 0.71),
-      stroke..strokeWidth = 2.6,
+      stroke..strokeWidth = 2,
     );
     canvas.drawCircle(
       Offset(center.dx, size.height * 0.29),
-      1.8,
+      1.3,
       Paint()
-        ..color = BrandColors.forest
+        ..color = BrandColors.cream
         ..isAntiAlias = true,
     );
   }

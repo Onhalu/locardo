@@ -55,24 +55,6 @@ class CardMetrics {
   static double bottomPaddingFor(double viewportWidth) =>
       isDesktop(viewportWidth) ? 8.0 : bottomPadding;
 
-  /// Narrow phones have no room beside centered answers for both the lives
-  /// and the help button.
-  static bool narrowBottomControls(double viewportWidth) => viewportWidth < 480;
-
-  /// On taller narrow phones the lives and help get their own row underneath
-  /// the centered answers. On shorter ones the answers shift left to preserve
-  /// space for the cards.
-  static bool stackedBottomControls(double viewportWidth, double bodyHeight) =>
-      narrowBottomControls(viewportWidth) && bodyHeight >= 620;
-
-  /// Space reserved below the answer buttons.
-  static double decidingBottomPaddingFor(
-    double viewportWidth,
-    double bodyHeight,
-  ) => stackedBottomControls(viewportWidth, bodyHeight)
-      ? 68.0
-      : bottomPaddingFor(viewportWidth);
-
   static double questionGapFor(double viewportWidth) =>
       isDesktop(viewportWidth) ? 8.0 : questionGap;
 
@@ -98,7 +80,7 @@ class CardMetrics {
         questionGapFor(viewportWidth) +
         answerGapFor(viewportWidth) +
         answerSize +
-        decidingBottomPaddingFor(viewportWidth, bodyHeight) +
+        bottomPaddingFor(viewportWidth) +
         4;
     final areaHeight = math.max(
       72.0,

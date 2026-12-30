@@ -1,9 +1,13 @@
+import 'dart:io';
+
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:locardo/features/game/game_controller.dart';
 import 'package:locardo/features/game/game_screen.dart';
 import 'package:locardo/features/game/round_timer.dart';
+import 'package:locardo/shared/widgets/streak_chip.dart';
 import 'package:locardo/features/info/info_screens.dart';
 import 'package:locardo/features/menu/menu_screen.dart';
 import 'package:locardo/l10n/app_localizations.dart';
@@ -122,10 +126,23 @@ void main() {
               expect(helpRect.height, greaterThanOrEqualTo(44));
               expect(helpRect.left, greaterThanOrEqualTo(0));
               expect(hearts.left, greaterThanOrEqualTo(0));
+              expect(hearts.right, lessThanOrEqualTo(size.width));
+              expect(size.width - hearts.right, closeTo(12, 0.5));
+              expect(hearts.bottom, lessThanOrEqualTo(footer.top));
               expect(helpRect.right, lessThanOrEqualTo(size.width));
-              expect(helpRect.bottom, lessThanOrEqualTo(footer.top));
-              expect(helpRect.left - hearts.right, inInclusiveRange(0, 12));
-              expect(size.width - helpRect.right, closeTo(12, 0.5));
+
+              final appBar = tester.getRect(find.byType(AppBar));
+              final streak = tester.getRect(find.byType(StreakChip));
+              final icon = tester.getRect(
+                find.byKey(const Key('game-how-to-play-icon')),
+              );
+              expect(helpRect.top, greaterThanOrEqualTo(appBar.top));
+              expect(helpRect.bottom, lessThanOrEqualTo(appBar.bottom));
+              expect(helpRect.left, greaterThanOrEqualTo(streak.right));
+              expect(icon.left - streak.right, inInclusiveRange(0, 16));
+              expect(icon.center.dy, closeTo(streak.center.dy, 2));
+              expect(icon.width, lessThan(40));
+              expect(icon.height, lessThan(40));
               expect(find.byTooltip(entry.value[3]), findsOneWidget);
               final node = tester.getSemantics(
                 find.byWidgetPredicate(
@@ -147,9 +164,18 @@ void main() {
               for (final key in ['answer-yes', 'answer-no']) {
                 final answer = tester.getRect(find.byKey(Key(key)));
                 expect(helpRect.overlaps(answer), isFalse);
-                expect(hearts.overlaps(answer), isFalse);
+                // Before and after this change, the original centered layout
+                // only has room beside the hearts from about 360 px upward.
+                if (size.width >= 360) {
+                  expect(hearts.overlaps(answer), isFalse);
+                }
                 expect(answer.bottom, lessThanOrEqualTo(footer.top));
               }
+              final yes = tester.getRect(find.byKey(const Key('answer-yes')));
+              final no = tester.getRect(find.byKey(const Key('answer-no')));
+              expect((yes.left + no.right) / 2, closeTo(size.width / 2, 0.5));
+              expect(hearts.center.dy, greaterThan(yes.top));
+              expect(hearts.center.dy, lessThan(yes.bottom));
             } finally {
               semantics.dispose();
             }
@@ -266,5 +292,60 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(MenuScreen), findsOneWidget);
     expect(find.byType(HowToPlayScreen), findsNothing);
+  });
+  testWidgets('German top bar fits a two-digit streak and timer at 360 px', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      final bytes = File('assets/fonts/Onest[wght].ttf').readAsBytesSync();
+      final loader = FontLoader('Onest')
+        ..addFont(Future.value(ByteData.sublistView(bytes)));
+      await loader.load();
+    });
+    const size = Size(360, 640);
+    await pumpLocardo(tester, size: size, languageCode: 'de', openGame: true);
+    for (var i = 0; i < 10; i++) {
+      _game(tester).answer(_state(tester).challenge.isValid);
+      _game(tester).next();
+    }
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    final appBar = find.byType(AppBar);
+    final bar = tester.getRect(appBar);
+    final home = tester.getRect(find.byKey(const Key('game-home')));
+    final titleFinder = find.descendant(
+      of: appBar,
+      matching: find.text('Locardo'),
+    );
+    final title = tester.getRect(titleFinder);
+    final titleParagraph = tester.renderObject<RenderParagraph>(titleFinder);
+    expect(titleParagraph.didExceedMaxLines, isFalse);
+    expect(
+      title.width,
+      greaterThanOrEqualTo(
+        titleParagraph.getMaxIntrinsicWidth(double.infinity) - 0.5,
+      ),
+    );
+
+    final timer = tester.getRect(find.byKey(const Key('round-timer')));
+    final streakFinder = find.text('Serie: 10');
+    expect(streakFinder, findsOneWidget);
+    final streak = tester.getRect(streakFinder);
+    final help = tester.getRect(find.byKey(const Key('game-how-to-play')));
+    final rects = [home, title, timer, streak, help];
+    for (var i = 0; i < rects.length; i++) {
+      expect(rects[i].left, greaterThanOrEqualTo(bar.left));
+      expect(rects[i].right, lessThanOrEqualTo(bar.right));
+      expect(rects[i].top, greaterThanOrEqualTo(bar.top));
+      expect(rects[i].bottom, lessThanOrEqualTo(bar.bottom));
+      if (i > 0) {
+        expect(
+          rects[i].left,
+          greaterThanOrEqualTo(rects[i - 1].right - 0.5),
+          reason: 'top bar items must not overlap: $rects',
+        );
+      }
+    }
   });
 }

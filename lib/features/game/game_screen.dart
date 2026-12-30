@@ -190,7 +190,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                   },
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(right: 16),
+                  padding: EdgeInsets.only(
+                    right: state.phase == GamePhase.over ? 16 : 0,
+                  ),
                   child: Center(
                     child: StreakChip(
                       score: state.score,
@@ -198,6 +200,17 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                     ),
                   ),
                 ),
+                if (state.phase != GamePhase.over)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: Center(
+                      child: GameHelpButton(
+                        key: const Key('game-how-to-play'),
+                        label: l10n.gameHowToPlayOpen,
+                        onPressed: _openHelp,
+                      ),
+                    ),
+                  ),
               ],
             ),
             body: SafeArea(
@@ -221,19 +234,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             Positioned(
               right: 12,
               bottom: footerReserve,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  LivesHearts(lives: state.lives, maxLives: config.maxLives),
-                  const SizedBox(width: 4),
-                  GameHelpButton(
-                    key: const Key('game-how-to-play'),
-                    label: l10n.gameHowToPlayOpen,
-                    onPressed: _openHelp,
-                  ),
-                ],
-              ),
+              child: LivesHearts(lives: state.lives, maxLives: config.maxLives),
             ),
           Positioned.fill(child: ConfettiOverlay(burstId: _confettiBurst)),
         ],
@@ -403,33 +404,8 @@ class _RoundViewState extends ConsumerState<_RoundView> {
           );
         }
 
-        final lives = ref.watch(gameConfigProvider).maxLives;
-        // Right margin + help button + gap + hearts, with a small allowance
-        // for the hearts' border.
-        final controlsWidth =
-            12 +
-            GameHelpButton.touchSize +
-            4 +
-            lives * LivesHearts.heartSize +
-            (lives > 0 ? (lives - 1) * LivesHearts.gap : 0) +
-            22;
-        final shiftAnswers =
-            CardMetrics.narrowBottomControls(viewport.width) &&
-            !CardMetrics.stackedBottomControls(
-              viewport.width,
-              constraints.maxHeight,
-            );
-
         return Padding(
-          padding: EdgeInsets.fromLTRB(
-            pad,
-            topPad,
-            pad,
-            CardMetrics.decidingBottomPaddingFor(
-              viewport.width,
-              constraints.maxHeight,
-            ),
-          ),
+          padding: EdgeInsets.fromLTRB(pad, topPad, pad, bottomPad),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -437,14 +413,7 @@ class _RoundViewState extends ConsumerState<_RoundView> {
               SizedBox(height: questionGap),
               Expanded(child: Center(child: cards)),
               SizedBox(height: answerGap),
-              shiftAnswers
-                  ? Padding(
-                      padding: EdgeInsets.only(
-                        right: (controlsWidth - pad).clamp(0.0, double.infinity),
-                      ),
-                      child: Center(child: answers),
-                    )
-                  : Center(child: answers),
+              Center(child: answers),
             ],
           ),
         );
